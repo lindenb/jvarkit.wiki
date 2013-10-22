@@ -2,7 +2,7 @@ Welcome to the **jvarkit** wiki!
 
 #General
 
-Compilation
+[[Compilation]]
 
 # Tools
 
