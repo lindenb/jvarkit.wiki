@@ -126,8 +126,10 @@ $(addsuffix .count, <xsl:value-of select="@md5filename"/>): <xsl:value-of select
 </xsl:template>
 </xsl:stylesheet>
 ```
-
-the generated Makefile:
+```bash
+$ xsltproc  illumina.xml illumina2makefile.xsl > Makefile
+```
+output:
 ```make
 .PHONY:all clean
 
@@ -191,7 +193,9 @@ f523c0f4ede85288","lane":7,"index":"ATCACG","split":2,"forward":{"md5filename":"
 ```
 It can be processed using a tool like [jsvelocity](https://github.com/lindenb/jsvelocity) to generate the same kind of Makefile:
 
-The velocity template for [jsvelocity](https://github.com/lindenb/jsvelocity) (not tested)
+
+The velocity template for [jsvelocity](https://github.com/lindenb/jsvelocity) 
+
 ```
 #macro(maketarget $fastq)
 
@@ -241,6 +245,14 @@ clean:
 #foreach($sample in ${dir.samples})
 #foreach($pair in ${sample.files}) ${pair.forward.md5filename}  ${pair.reverse.md5filename}  #end #end
 #foreach($pair in   ${dir.undetermined}) ${pair.forward.md5filename}  ${pair.reverse.md5filename}  #end  #end )
+```
+
+transform using jsvelocity:
+
+```bash
+java -jar dist/jsvelocity.jar \
+     -d all illumina.json \
+      illumina.vm > Makefile
 ```
 
 ouput: same as above
