@@ -1,14 +1,4 @@
 Welcome to the **jvarkit** wiki!
 
-#General
-
-[[Compilation]]
-
-# Tools
-
-<table>
-<tr><th>Name</th><th>Description</th></tr>
-<tr><th>SplitBam</th><td></td>
-<tr><th>[[Illuminadir]]</th><td></td>
-</table>
-
+* [Main Readme](https://github.com/lindenb/jvarkit)
+* [Pages](https://github.com/lindenb/jvarkit/wiki/_pages)
