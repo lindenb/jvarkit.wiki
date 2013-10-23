@@ -1353,3 +1353,150 @@ $  curl "https://raw.github.com/arq5x/gemini/master/test/test.region.vep.vcf" |\
   </variations>
 </vcf>
 ```
+## Example 2 inserting into MongoDB:
+
+Here is a simple XSLT stylesheet that transforms the above XML to MongoDB statements:
+
+```XML
+<?xml version='1.0'  encoding="ISO-8859-1"?>
+<xsl:stylesheet xmlns:xsl='http://www.w3.org/1999/XSL/Transform'
+	exclude-result-prefixes="x"
+	xmlns:x="http://exslt.org/strings"
+	extension-element-prefixes="x"
+	version='1.0' > 
+<xsl:output method="text"/>
+
+<xsl:template match="/">
+<xsl:apply-templates select="vcf"/>
+</xsl:template>
+
+
+<xsl:template match="vcf">
+<xsl:text>use vcf
+</xsl:text>
+<xsl:apply-templates select="variations"/>
+</xsl:template>
+
+
+<xsl:template match="variations">
+<xsl:apply-templates select="variation"/>
+</xsl:template>
+
+<xsl:template match="variation">
+<xsl:text> db.variants.insert({</xsl:text>
+<xsl:apply-templates select="chrom" mode="txt"/>
+<xsl:text>,</xsl:text>
+<xsl:apply-templates select="start" mode="num"/>
+<xsl:text>,</xsl:text>
+<xsl:apply-templates select="end" mode="num"/>
+
+<xsl:if test="id">
+<xsl:text>,</xsl:text>
+<xsl:apply-templates select="id" mode="txt"/>
+</xsl:if>
+
+<xsl:if test="ref">
+<xsl:text>,</xsl:text>
+<xsl:apply-templates select="ref" mode="txt"/>
+</xsl:if>
+
+<xsl:text>,"alt":[</xsl:text>
+<xsl:for-each select="alt">
+<xsl:if test="position()&gt;1">,</xsl:if>
+<xsl:text>"</xsl:text>
+<xsl:value-of select="."/>
+<xsl:text>"</xsl:text>
+</xsl:for-each>
+<xsl:text>]</xsl:text>
+
+<xsl:if test="qual">
+<xsl:text>,</xsl:text>
+<xsl:apply-templates select="qual" mode="num"/>
+</xsl:if>
+
+<xsl:text>,"genotypes":[</xsl:text>
+<xsl:for-each select="genotypes/genotype">
+<xsl:if test="position()&gt;1">,</xsl:if>
+<xsl:apply-templates select="."/>
+</xsl:for-each>
+<xsl:text>]</xsl:text>
+
+
+<xsl:text>})
+</xsl:text>
+</xsl:template>
+
+
+<xsl:template match="genotype">
+<xsl:text>{</xsl:text>
+<xsl:apply-templates select="@sample" mode="txt"/>
+
+
+<xsl:if test="count(alleles/allele)&gt;0">
+<xsl:text>,"alleles":[</xsl:text>
+<xsl:for-each select="alleles/allele">
+<xsl:if test="position()&gt;1">,</xsl:if>
+<xsl:text>"</xsl:text>
+<xsl:value-of select="."/>
+<xsl:text>"</xsl:text>
+</xsl:for-each>
+<xsl:text>]</xsl:text>
+</xsl:if>
+
+<xsl:text>}</xsl:text>
+</xsl:template>
+
+<xsl:template match="*|@*" mode="txt">
+<xsl:text>"</xsl:text>
+<xsl:value-of select="local-name(.)"/>
+<xsl:text>":"</xsl:text>
+<xsl:value-of select="."/><!-- should escape characters here -->
+<xsl:text>"</xsl:text>
+</xsl:template>
+
+<xsl:template match="*|@*" mode="num">
+<xsl:text>"</xsl:text>
+<xsl:value-of select="local-name(.)"/>
+<xsl:text>":</xsl:text>
+<xsl:value-of select="."/>
+<xsl:text></xsl:text>
+</xsl:template>
+</xsl:stylesheet>
+```
+### generated script
+
+```bash
+$ xsltproc vcf2mongo.xsl vcf.xml 
+use vcf
+ db.variants.insert({"chrom":"chr1","start":10001,"end":10001,"ref":"T","alt":["TC"],"qual":175.91000000000003,"genotypes":[{"sample":"M128215","alleles":["T","TC"]},{"sample":"M10475","alleles":["T","TC"]},{"sample":"M10500","alleles":["T","TC"]},{"sample":"M10478","alleles":["T","TC"]}]})
+ db.variants.insert({"chrom":"chr1","start":10056,"end":10056,"ref":"A","alt":["C"],"qual":47.27,"genotypes":[{"sample":"M128215","alleles":["A","A"]},{"sample":"M10475","alleles":["A","A"]},{"sample":"M10500","alleles":["A","A"]},{"sample":"M10478","alleles":["A","C"]}]})
+ db.variants.insert({"chrom":"chr1","start":10121,"end":10121,"ref":"A","alt":["C"],"qual":111.08000000000001,"genotypes":[{"sample":"M128215","alleles":["A","C"]},{"sample":"M10475","alleles":["A","A"]},{"sample":"M10500","alleles":["A","A"]},{"sample":"M10478","alleles":["A","A"]}]})
+ db.variants.insert({"chrom":"chr1","start":10177,"end":10177,"ref":"A","alt":["C"],"qual":163.46,"genotypes":[{"sample":"M128215","alleles":["A","C"]},{"sample":"M10475","alleles":["A","C"]},{"sample":"M10500","alleles":["A","A"]},{"sample":"M10478","alleles":["A","C"]}]})
+ db.variants.insert({"chrom":"chr1","start":10180,"end":10180,"ref":"T","alt":["C"],"qual":79.53,"genotypes":[{"sample":"M128215","alleles":["T","T"]},{"sample":"M10475","alleles":["T","T"]},{"sample":"M10500","alleles":["T","C"]},{"sample":"M10478","alleles":["T","C"]}]})
+ db.variants.insert({"chrom":"chr1","start":10234,"end":10234,"ref":"C","alt":["T"],"qual":49.1,"genotypes":[{"sample":"M128215","alleles":["C","C"]},{"sample":"M10475","alleles":["C","T"]},{"sample":"M10500","alleles":["C","C"]},{"sample":"M10478","alleles":["C","T"]}]})
+ db.variants.insert({"chrom":"chr16","start":72057282,"end":72057282,"ref":"A","alt":["G"],"qual":1098.89,"genotypes":[{"sample":"M128215","alleles":["A","G"]},{"sample":"M10475","alleles":["G","G"]},{"sample":"M10500","alleles":["A","G"]},{"sample":"M10478","alleles":["A","G"]}]})
+ db.variants.insert({"chrom":"chr16","start":72057435,"end":72057435,"ref":"C","alt":["T"],"qual":572.98,"genotypes":[{"sample":"M128215","alleles":["C","C"]},{"sample":"M10475","alleles":["C","T"]},{"sample":"M10500","alleles":["C","C"]},{"sample":"M10478","alleles":["C","C"]}]})
+ db.variants.insert({"chrom":"chr16","start":72059269,"end":72059269,"ref":"T","alt":["C"],"qual":39.18,"genotypes":[{"sample":"M128215"},{"sample":"M10475"},{"sample":"M10500","alleles":["C","C"]},{"sample":"M10478"}]})
+```
+
+### insert into **mongodb**
+```bash
+$ xsltproc vcf2mongo.xsl vcf.xml | mongo
+```
+### select data from mongodb
+```
+> use vcf;
+## select variants on chromosome 1 from 10057 to 10234
+> db.variants.find({"chrom":"chr1","start" :{ $gt: 10057, $lte: 10234, } })
+{ "_id" : ObjectId("5267e19a7bc3eca84c83784d"), "chrom" : "chr1", "start" : 10121, "end" : 10121, "ref" : "A", "alt" : [  "C" ], "qual" : 111.08000000000001, "genotypes" : [ 	{ 	"sample" : "M128215", 	"alleles" : [ 	"A", 	"C" ] }, 	{ 	"sample" : "M10475", 	"alleles" : [ 	"A", 	"A" ] }, 	{ 	"sample" : "M10500", 	"alleles" : [ 	"A", 	"A" ] }, 	{ 	"sample" : "M10478", 	"alleles" : [ 	"A", 	"A" ] } ] }
+{ "_id" : ObjectId("5267e19a7bc3eca84c83784e"), "chrom" : "chr1", "start" : 10177, "end" : 10177, "ref" : "A", "alt" : [  "C" ], "qual" : 163.46, "genotypes" : [ 	{ 	"sample" : "M128215", 	"alleles" : [ 	"A", 	"C" ] }, 	{ 	"sample" : "M10475", "alleles" : [ 	"A", 	"C" ] }, 	{ 	"sample" : "M10500", 	"alleles" : [ 	"A", 	"A" ] }, 	{ 	"sample" : "M10478", 	"alleles" : [ 	"A", 	"C" ] } ] }
+{ "_id" : ObjectId("5267e19a7bc3eca84c83784f"), "chrom" : "chr1", "start" : 10180, "end" : 10180, "ref" : "T", "alt" : [  "C" ], "qual" : 79.53, "genotypes" : [ 	{ 	"sample" : "M128215", 	"alleles" : [ 	"T", 	"T" ] }, 	{ 	"sample" : "M10475", "alleles" : [ 	"T", 	"T" ] }, 	{ 	"sample" : "M10500", 	"alleles" : [ 	"T", 	"C" ] }, 	{ 	"sample" : "M10478", 	"alleles" : [ 	"T", 	"C" ] } ] }
+{ "_id" : ObjectId("5267e19a7bc3eca84c837850"), "chrom" : "chr1", "start" : 10234, "end" : 10234, "ref" : "C", "alt" : [  "T" ], "qual" : 49.1, "genotypes" : [ 	{ 	"sample" : "M128215", 	"alleles" : [ 	"C", 	"C" ] }, 	{ 	"sample" : "M10475", "alleles" : [ 	"C", 	"T" ] }, 	{ 	"sample" : "M10500", 	"alleles" : [ 	"C", 	"C" ] }, 	{ 	"sample" : "M10478", 	"alleles" : [ 	"C", 	"T" ] } ] }
+
+### select chrom,start,end for  variants on chromosome 1 from 10057 to 10234
+> db.variants.find({"chrom":"chr1","start" :{ $gt: 10057, $lte: 10234, } },{"chrom":1,"start":1,"end":1})
+{ "_id" : ObjectId("5267e19a7bc3eca84c83784d"), "chrom" : "chr1", "start" : 10121, "end" : 10121 }
+{ "_id" : ObjectId("5267e19a7bc3eca84c83784e"), "chrom" : "chr1", "start" : 10177, "end" : 10177 }
+{ "_id" : ObjectId("5267e19a7bc3eca84c83784f"), "chrom" : "chr1", "start" : 10180, "end" : 10180 }
+{ "_id" : ObjectId("5267e19a7bc3eca84c837850"), "chrom" : "chr1", "start" : 10234, "end" : 10234 }
+```
