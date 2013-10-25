@@ -31,6 +31,7 @@ the script should return '1' or true if the current VCF file should be printed.
 
 ## Examples
 
+### Example 1
 the file filter.js
 
 ```javascript
@@ -71,7 +72,43 @@ chr22	42527793	rs1080989	C	T	3454.66	.	AC=2;AF=0.167;AN=12;BaseQRankSum=-3.007;D
 
 ```
 
-See also:
+### Example 2
+
+Script used for http://plindenbaum.blogspot.fr/2013/10/yes-choice-of-transcripts-and-software.html
+```javascript
+function has_missense(v)
+	{
+	if(!v.getClass().getName().equals("java.lang.String"))
+		{
+		var i;
+		for(i=0;i< v.size();++i)
+			{
+			if(has_missense(v.get(i))) return true;
+			}
+		return false;
+		}
+	if(v.indexOf("non_coding_exon_variant")!=-1) return 0;
+	return v.indexOf("missense")!=-1;
+	}
+
+function accept(v)
+	{
+	if(v.isIndel()) return 0;
+	var vep=v.getAttribute("CSQ");
+	if(vep==null ) return 0;
+
+	var pred=v.getAttribute("PRED");
+	if(pred==null ) return 0;	
+	if(!has_missense(vep) && has_missense(pred)) return 1;
+	return 0;
+	}
+	
+accept(variant);
+```
+
+
+
+## See also:
 
 *  http://www.biostars.org/p/80860/#80867
 *  http://www.biostars.org/p/83041/#83128
