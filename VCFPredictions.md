@@ -31,3 +31,6 @@ java -jar  dist/vcfpredictions.jar  \
 	kgUri=<(curl  "http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/knownGene.txt.gz" | gunzip -c | awk -F '   ' '{if($2 ~ ".*_.*") next; OFS="        "; gsub(/chr/,"",$2);print;}'  ) \
 	I=~/WORK/variations.gatk.annotations.vcf.gz | bgzip > result.vcf.gz
 ```
+## See also
+
+*  http://plindenbaum.blogspot.fr/2013/10/yes-choice-of-transcripts-and-software.html
