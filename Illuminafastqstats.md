@@ -51,7 +51,7 @@ $ java -jar dist/ilmnfastqstats.jar \
    O=OUTDIR.zip
 
 
-$ unzip -t JETER.zip 
+$ unzip -t OUTDIR.zip 
 Archive:  OUTDIR.zip
     testing: names.tsv                OK
     testing: counts.tsv               OK
