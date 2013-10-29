@@ -18,10 +18,6 @@ edit **build.properties** to configure the project. Something like:
 ```
 picard.version=1.100
 picard.dir=/home/lindenb/package/picard-tools-${picard.version}
-picard.jar=${picard.dir}/picard-${picard.version}.jar
-sam.jar=${picard.dir}/sam-${picard.version}.jar
-variant.jar=${picard.dir}/variant-${picard.version}.jar
-tribble.jar=${picard.dir}/tribble-${picard.version}.jar
 ```
 
 ## proxy Settings
