@@ -1500,3 +1500,6 @@ $ xsltproc vcf2mongo.xsl vcf.xml | mongo
 { "_id" : ObjectId("5267e19a7bc3eca84c83784f"), "chrom" : "chr1", "start" : 10180, "end" : 10180 }
 { "_id" : ObjectId("5267e19a7bc3eca84c837850"), "chrom" : "chr1", "start" : 10234, "end" : 10234 }
 ```
+## See also
+
+*  [[VCF2SQL]]
