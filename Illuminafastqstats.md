@@ -2,6 +2,10 @@
 
 Generate Statistics for FASTQs.
 
+## History
+
+* 2013-10-31 :  added options EXCLUDE_REGEXES, INCLUDE_REGEXES, COUNT_INDEX
+
 ## Compilation
 see also [[Compilation]]
 
@@ -14,6 +18,10 @@ ant ilmnfastqstats
 <tr><th>Option</th><th>Description</th></tr>
 <tr><td>IN=File</td><td>Directories to process  Required. </td></tr>
 <tr><td>OUT=File</td><td>Output Name (Directory or .zip file)  Required. </td></tr>
+<tr><td>EXCLUDE_REGEXES=String</td><td>regular expression exclude pattern  This option may be specified 0 or more times. </td></tr>
+<tr><td>INCLUDE_REGEXES=String</td><td>regular expression include pattern  This option may be specified 0 or more times. </td></tr>
+<tr><td>COUNT_INDEX=Integer</td><td>maximum number of DNA indexes to print. memory consuming if not 0. </td></tr>
+
 </table>
 
 ## Output
@@ -29,6 +37,7 @@ it contains the following files:
 * notfastq: problem with that fastq
 * quals : file, mean-quality (excluding read_fail_filter)
 * bases! file, A,T,G,C,N (excluding read_fail_filter)
+* indexes most frequent indexes
 
 ## Example
 ``` bash
