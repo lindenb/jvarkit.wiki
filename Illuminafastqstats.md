@@ -57,8 +57,9 @@ names.tsv
 notfastq.tsv
 quals.tsv
 
-$ java -jar dist/ilmnfastqstats.jar \
-   I=dir1 I=dir2  \
+$ find dir1 dir2 -type f -name "*.fastq.gz" |\
+   grep -v SAMPLE1234 |\
+   java -jar dist/ilmnfastqstats.jar \
    O=OUTDIR.zip
 
 
