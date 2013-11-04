@@ -1,0 +1,29 @@
+## Motivation
+Reads filename from stdin and prints corrupted NGS files (VCF/BAM/FASTQ). 
+
+When a parallel workflow/Makefile/cluster/qmake fails, some files may be truncated, this tool will detect the files having a problem.
+
+## Compilation
+
+See also [[Compilation]].
+
+```bash
+ant findcorruptedfiles
+```
+
+## Options
+
+<table>
+<tr><th>Option</th><th>Description</th></tr>
+<tr><td>-V (arg)</td><td>picard validation stringency</td></tr>
+<tr><td>-N (Long)</td><td>number of features (sam-record, variant, fastq) to read. -1= read everything.   Default value: 100.</td></tr>
+</table>
+
+## Example
+
+```bash
+find  DIR1 DIR2 -type f |\
+java -jar dist/findcorruptedfiles.jar \
+	-V SILENT 2> /dev/null > redo.txt
+	
+```
