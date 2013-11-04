@@ -5,6 +5,7 @@ Generate Statistics for FASTQs.
 ## History
 
 * 2013-10-31 :  added options EXCLUDE_REGEXES, INCLUDE_REGEXES, COUNT_INDEX
+* moved to a standard 'getopt' command line
 
 ## Compilation
 see also [[Compilation]]
@@ -16,12 +17,12 @@ ant ilmnfastqstats
 ## Options
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><td>IN=File</td><td>Directories to process  Required. </td></tr>
-<tr><td>OUT=File</td><td>Output Name (Directory or .zip file)  Required. </td></tr>
-<tr><td>EXCLUDE_REGEXES=String</td><td>regular expression exclude pattern  This option may be specified 0 or more times. </td></tr>
-<tr><td>INCLUDE_REGEXES=String</td><td>regular expression include pattern  This option may be specified 0 or more times. </td></tr>
-<tr><td>COUNT_INDEX=Integer</td><td>maximum number of DNA indexes to print. memory consuming if not 0. </td></tr>
 
+<tr><td>-o (File)</td><td>Output Name (Directory or .zip file)  Required. </td></tr>
+<tr><td>-X (Integer)</td><td>maximum number of DNA indexes to print. memory consuming if not 0. </td></tr>
+<tr><td>-v</td><td>Prints version and exists</td></tr>
+<tr><td>-L (log-level)</td><td>java.util.logging.Level. Optional.</td></tr>
+<tr><td>-h</td><td>get help</td></tr>
 </table>
 
 ## Output
@@ -41,11 +42,12 @@ it contains the following files:
 
 ## Example
 ``` bash
-$ java -jar dist/ilmnfastqstats.jar \
-   I=dir1 I=dir2  \
+$ find dir1 dir2 -type f -name "*.fastq.gz" |\
+   grep -v SAMPLE1234 |\
+   java -jar dist/ilmnfastqstats.jar \
    O=OUTDIR
 
-$ $ ls JETER 
+$ ls JETER 
 bases.tsv
 counts.tsv
 histpos2qual.tsv
