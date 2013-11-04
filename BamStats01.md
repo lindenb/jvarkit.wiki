@@ -11,6 +11,15 @@ $ ant bamstats01
 
 ##Options
 
+<table>
+<tr><th>Option</th><th>Description</th></tr>
+<tr><td>IN=File</td><td>BAM files to process.  This option must be specified at least 1 times. </td></tr>
+<tr><td>OUT=File</td><td>Ouput. Default stdout.</td></tr>
+<tr><td>QUAL=Double</td><td>Default treshold quality  Default value: 30.0. </td></tr>
+<tr><td>BEDILE=File</td><td>BED File. </td></tr>
+</table>
+
+
 ##Ouput
 
 See also: http://picard.sourceforge.net/explain-flags.html
