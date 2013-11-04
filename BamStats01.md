@@ -35,7 +35,9 @@ See also: http://picard.sourceforge.net/explain-flags.html
 * PRIMARY_ALIGNMENT : alignment flagged as primary alignment (not alternative position)
 * FAIL_MAPPING_QUALITY : MAQ < user qual
 * DUPLICATE : the flag 'duplicate' was set
-* FAIL_VENDOR_QUALITY : the flag 'read fails platform/vendor quality checks' was set
+* FAIL_VENDOR_QUALITY : the flag "read fails platform/vendor quality checks" was set
+* OK_FOR_PE_CALLING : reads ok for Paired-end mapping ( properly paired, not dup, not fails_vendor_qual,  not fails_mapping_qual, primary align )
+
 ### categories
 
 * ALL: all reads
