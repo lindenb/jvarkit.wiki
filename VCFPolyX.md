@@ -1,4 +1,3 @@
-
 ## Motivation
 
 Number of repeated REF bases around POS.
@@ -7,7 +6,8 @@ Number of repeated REF bases around POS.
 see also [[Compilation]].
 ```bash
 ant vcfpolyx
-```	
+```
+
 ## Options
 <table>
 <tr><th>Option</th><th>Description</th></tr>
