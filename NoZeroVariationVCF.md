@@ -1,6 +1,6 @@
 ##Motivation
 
-empty VCFs (no variant in the file), kill my workflow. The following program creates a VCF containing one fake variation.
+empty VCFs (no variant in the file), kill my workflow. The following program creates a VCF containing one fake variation if the input is mepty.
 
 ## Compilation
 see also [[Compilation]].
