@@ -21,7 +21,7 @@ ant illuminadir
 <tr><th>-h</th><td>get help (this screen)</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level .</td></tr>
-<tr><td>J</td><td>JSON output  Default value: false.  Ouput, could be used with jsvelocity https://github.com/lindenb/jsvelocity </td></tr>
+<tr><td>-J</td><td>JSON output  Default value: false.  Ouput, could be used with jsvelocity https://github.com/lindenb/jsvelocity </td></tr>
 </table>
 
 ## History
