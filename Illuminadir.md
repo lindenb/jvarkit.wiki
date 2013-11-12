@@ -18,15 +18,21 @@ ant illuminadir
 ## Options
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><td>IN=File</td><td>root directories  This option may be specified 1 or more times. </td></tr>
-<tr><td>JSON=Boolean</td><td>json output  Default value: false.  Ouput, could be used with jsvelocity https://github.com/lindenb/jsvelocity </td></tr>
+<tr><th>-h</th><td>get help (this screen)</td></tr>
+<tr><th>-v</th><td>print version and exit.</td></tr>
+<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level .</td></tr>
+<tr><td>J</td><td>JSON output  Default value: false.  Ouput, could be used with jsvelocity https://github.com/lindenb/jsvelocity </td></tr>
 </table>
+
+## History
+
+* 12 Nov 2013: moved to a getopt command line interface.
 
 ## Example  
 ```bash
 $ java  -jar dist/illuminadir.jar \
-	I=dir1 \
-	I=dir2 | xsltproc xml2script.xslt > script.bash
+	dir1 \
+	dir2 | xsltproc xml2script.xslt > script.bash
 (...)
 ```
 
