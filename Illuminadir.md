@@ -26,13 +26,13 @@ ant illuminadir
 
 ## History
 
-* 12 Nov 2013: moved to a getopt command line interface.
+* 12 Nov 2013: moved to a getopt command line interface. The filenames are now read from stdin
 
 ## Example  
 ```bash
-$ java  -jar dist/illuminadir.jar \
-	dir1 \
-	dir2 | xsltproc xml2script.xslt > script.bash
+$ find dir1 dir2 -type f -name "*.fastq.gz" |\
+   java  -jar dist/illuminadir.jar | \
+   xsltproc xml2script.xslt > script.bash
 (...)
 ```
 
