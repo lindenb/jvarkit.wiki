@@ -16,7 +16,7 @@ ant sortvcfonref
 <tr><th>Option</th><th>Description</th></tr>
 <tr><td>IN=File</td><td>VCF file (or stdin).</td></tr>
 <tr><td>OUT=File</td><td>output file (or stdout).</td></tr>
-<tr><td>REF=File</td><td>Indexed Reference file.  Required.</td></tr>
+<tr><td>REF=File</td><td> Reference file (Indexed with picard).  Required.</td></tr>
 </table>
 
 ##Example
