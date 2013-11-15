@@ -41,7 +41,7 @@ java -jar dist/samgrep.jar ONE=false N=names.txt I=file3.bam > tmp3.sam
 Run CmpBams :
 
 ```bash
-$ java -jar dist/cmpbams.jar IN=file1.sam IN=file2.sam IN=file3 FLG=true CIGAR=true
+$ java -jar dist/cmpbams.jar IN=tmp1.sam IN=tmp2.sam IN=tmp3.sam FLG=true CIGAR=true
 
 #READ-Name	tmp1.sam tmp2.sam|tmp1.sam tmp3.sam|tmp2.sam tmp3.sam	tmp1.sam	tmp2.sam	tmp3.sam
 HWI-1KL149:20:C1CU7ACXX:1:1101:17626:32431/1	EQ|EQ|EQ	K01:2136=83/43M3I54M	K01:2136=83/43M3I54M	K01:2136=83/43M3I54M
