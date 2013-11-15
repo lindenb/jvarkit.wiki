@@ -24,7 +24,7 @@ ant cmpbams
 ## Example
 
 ## Example
-Question was : "mapping with BWA produced a variation one year ago. We then mapped the same fastq with two different set of parameters, but we cannot find the mapping anymore. Has the mapping changed ?"
+Question was : "mapping with BWA produced a variation one year ago. We then mapped the same fastq with two different sets of parameters, but we cannot find the variant anymore. Has the mapping changed ?"
 
 Extract the read names from the original BAM:
 ```bash
