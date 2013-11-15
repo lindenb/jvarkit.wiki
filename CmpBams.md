@@ -28,7 +28,7 @@ Question was : "mapping with BWA produced a variation one year ago. We then mapp
 
 Extract the read names from the original BAM:
 ```bash
-${ST} view  /file.bam K01:2179-2179 |\
+samtools view  /file.bam K01:2179-2179 |\
  cut -d '	' -f 1  | sort | uniq > names.txt
 ```
 Use [[SamGrep]] to retieve the reads in the 3 bams:
