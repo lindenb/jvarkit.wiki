@@ -1,9 +1,8 @@
-
 ## Motivation
 
 Transforms the metrics file of picard to XML.
 
-See http://plindenbaum.blogspot.fr/2013/02/making-use-of-picard-metrics-files.html 
+First described in http://plindenbaum.blogspot.fr/2013/02/making-use-of-picard-metrics-files.html 
  
 ## Compilation
 See also [[Compilation]]
@@ -13,7 +12,9 @@ ant metrics2xml
 ```
 ## Stylesheets
 
-some stylesheets are available to transform the XML output to another thing
+some stylesheets are available to transform the XML output to something else. See:
+
+https://github.com/lindenb/jvarkit/tree/master/src/main/resources/xsl
 
 
 ## Options
@@ -88,3 +89,6 @@ $ cat jeter.metrics |\
 <th>WIDTH_OF_99_PERCENT</th>
 (...)
 ```
+
+### An XML-to-HTML example
+![https://jvarkit.googlecode.com/svn/wiki/picardmetrics01.jpg](https://jvarkit.googlecode.com/svn/wiki/picardmetrics01.jpg)
