@@ -1,0 +1,46 @@
+##Motivation
+
+implementation of  of https://twitter.com/DNAntonie/status/402909852277932032 " +
+
+> Shrink your FASTQ.bz2 files by 40+% using this one weird tip -> order them by alignment to reference before compression
+
+##Compilation
+See also [[Compilation]].
+
+```bash
+$ ant bam2fastq
+```
+##Options
+<table>
+<tr><th>Name</th><th>Description</th></tr>
+<tr><th>-v</th><td>print version and exit.</td></tr>
+<tr><th>-E (name)</td><td>restrict to that enzyme. Can be called multiple times. Optional</td></tr>
+<tr><th>-t (dir)</th><td>set temporary directory . Optional</td></tr>
+<tr><th>-F (fastq)</th><td>Save fastq_R1 to file (default: stdout) . Optional.</td></tr>
+<tr><th>-R (fastq)</th><td>Save fastq_R2 to file (default: interlaced with forward) . Optional</td></tr>
+<tr><th>-r</th><td>repair: insert missing read</td></tr>
+<tr><th>-N (int)</th><td>max records in memory. Optional</td></tr>
+</table>
+
+##Example
+
+### Example 1 : piping bwa mem
+
+```bash
+$ bwa mem -M  human_g1k_v37.fasta  Sample1_L001_R1_001.fastq.gz Sample2_S5_L001_R2_001.fastq.gz |\
+  java -jar dist/bam2fastq.jar  -F tmpR1.fastq.gz -R tmpR2.fastq.gz
+
+```
+
+### Example 2 from FASTQ
+```bash
+$ java -jar dist/bam2fastq.jar \
+    -F tmpR1.fastq.gz -R tmpR2.fastq.gz file.bam
+
+(...)
+-rw-r--r-- 1 lindenb lindenb 565M Nov 18 10:44 Sample_S1_L001_R1_001.fastq.gz
+-rw-r--r-- 1 lindenb lindenb 649M Nov 18 10:45 Sample_S1_L001_R2_001.fastq.gz
+-rw-rw-r-- 1 lindenb lindenb 470M Nov 20 16:17 tmpR1.fastq.gz.fastq.gz
+-rw-rw-r-- 1 lindenb lindenb 554M Nov 20 16:17 tmpR2.fastq.gz.fastq.gz
+```
+
