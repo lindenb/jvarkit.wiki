@@ -50,6 +50,14 @@ $ ls -lah tmpR1.fastq.gz  tmpR2.fastq.gz
 -rw-rw-r-- 1 lindenb lindenb 106M Nov 20 17:10 tmpR2.fastq.gz
 ```
 
+using BZ2:
+```bash
+$  ls -lah *.bz2
+-rw-rw-r-- 1 lindenb lindenb 77M Nov 20 17:55 tmpR1.fastq.bz2
+-rw-rw-r-- 1 lindenb lindenb 87M Nov 20 17:55 tmpR2.fastq.bz2
+```
+
+
 check the number of reads
 ```bash
 $ gunzip -c Sample1_L001_R1_001.fastq.gz | wc -l
