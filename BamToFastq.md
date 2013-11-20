@@ -39,6 +39,19 @@ $ ls -lah Sample1_L001_R1_001.fastq.gz Sample2_S5_L001_R2_001.fastq.gz
 ```
 
 after:
+```bash
+$ ls -lah tmpR1.fastq.gz  tmpR2.fastq.gz
+-rw-rw-r-- 1 lindenb lindenb  96M Nov 20 17:10 tmpR1.fastq.gz
+-rw-rw-r-- 1 lindenb lindenb 106M Nov 20 17:10 tmpR2.fastq.gz
+```
+
+check the number of reads
+```bash
+$ gunzip -c Sample1_L001_R1_001.fastq.gz | wc -l
+5824676
+$ gunzip -c tmpR1.fastq.gz | wc -l
+5824676
+```
 
 
 ### Example 2 from FASTQ
