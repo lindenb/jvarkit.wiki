@@ -1,6 +1,6 @@
 ##Motivation
 
-implementation of  of https://twitter.com/DNAntonie/status/402909852277932032 " +
+BamToFastq is an implementation of https://twitter.com/DNAntonie/status/402909852277932032 " +
 
 > Shrink your FASTQ.bz2 files by 40+% using this one weird tip -> order them by alignment to reference before compression
 
