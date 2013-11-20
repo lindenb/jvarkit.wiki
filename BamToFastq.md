@@ -10,6 +10,11 @@ See also [[Compilation]].
 ```bash
 $ ant bam2fastq
 ```
+
+##See also
+
+* http://scalce.sourceforge.net/Home
+
 ##Options
 <table>
 <tr><th>Name</th><th>Description</th></tr>
