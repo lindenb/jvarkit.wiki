@@ -16,8 +16,8 @@ $ ant bam2fastq
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-E (name)</td><td>restrict to that enzyme. Can be called multiple times. Optional</td></tr>
 <tr><th>-t (dir)</th><td>set temporary directory . Optional</td></tr>
-<tr><th>-F (fastq)</th><td>Save fastq_R1 to file (default: stdout) . Optional.</td></tr>
-<tr><th>-R (fastq)</th><td>Save fastq_R2 to file (default: interlaced with forward) . Optional</td></tr>
+<tr><th>-F (fastq)</th><td>Save fastq_R1 to file (default: stdout) . Optional. gz or bz2 extensions should be ok</td></tr>
+<tr><th>-R (fastq)</th><td>Save fastq_R2 to file (default: interlaced with forward) . Optional. gz or bz2 extensions should be ok.</td></tr>
 <tr><th>-r</th><td>repair: insert missing read</td></tr>
 <tr><th>-N (int)</th><td>max records in memory. Optional</td></tr>
 </table>
