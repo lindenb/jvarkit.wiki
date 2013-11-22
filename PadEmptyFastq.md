@@ -20,7 +20,7 @@ $ ant pademptyfastq
 <tr><th>Name</th><th>Description</th></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-o (filename)</td><td>Filename out. Default: stdout.</td></tr>
-<tr><th>-N (int)</th><td>number of bases/qual to add </td></tr>
+<tr><th>-N (int)</th><td>number of bases/qual to add . Default: length of the first non empty read found.</td></tr>
 </table>
 
 ##Example
