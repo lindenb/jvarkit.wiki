@@ -23,6 +23,7 @@ ant bam2raster
 ## History
 
 *  2013-11-08 : moved to a more standard getopt.
+*  2013-11-26 : fixed bug with soft clip 5'
 
 ## Example
 
