@@ -88,7 +88,7 @@ $ gunzip -c tmpR1.fastq.gz | cat -n | grep  -A 3 -w "@M00491:25:000000000-A46H3:
 
 ```
 
-### Example 2 from FASTQ
+### Example 2 from BAM
 ```bash
 $ java -jar dist/bam2fastq.jar \
     -F tmpR1.fastq.gz -R tmpR2.fastq.gz file.bam
