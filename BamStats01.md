@@ -19,6 +19,9 @@ $ ant bamstats01
 <tr><td>BEDILE=File</td><td>BED File (capture). Optional</td></tr>
 </table>
 
+##History
+* Dec 2013 Added PROPER_PAIR_HMQ for @SolenaLS
+
 
 ##Ouput
 
@@ -30,6 +33,7 @@ See also: http://picard.sourceforge.net/explain-flags.html
 * UNMAPPED : count unmapped reads 
 * MAPPED  : count mapped reads
 * PROPER_PAIR  : count reads in proper pair (forward+reverse, same chromosome, distance is OK)
+* PROPER_PAIR_HMQ  : proper pairs with mapping quality >= user qual
 * PLUS : reads on plus strand
 * MINUS : reads on minus strand
 * PRIMARY_ALIGNMENT : alignment flagged as primary alignment (not alternative position)
