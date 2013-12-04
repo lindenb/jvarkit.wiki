@@ -15,7 +15,12 @@ $ ant samfixcigar
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level .</td></tr>
 <tr><th>-r (file)</th><td> fasta sequence file indexed with samtools faidx.</td></tr>
 <tr><th>-o (file)</th><td>SAM/BAM file out. Optional. Default stdout.</td></tr>
+<tr><th>-C (int)</th><td>set zip compression level for Bam output. Optional.</td></tr>
 </table>
+
+##History
+
+* 2013-12: added option '-C'
 
 ##Example
 
