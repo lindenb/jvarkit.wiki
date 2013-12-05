@@ -3,6 +3,9 @@
 CGI/Web based version of samtools tview
 
 
+##Screenshot
+![webtview.jpg](https://github.com/lindenb/jvarkit/blob/master/doc/webtview.jpg?raw=true)
+
 
 ##Compilation/Installation
 
@@ -43,6 +46,3 @@ If needed, edit the script tviewweb.cgi and change the JVM property `Dprefs.file
 ```
 java (...) -Dprefs.file.xml=/var/www/cgi-bin/prefs.xml (...)
 ````
-
-##Screenshot
-![webtview.jpg](https://github.com/lindenb/jvarkit/blob/master/doc/webtview.jpg?raw=true)
