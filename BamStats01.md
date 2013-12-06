@@ -21,7 +21,7 @@ $ ant bamstats01
 
 ##History
 * Dec 2013 Added PROPER_PAIR_HMQ for @SolenaLS
-
+* Dec 2013 Added X and Y for @SolenaLS
 
 ##Ouput
 
@@ -41,6 +41,7 @@ See also: http://picard.sourceforge.net/explain-flags.html
 * DUPLICATE : the flag 'duplicate' was set
 * FAIL_VENDOR_QUALITY : the flag "read fails platform/vendor quality checks" was set
 * OK_FOR_PE_CALLING : reads ok for Paired-end mapping ( properly paired, not dup, not fails_vendor_qual,  not fails_mapping_qual, primary align )
+* X and Y : number of reads mapping the chromosomes X/chrX and Y/chrY
 
 ### categories
 
