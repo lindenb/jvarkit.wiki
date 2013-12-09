@@ -1,8 +1,11 @@
 How to download and install jvarkit.
 
-## Dependencies
+## Requirements / Dependencies
 
-Tested with java **1.7** and the Picard library **1.100** ( http://sourceforge.net/projects/picard/)
+
+* java 1.7 http://www.oracle.com/technetwork/java/index.html
+* Apache Ant http://ant.apache.org/ ( tested with 1.7.1 )
+* The picard Library **1.100** http://sourceforge.net/projects/picard/
 
 
 ## Download & Install
