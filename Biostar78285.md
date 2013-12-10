@@ -16,6 +16,10 @@ ant biostar78285
 <tr><td>USECIGAR=Boolean</td><td>scan the CIGAR string & detect the gaps in the reads. Slower & requires more memory  Default value: false.</td></tr>
 </table>
 
+##Source
+
+https://github.com/lindenb/jvarkit/blob/HEAD/src/main/java/com/github/lindenb/jvarkit/tools/biostar/Biostar78285.java
+
 ##Example
 ```bash
  $ java -jar dist/biostar78285.jar \
