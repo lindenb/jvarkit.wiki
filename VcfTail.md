@@ -28,4 +28,5 @@ grep -v "##"| cut -f 1,2,4,5
 
 #CHROM	POS	REF	ALT
 chr1	935492	G	T
+chr1	1334052	CTAGAG	C
 ```
