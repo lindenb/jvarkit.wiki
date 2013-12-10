@@ -22,5 +22,10 @@ $  ant vcftail
 ##Example
 
 ```bash
-$  java -jar dist/vcftail.jar -n 10 < in.vcf > out.vcf
+$  curl -s "https://raw.github.com/arq5x/gemini/master/test/test1.snpeff.vcf" |\
+java -jar dist/vcftail.jar -n2 |\
+grep -v "##"| cut -f 1,2,4,5
+
+#CHROM	POS	REF	ALT
+chr1	935492	G	T
 ```
