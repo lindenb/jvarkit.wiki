@@ -13,6 +13,10 @@ See also [[Compilation]]
 ant samjs
 ```
 
+##History
+
+* Dec 2013: moved to a standard argc/argv command line.
+
 ## Scripting
 The script puts the following variables in the script context:
 
@@ -24,12 +28,10 @@ The script puts the following variables in the script context:
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><td>IN=File</td><td>BAM file to process. Default stdin. </td></tr>
-<tr><td>OUT=File</td><td>output filename. Default stdin. </td></tr>
-<tr><td>SCRIPT_FILE=File</td><td>javascript file </td></tr>
-<tr><td>SCRIPT_EXPRESSION=String</td><td>javascript expression </td></tr>
-<tr><td>SAM_OUTPUT=Boolean</td><td>sam output   Default value: false. </td></tr>
-<tr><td>LIMIT=Long</td><td>limit to 'L' records. </td></tr>
+<tr><td>-f (File)</td><td>javascript file </td></tr>
+<tr><td>-e (script)</td><td>javascript expression.</td></tr>
+<tr><td>-N (long)</td><td>limit to 'N' records. Optional. </td></tr>
+<tr><td>-c (int)</td><td>max records in RAM. Optional. </td></tr>
 </table>
 
 
@@ -38,10 +40,9 @@ The script puts the following variables in the script context:
 get a SAM where the  read OR the mate is unmapped
 
 ```bash
-java -jar dist/samjs.jar I=ex1.bam \
-	VALIDATION_STRINGENCY=SILENT \
-	SCRIPT_EXPRESSION="record.readUnmappedFlag || record.mateUnmappedFlag;" \
-	SAM=true 
+java -jar dist/samjs.jar  \
+	-e "record.readUnmappedFlag || record.mateUnmappedFlag;" \
+	ex1.bam
 
 @HD	VN:1.4	SO:unsorted
 @SQ	SN:seq1	LN:1575
