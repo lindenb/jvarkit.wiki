@@ -20,7 +20,11 @@ ant bamviewgui
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level</td></tr>
 </table>
 
-## Example
+##Source code
+
+https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/bamviewgui/BamViewGui.java
+
+## Examples
 
 ### Example 1
 Open a select dialog:
