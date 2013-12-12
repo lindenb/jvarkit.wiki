@@ -32,7 +32,8 @@ $ java -jar dist/vcfstats.jar -o result.xml  (stdin|file1.vcf) > file2.vcf
 </table>
 
 ##Source Code
-todo
+
+main code at: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/vcfstats/VcfStats.java
 
 ##Example
 
