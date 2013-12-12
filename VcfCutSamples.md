@@ -32,7 +32,7 @@ $ java -jar dist/vcfcutsamples.jar  [options] (stdin|file1.vcf) > file2.vcf
 
 ##Source Code
 
-TODO
+main src at https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/VcfCutSamples.java
 
 ##Example
 
