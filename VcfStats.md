@@ -312,6 +312,11 @@ $ curl -k "https://raw.github.com/arq5x/gemini/master/test/test4.vep.snpeff.vcf"
 </vcf-statistics>
 ```
 
+##See also
+
+* http://vcftools.sourceforge.net/perl_module.html#vcf-stats
+* http://vcftools.sourceforge.net/htslib.html#stats
+
 
 ##History
 
