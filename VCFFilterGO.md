@@ -1,5 +1,5 @@
 ##Motivation
-Set the <b>VCF FILTERs</b> on VCF files annotated with SNPEFF or VCP testing wether a Gene belong or not to the descendants of a GO term.
+Set the <b>VCF FILTERs</b> on VCF files annotated with SNPEFF or VEP testing wether a Gene belong or not to the descendants of a GO term.
 
 ##Compilation
 
