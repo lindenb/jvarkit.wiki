@@ -1,6 +1,6 @@
 ##Motivation
 Generate some statistics from a VCF.
-The output is an XML file that can be processed/formatted using XSLT.
+The output is an XML file that can be processed/formatted using a XSLT stylesheet (for example, that one : https://github.com/lindenb/jvarkit/blob/master/src/main/resources/xsl/vcfstats2html.xsl )
 
 ##Compilation
 
