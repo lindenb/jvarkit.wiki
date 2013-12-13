@@ -32,7 +32,7 @@ https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/
 ##Example
 
 ```bash
-$ java -jar dist/biostar59647.jar -r samtools-0.1ples/toy.fa  samtools-0.1.18/examples/toy.bam |\
+$ java -jar dist/biostar59647.jar -r samtools-0.1.18/examples/toy.fa  samtools-0.1.18/examples/toy.bam |\
 xmllint --format - 
 ```
 ```xml
