@@ -38,7 +38,7 @@ main source at: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com
 
 ##Example
 
-###Example 1 : list the "**feature_elongation**"  ( SO:0001907  ) http://www.sequenceontology.org/browser/current_release/term/SO:0001907
+###Example 1 : list the variants having a "**feature_elongation**"  ( SO:0001907  ) http://www.sequenceontology.org/browser/current_release/term/SO:0001907
 
 here the variant is selected because **stop_lost** is a children of **SO:0001907** .
 
