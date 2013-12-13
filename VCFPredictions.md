@@ -71,8 +71,11 @@ cut -d '    ' -f 1-8 | grep -A 10 CHROM
 
 ## See also
 
-*  http://plindenbaum.blogspot.fr/2013/10/yes-choice-of-transcripts-and-software.html
+* http://plindenbaum.blogspot.fr/2013/10/yes-choice-of-transcripts-and-software.html
+* [[VcfFilterSequenceOntology]]
+* [[GroupByGene]]
 
 ## History
 
 * 2013-Dec : moved to a standard arg/argv command line.
+
