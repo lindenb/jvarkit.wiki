@@ -90,8 +90,9 @@ SO:0001599	3D_polypeptide_structure_variant
 
 ##See also
 
--
+* [[GroupByGene]]
+* [[VCFPredictions]]
 
 ##History
 
-* 2013-12-13 : creation.
+* 2013-12-13 : creation. First version pushed today contained a bug in prediction parsers.
