@@ -20,6 +20,10 @@ $  ant groupbygene
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level .</td></tr>
 </table>
 
+## History
+
+*  13 Dec 2013 : Fixed major bug in prediction parser
+
 ##Example
 ###Delimited output
 ```bash
@@ -98,3 +102,7 @@ xmllint --format -
   </gene>
 </genes>
 ```
+##See also
+
+* [[VCFPredictions]]
+* [[VcfFilterSequenceOntology]]
