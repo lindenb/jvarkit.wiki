@@ -10,16 +10,14 @@ $ ant vcffilterjs
 
 ## Usage
 ```
- java -jar dist/vcffilterjs.jar [options]
+ java -jar dist/vcffilterjs.jar [-e (expr) | -f (file) ] (stdin|in.vcf) > out.vcf
 ```
 ## Options
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><td>SCRIPT_FILE=File</td><td>javascript file </td></tr>
-<tr><td>SCRIPT_EXPRESSION=String</td><td>javascript expression  </td></tr>
-<tr><td>IN=String</td><td>VCF file/URL to process. Default stdin.   </td></tr>
-<tr><td>OUT=File</td><td>VCF file to generate. Default stdout.  </td></tr>
+<tr><td>-f (file)</td><td>javascript file </td></tr>
+<tr><td>-e (expression)</td><td>javascript expression  </td></tr>
 </table>
 
 the script binds the following variables:
@@ -59,7 +57,7 @@ myfilterFunction();
 
 ```bash
 $ curl -s "https://raw.github.com/jamescasbon/PyVCF/master/vcf/test/gatk.vcf" |\
-   java -jar  dist/vcffilterjs.jar  SCRIPT_FILE=filter.js
+   java -jar  dist/vcffilterjs.jar  -f filter.js
    
 ##fileformat=VCFv4.1
 ##FORMAT=<ID=AD,Number=.,Type=Integer,Description="Allelic depths for the ref and alt alleles in the order listed">
@@ -106,7 +104,88 @@ function accept(v)
 accept(variant);
 ```
 
+### Example 3
+Sample having a unique genotype:
+```javascript
+function accept(ctx)
+	{
+	var x,y,g1,g2,count_same=0;
+	var sampleList=header.getSampleNamesInOrder();
+	/** loop over one sample */
+	for(x=0;x < sampleList.size();++x)
+		{
+		g1=ctx.getGenotype( sampleList.get(x) );
+		/** ignore non-called */
+		if(! g1.isCalled() ) continue;
+		count_same=0;
+		/** loop over the other samples */
+		for(y=0;y< sampleList.size() && count_same==0 ;++y)
+			{
+			if(x==y) continue;/* same sample ?*/
+			g2=ctx.getGenotype( sampleList.get(y) );
+			/** ignore non-called */
+			if(! g2.isCalled() ) continue;
+			/** is g1==g2 ? */
+			if( g1.sameGenotype( g2 ) )
+				{
+				count_same++;
+				}
+			}
+		/* found no other same genotype */
+		if(count_same==0) return true;
+		}
+	return false;
+	}
+accept(variant);
+```
+```bash
+ curl "ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20110521/ALL.chr1.phase1_release_v3.20101123.snps_indels_svs.genotypes.vcf.gz" |\
+gunzip -c |\
+java -jar dist/vcffilterjs.jar  -f select.js |\
+grep -v "#" | cut -f 1-5 
 
+1	13957	rs201747181	TC	T
+1	51914	rs190452223	T	G
+1	54753	rs143174675	T	G
+1	55313	rs182462964	A	T
+1	55326	rs3107975	T	C
+1	55330	rs185215913	G	A
+1	55388	rs182711216	C	T
+1	55416	rs193242050	G	A
+1	55427	rs183189405	T	C
+1	62156	rs181864839	C	T
+1	63276	rs185977555	G	A
+1	66457	rs13328655	T	A
+1	69534	rs190717287	T	C
+1	72148	rs182862337	C	T
+1	77470	rs192898053	T	C
+1	79137	rs143777184	A	T
+1	81949	rs181567186	T	C
+1	83088	rs186081601	G	C
+1	83977	rs180759811	A	G
+1	84346	rs187855973	T	C
+```
+verify:
+```bash
+curl  "ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20110521/ALL.chr1.phase1_release_v3.20101123.snps_indels_svs.genotypes.vcf.gz" |\
+gunzip -c  |\
+grep rs201747181 |\
+cut -f 10- |\
+tr "   " "\n" |\
+cut -d ':' -f 1 |\
+sort |\
+uniq -c
+
+   1013 0|0
+     26 0|1
+      7 1|0
+      1 1|1
+```
+
+
+## History
+
+* 2013-12-13 moved to a standard argc/argv command line
 
 ## See also:
 
