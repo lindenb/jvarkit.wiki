@@ -43,6 +43,7 @@ https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/
 ##See also
 
 * [[VcfSampleRename]]
+* http://plindenbaum.blogspot.fr/2013/07/g1kv37-vs-hg19.html
 
 ##History
 
