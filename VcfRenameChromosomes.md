@@ -146,6 +146,7 @@ X	17819377	.	T	C
 * https://github.com/lindenb/jvarkit/blob/master/src/main/resources/chromnames/g1kv37_to_hg19.tsv
 * https://github.com/lindenb/jvarkit/blob/master/src/main/resources/chromnames/hg19_to_g1kv37.tsv
 * [[VcfSampleRename]]
+* [[BamRenameChromosomes]]
 * http://plindenbaum.blogspot.fr/2013/07/g1kv37-vs-hg19.html
 
 ##History
