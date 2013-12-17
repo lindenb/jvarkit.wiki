@@ -63,6 +63,7 @@ java -jar dist/bamrenamechr.jar \
 @HD	VN:1.4	SO:unsorted
 @SQ	SN:CHROM1	LN:45
 @SQ	SN:CHROM2	LN:40
+@PG	ID:0	PN:com.github.lindenb.jvarkit.tools.misc.ConvertBamChromosomes	VN:dfab75cb8c06e47e9989e59df62ec8f3242934c4	CL:-f /dev/fd/63 /commun/data/packages/samtools-0.1.19/examples/toy.sam
 r001	163	CHROM1	7	30	8M4I4M1D3M	=	37	39	TTAGATAAAGAGGATACTG	*	XX:B:S,12561,2,20,112
 r002	0	CHROM1	9	30	1S2I6M1P1I1P1I4M2I	*	0	0	AAAAGATAAGGGATAAA	*
 r003	0	CHROM1	9	30	5H6M	*	0	0	AGCTAA	*
