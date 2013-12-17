@@ -68,10 +68,7 @@ No definition line  Homo sapiens chromosome 19, alternate assembly HuRef        
 
 ```
 
-
-##See also
-
 ##History
 
-* 2013: [lindenb@master jvarkit-git]$ 
+* 2013
 
