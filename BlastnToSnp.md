@@ -68,7 +68,11 @@ No definition line  Homo sapiens chromosome 19, alternate assembly HuRef        
 
 ```
 
+## See also
+
+* http://www.biostars.org/p/89151
+
 ##History
 
-* 2013
+* 2013 : Create
 
