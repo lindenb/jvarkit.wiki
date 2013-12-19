@@ -30,8 +30,7 @@ $ java -jar dist/blast2sam.jar -r ref.fa (stdin|blastn.xml)
 </table>
 
 ##Source Code
-
-s
+Main code at: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/blast2sam/BlastToSam.java
 ##Example
 
 The following Makefile downloads a reference , generates some FASTQs, align them with blastn and convert it to SAM:
@@ -51,8 +50,7 @@ out.sam: ref.fa ref.fa.fai out.read1.fq out.read2.fq
 		<(cat out.read2.fq | paste - - - - | cut -f 1,2 ) |\
 	tr "\t" "\n" |\
 	sed 's/^@/>/' |\
-	tee jeter.fa |\
-	${BLASTN} -subject ref.fa -dust no -outfmt 5 | tee blast.xml |\
+	${BLASTN} -subject ref.fa -dust no -outfmt 5 | \
 	java -jar ${JVARKIT}/blast2sam.jar -r ref.fa -p 500  |\
 	${SAMTOOLS}/samtools view -Sh -f 2 - > $@
 	
