@@ -21,8 +21,8 @@ $ java -jar dist/vcfmapuniprot.jar (stdin|file.vcf) > out.vcf
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><th>-t (taxon-id)</th><th>default:9606</th></tr>
-<tr><th>-w (milliSec)</th><th>wait between two uniprot queries : -1 = no-wait. default:1000</th></tr>
+<tr><th>-t (taxon-id)</th><td>default:9606</td></tr>
+<tr><th>-w (milliSec)</th><td>wait between two uniprot queries : -1 = no-wait. default:1000</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
