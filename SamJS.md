@@ -3,8 +3,12 @@ Filtering a **SAM**/**BAM** file with **javascript**
 ## Motivation
 Filters a **BAM** using **javascript** ( java rhino engine http://en.wikipedia.org/wiki/Rhino_%28JavaScript_engine%29 ).
 
-See also [[VCFFilterJS]].
- 
+
+## Synopsis
+```bash
+$  java -jar dist/samjs.jar [options] (-e script | -f file ) (f.bam|f.sam|stdin)
+```
+
 ## Compilation
 
 See also [[Compilation]]
@@ -12,10 +16,6 @@ See also [[Compilation]]
 ```bash
 ant samjs
 ```
-
-##History
-
-* Dec 2013: moved to a standard argc/argv command line.
 
 ## Scripting
 The script puts the following variables in the script context:
@@ -32,8 +32,8 @@ The script puts the following variables in the script context:
 <tr><td>-e (script)</td><td>javascript expression.</td></tr>
 <tr><td>-N (long)</td><td>limit to 'N' records. Optional. </td></tr>
 <tr><td>-c (int)</td><td>max records in RAM. Optional. </td></tr>
+<tr><td>-X (fail.bam) Save dicarded reads in that file. Optional. Default: no file.</td><td>max records in RAM. Optional. </td></tr>
 </table>
-
 
 ## Example
 
@@ -59,9 +59,15 @@ EAS188_4:8:12:628:973	89	seq1	18	75	35M	*	0	0	AAATGTGTGGTTTAACTCGTCCATGGCCCAGCAT
 (...)
 ```
 
+##History
+
+* Dec 2013: moved to a standard argc/argv command line.
+* Dec 2013-20: added option -X
+
 See also:
 
 *  http://www.biostars.org/p/75168/#75187
 *  http://www.biostars.org/p/81750/#81759
 *  http://www.biostars.org/p/75354/#75363
 *  http://www.biostars.org/p/77802/#77966
+* [[VCFFilterJS]].
