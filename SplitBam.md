@@ -56,3 +56,7 @@ INFO	2013-07-26 13:35:59	SplitBam	closing group CHROMS_OTHER
 INFO	2013-07-26 13:36:00	SplitBam	closing group Unmapped
 Runtime.totalMemory()=1916600320
 ```
+
+##Source code
+main source code at : https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/splitbam/SplitBam.java?source=cc
+
