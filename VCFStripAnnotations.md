@@ -6,7 +6,7 @@ Removes one or more field from the INFO column of a VCF.
 ## Synopsis
 
 ```bash
-$ 
+$ java -jar dist/vcfstripannot.jar[options] (stdin|in.vcf) > out.vcf
 ```
 
 
