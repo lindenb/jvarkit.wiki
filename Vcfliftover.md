@@ -27,6 +27,7 @@ The **##contig=** lines are not changed.
 <tr><th>-f (chain-file)</th><td>LiftOver file. For example: http://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg18.over.chain.gz .  Required.</td></tr>
 <tr><th>-m (double)</th><td>lift over min-match. default:0.95</td></tr>
 <tr><th>-X (file.vcf)</th><td>write variants failing the liftOver here. Optional.</td></tr>
+<tr><th> -D (reference)</th><td>indexed reference file with the new sequence dictionary. Optional.</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
