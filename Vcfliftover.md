@@ -18,7 +18,9 @@ $ java -jar dist/vcfliftover.jar -f file.chain [options] (stdin|file.vcf) > out.
 
 ##Warning
 
-The **##contig=** lines are not changed.
+The **##contig=** lines are not changed if option -D is not used.
+
+The program currently doesn't look at the strand.
 
 ##Options
 
