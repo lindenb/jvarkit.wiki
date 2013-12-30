@@ -26,6 +26,10 @@ $ ant bam2wig
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level .</td></tr>
 </table>
 
+##Source code
+
+Main source code: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/bam2wig/Bam2Wig.java
+
 ##Example
 
 the input file
