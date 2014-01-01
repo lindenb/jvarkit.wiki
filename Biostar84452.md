@@ -21,6 +21,8 @@ $ java -jar dist/biostar84452.jar (stdin|in.bam|in.sam) > out.sam
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
+<tr><th>-b</th><td>binary output</td></tr>
+<tr><th>-c (integer)</th><td>compression level</td></tr>
 <tr><th>-o (file.bam)</th><td>output (default:stdout)</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
