@@ -11,15 +11,24 @@ ant cmpbams
 ## Options
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><td>IN=File</td><td>BAM files to process.  This option must be specified at least 2 times. </td></tr>
-<tr><td>REGION=String</td><td>restrict to that region (chr:start-end)  Default value: null. </td></tr>
-<tr><td>USESAMFLAG=Boolean</td><td>use SAM Flag when comparing.  Default value: false. Possible values: {true, false} </td></tr>
-<tr><td>CIGAR=Boolean</td><td>use Cigar String when comparing.</td></tr>
+<tr><th>-d (dist)</th><td>distance tolerance between two alignments.</td></tr>
+<tr><th>-r (region)</th><td>restrict to that region chr:start-end</td></tr>
+<tr><th>-F</th><td>use SAM Flag when comparing.</td></tr>
+<tr><th>-C</th><td>use CIGAR when comparing.</td></tr>
+<tr><th>-n (int)</th><td>MaxRecords In RAM. Optional.</td></tr>
+<tr><th>-T (dir)</th><td>Add this tmp directory. Optional</td></tr>
+<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
+<tr><th>-v</th><td>print version and exit.</td></tr>
+<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
 </table>
+##Source Code
+
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/cmpbams/CompareBams2.java
 
 ## History
 
 * 20131115 : added option CIGAR
+* 20140107 : moved to a standard argc/argv cmd
 
 ## Example
 
@@ -34,14 +43,14 @@ samtools view  file1.bam K01:2179-2179 |\
 Use [[SamGrep]] to retieve the reads in the 3 bams:
 
 ```bash
-java -jar dist/samgrep.jar ONE=false N=names.txt I=file1.bam > tmp1.sam
-java -jar dist/samgrep.jar ONE=false N=names.txt I=file2.bam > tmp2.sam
-java -jar dist/samgrep.jar ONE=false N=names.txt I=file3.bam > tmp3.sam
+java -jar dist/samgrep.jar -f names.txt file1.bam > tmp1.sam
+java -jar dist/samgrep.jar -f names.txt file2.bam > tmp2.sam
+java -jar dist/samgrep.jar -f names.txt file3.bam > tmp3.sam
 ```
 Run CmpBams :
 
 ```bash
-$ java -jar dist/cmpbams.jar IN=tmp1.sam IN=tmp2.sam IN=tmp3.sam FLG=true CIGAR=true
+$ java -jar dist/cmpbams.jar -F -C tmp1.sam tmp2.sam tmp3.sam
 
 #READ-Name	tmp1.sam tmp2.sam|tmp1.sam tmp3.sam|tmp2.sam tmp3.sam	tmp1.sam	tmp2.sam	tmp3.sam
 HWI-1KL149:20:C1CU7ACXX:1:1101:17626:32431/1	EQ|EQ|EQ	K01:2136=83/43M3I54M	K01:2136=83/43M3I54M	K01:2136=83/43M3I54M
