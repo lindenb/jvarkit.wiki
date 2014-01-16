@@ -1,6 +1,6 @@
 ##Motivation
 
-Find jaspar patterns in FASTA sequences. Reports a BED file.
+Find jaspar ( http://jaspar.genereg.net/ ) patterns in FASTA sequences. Reports a BED file.
 
 ##Compilation
 
@@ -13,7 +13,7 @@ $  ant genomicjaspar
 ##Synopsis
 
 ```
-$ java -jar dist/genomicjaspar.jar -J (stdin|file) 
+$ java -jar dist/genomicjaspar.jar -J jaspar.pfm (stdin|file) 
 ```
 
 ##Options
@@ -52,6 +52,7 @@ $ java -jar dist/genomicjaspar.jar  -J pfm_vertebrates.txt human_g1k_v37.fasta
 
 * [[VcfJaspar]]
 * http://www.biostars.org/p/90823/
+* http://jaspar.genereg.net/
 
 ##History
 
