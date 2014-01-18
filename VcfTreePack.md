@@ -1,6 +1,7 @@
 ##Motivation
 
 Create a [TreeMap](http://www.cs.umd.edu/hcil/treemap-history/) from one or more VCF.
+Ouput is a SVG file.
 
 ##Compilation
 
