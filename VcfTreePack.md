@@ -38,8 +38,9 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 $ echo 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 X Y MT |\
 tr " " "\n" |\
 awk '{printf("ftp://ftp.ncbi.nih.gov/snp/organisms/human_9606/VCF/ByPopulation/YRI-1412-%s.vcf.gz\n",$1);}' |\
-xargs java -jar dist/vcftreepack.jar -e 'chrom sample genotype' -x 5000x5000 > output.svg
+xargs java -jar dist/vcftreepack.jar -e 'sample genotype' -x 5000x5000 > output.svg
 ```
+![sample/genotype](https://pbs.twimg.com/media/BeR15u-CAAAwE9Z.png:large)
 
 ##See also
 
