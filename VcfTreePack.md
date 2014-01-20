@@ -44,7 +44,7 @@ xargs java -jar dist/vcftreepack.jar -e 'sample genotype' -x 5000x5000 > output.
 
 ##See also
 
-* [[VcfTreePack]]
+* [[BamTreePack]]
 * http://www.cs.umd.edu/hcil/treemap-history/
 
 ##History
