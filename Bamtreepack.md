@@ -40,7 +40,7 @@ $ java  -jar dist/bamtreepack.jar -e 'sample samflag'  \
   "ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/phase1/data/NA12273/alignment/NA12273.mapped.ILLUMINA.bwa.CEU.low_coverage.20101123.bam" > out.svg
 
 ```
-![sample/genotype](https://pbs.twimg.com/media/BeR15u-CAAAwE9Z.png:large)
+![sample/samflag](https://pbs.twimg.com/media/BeaCYQgCEAAZxio.png:large)
 
 ##See also
 
