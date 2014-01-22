@@ -21,7 +21,7 @@ $ java -jar dist/genomicjaspar.jar -J jaspar.pfm (stdin|file)
 <table>
 <tr><th>Option</th><th>Description</th></tr>
 <tr><th>-J (uri)</th><td>jaspar PFM uri/file. required. example: http://jaspar.genereg.net/html/DOWNLOAD/JASPAR_CORE/pfm/nonredundant/pfm_vertebrates.txt </td></tr>
-<tr><th>-f (0<ratio<1)</th><td>raction of best score. default:0.95</td></tr>
+<tr><th>-f (0<ratio<1)</th><td>ratio of best score. default:0.95</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
