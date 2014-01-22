@@ -38,7 +38,7 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 $ $ curl -s "ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data/NA21144/sequence_read/ERR047877.filt.fastq.gz" |\
    gunzip -c | java -jar dist/fastqrecordtreepack.jar -e 'word5'  > output.svg
 ```
-
+![fastq](https://pbs.twimg.com/media/Bem-_tVCEAA9uT1.jpg:large)
 
 ##See also
 
