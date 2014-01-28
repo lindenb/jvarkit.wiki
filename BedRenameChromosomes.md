@@ -55,7 +55,8 @@ uc011ncc.1	Y	-	59358328	59360854	59358328	59358328	3	59358328,59360006,59360500,
 
 ##See also
 
-*
+* [[BamRenameChromosomes]]
+* [[VcfRenameChromosomes]]
 
 ##History
 
