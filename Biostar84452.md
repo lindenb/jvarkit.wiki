@@ -24,6 +24,7 @@ $ java -jar dist/biostar84452.jar (stdin|in.bam|in.sam) > out.sam
 <tr><th>-b</th><td>binary output</td></tr>
 <tr><th>-c (integer)</th><td>compression level</td></tr>
 <tr><th>-o (file.bam)</th><td>output (default:stdout)</td></tr>
+<tr><th>-t (tag)</th><td>tag to flag samrecord as processed. default:XS</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
@@ -61,4 +62,5 @@ r002	0	ref	9	30	1S2I6M1P1I1P1I4M2I	*	0	0	AAAAGATAAGGGATAAA	*
 ##History
 
 * 2013: Creation
+* 2014-Fev: modified for Jean-Marc Lassance. Added option -t for compatibility with cufflinks.
 
