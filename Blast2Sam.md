@@ -21,7 +21,7 @@ $ java -jar dist/blast2sam.jar -r ref.fa (stdin|blastn.xml)
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><th>-r (file)</th><td>fasta sequence file indexed with picard. Required.</td></tr>
+<tr><th>-r (file)</th><td>fasta sequence file indexed with picard/samtools faidx. Required.</td></tr>
 <tr><th>-o (file.bam)</th><td>filename out . Default: SAM stdout</td></tr>
 <tr><th>-p (int expected size)</th><td>input is an interleaved list of sequences forward and reverse (paired-ends)</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
