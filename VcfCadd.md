@@ -22,7 +22,7 @@ $ java -jar dist/vcfcadd.jar [options] (stdin|file.vcf)
 <table>
 <tr><th>Option</th><th>Description</th></tr>
 <tr><th>-u (uri)</th><td>Combined Annotation Dependent Depletion (CADD) Tabix index file/URL . Faster is the uri is a local file. Default: http://krishna.gs.washington.edu/download/CADD/v1.0/whole_genome_SNVs.tsv.gz</td></tr>
-<tr><th>-d (int)</th><td>buffer size . Default:100000</td></tr>
+<tr><th>-b (int)</th><td>buffer size . Default:100000</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
