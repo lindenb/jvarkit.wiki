@@ -20,7 +20,9 @@ ant vcfstripannot
 ## Options
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><td>-k (KEY)</td><td>remove this INFO key  This option may be specified 0 or more times. </td></tr>
+<tr><td>-k (key)  </td><td>remove this INFO attribute. '*'= all keys</td></tr>
+<tr><td>-f (format)  </td><td>remove this FORMAT attribute. '*'= all keys BUT GT/DP/AD/GQ/PL</td></tr>
+<tr><td>-F (filter) </td><td> remove this FILTER. '*'= all keys.</td></tr>
 <tr><td>-F </td><td>Reset the FILTER column  Default value: false. </td></tr>
 </table>
 
@@ -42,5 +44,12 @@ chr13	48873835	.	G	A	58.95	.	AF=1.00;DP=3;Dels=0.00;FS=0.000;HRun=1;HaplotypeSco
 chr20	36779424	.	G	A	128.76	.	AF=0.13;DP=196;Dels=0.00;FS=1.447;HRun=0;HaplotypeScore=4.5749;MQ=36.22;MQ0=0;MQRankSum=-0.814;QD=3.90;ReadPosRankSum=-0.570	GT:AD:DP:GQ:PL	0/0:49,1:52:63.68:0,64,969	0/0:17,0:17:30.05:0,30,320	0/0:93,0:94:99:0,216,2384	0/1:24,9:33:99:165,0,505
 chrX	17819377	.	T	C	7515.25	.	AF=1.00;DP=319;Dels=0.00;FS=0.000;HRun=1;HaplotypeScore=7.7850;MQ=36.33;MQ0=0;QD=23.56	GT:AD:DP:GQ:PL	1/1:0,125:126:99:2343,237,0	1/1:0,26:26:78.14:837,78,0	1/1:0,90:92:99:2640,244,0	1/1:0,74:75:99:1695,171,0
 ```
+##Source Code
+
+Main code is:  https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/vcfstripannot/VCFStripAnnotations.java
 
 
+##History
+
+* 2014: Creation
+* 2014-Feb: added option '*'
