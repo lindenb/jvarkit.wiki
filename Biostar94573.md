@@ -85,7 +85,6 @@ generate the VCF
 $ curl https://raw.github.com/biopython/biopython/master/Tests/Clustalw/opuntia.aln" |\
   java -jar dist/biostar94573.jar
 
-
 ##fileformat=VCFv4.1
 ##Biostar94573CmdLine=
 ##Biostar94573Version=ca765415946f3ed0827af0773128178bc6aa2f62
@@ -94,15 +93,9 @@ $ curl https://raw.github.com/biopython/biopython/master/Tests/Clustalw/opuntia.
 ##INFO=<ID=DP,Number=1,Type=Integer,Description="Approximate read depth.">
 ##contig=<ID=chrUn,length=156>
 #CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	gi|6273284|gb|AF191658.1|AF191	gi|6273285|gb|AF191659.1|AF191	gi|6273286|gb|AF191660.1|AF191	gi|6273287|gb|AF191661.1|AF191	gi|6273289|gb|AF191663.1|AF191	gi|6273290|gb|AF191664.1|AF191	gi|6273291|gb|AF191665.1|AF191
-chrUn	8	.	N	T,A	.	.	DP=7	GT:DP	1:1	1:1	2:1	1:1	1:1	1:1	1:1
-chrUn	13	.	N	A,G	.	.	DP=7	GT:DP	1:1	1:1	1:1	1:1	2:1	2:1	2:1
-chrUn	56	.	N	ATA,ATATATATATA,A,ATATA	.	.	DP=7	GT:DP	1:1	3:1	3:1	3:1	4:1	4:1	2:1
-chrUn	74	.	N	TCA,TAT	.	.	DP=7	GT:DP	1:1	1:1	2:1	1:1	1:1	1:1	1:1
-chrUn	81	.	N	C,T	.	.	DP=7	GT:DP	2:1	2:1	2:1	2:1	1:1	1:1	1:1
-chrUn	91	.	N	T,C	.	.	DP=7	GT:DP	2:1	2:1	1:1	1:1	1:1	1:1	1:1
-chrUn	137	.	N	C,T	.	.	DP=7	GT:DP	2:1	1:1	2:1	2:1	2:1	2:1	2:1
-chrUn	149	.	N	A,G	.	.	DP=7	GT:DP	2:1	2:1	2:1	2:1	1:1	2:1	2:1
-
+chrUn	8	.	T	A	.	.	DP=7	GT:DP	0:1	0:1	1:1	0:1	0:1	0:1	0:1
+chrUn	13	.	A	G	.	.	DP=7	GT:DP	0:1	0:1	0:1	0:1	1:1	1:1	1:1
+chrUn	56	.	A	ATA,ATATATATATA,ATATA	.	.	DP=7	GT:DP	1:1	0:1	0:1	0:1	3:1	3:1	2:1
 ```
 
 ##See also
