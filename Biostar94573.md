@@ -1,6 +1,6 @@
 ##Motivation
 
-Getting a VCF file from a CLUSTAW alignement. See also http://www.biostars.org/p/94573/
+Getting a VCF file from a CLUSTAW alignment. See also http://www.biostars.org/p/94573/
 
 input is a clustalw file like: https://github.com/biopython/biopython/blob/master/Tests/Clustalw/opuntia.aln
 
