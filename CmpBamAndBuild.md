@@ -33,7 +33,7 @@ $ java -jar distcmpbamsandbuild.jar [options] -c A_to_B.chain bamA.bam bamB.bam
 
 ##Source Code
 
-Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/cmpbams/CmpBamAndBuild.java
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/cmpbams/CompareBamAndBuild.java
 
 ##Example
 The following **Makefile** compares two BAMs mapped on hg19 and hg38.
