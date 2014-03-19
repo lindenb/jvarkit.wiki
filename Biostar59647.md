@@ -105,6 +105,7 @@ e">0</flags>
 ##See also
 
 * [[SAM2Tsv]]
+* cited in http://biorxiv.org/content/early/2014/01/21/001834 "Illumina TruSeq synthetic long-reads empower de novo assembly and resolve complex, highly repetitive transposable elements"
 
 ##History
 
