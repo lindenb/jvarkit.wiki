@@ -182,7 +182,7 @@ x2	0	ref2	20	T	30	22	t	M
 ##History
 
 * Moved to a standard argc/argv command line
-* added qual and samflag. Fixed a bug in soft-clip
+* 2014-04: added qual and samflag. Fixed a bug in soft-clip
 
 
 ##See also
