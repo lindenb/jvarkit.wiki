@@ -54,6 +54,11 @@ HWI-1KL149:61:D2C11ACXX:4:1205:18030:70811	83	8	833209	60	53M2927N34M1D14M	=	833
 
 ```
 
+converted to BED12 with bedtools/**bamToBed** and visualized in the UCSC genome browser... :
+
+
+![http://i.imgur.com/NccxWdT.jpg](http://i.imgur.com/NccxWdT.jpg)
+
 ##See also
 
 *
