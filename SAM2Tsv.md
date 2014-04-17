@@ -179,6 +179,11 @@ x2	0	ref2	20	T	30	22	t	M
 :    x2        1 ggttttataaaacaattaagt 21      
 (...)   
 ```
+
+## Main source code
+
+https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/sam2tsv/Sam2Tsv.java
+
 ##History
 
 * Moved to a standard argc/argv command line
