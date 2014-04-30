@@ -23,6 +23,10 @@ picard.version=1.100
 picard.dir=/home/lindenb/package/picard-tools-${picard.version}
 ```
 
+## berkeleyDB
+
+a few tools required oracle berkeleyDB . See [[BerkeleyDB]].
+
 ## proxy Settings
 
 Working behind a proxy ? Edit the file build.dtd.
