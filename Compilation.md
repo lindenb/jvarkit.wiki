@@ -25,7 +25,7 @@ picard.dir=/home/lindenb/package/picard-tools-${picard.version}
 
 ## berkeleyDB
 
-a few tools required oracle berkeleyDB . See [[BerkeleyDB]].
+optional: a few tools required oracle berkeleyDB . See [[BerkeleyDB]].
 
 ## proxy Settings
 
