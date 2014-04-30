@@ -22,6 +22,12 @@ $ ant ngsfilessummary
 <tr><th>-L (level) </th><td>log level. One of java.util.logging.Level. Optional.</td></tr>
 </table>
 
+
+##Source Code
+
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/ngsfiles/NgsFilesSummary.java
+
+
 ## Example
 
 ```bash
@@ -39,4 +45,7 @@ SAMPLE2	VCF	/projects/align01/Samples/SAMPLE2/VCF/SAMPLE2_variations.freebayes.v
 SAMPLE2	VCF	/projects/align01/Samples/SAMPLE2/VCF/SAMPLE2_variations.gatk.vcf.gz	106390	Mon Jun 17 11:57:19 CEST 2013
 SAMPLE2	VCF	/projects/align01/Samples/SAMPLE2/VCF/SAMPLE2_variations.samtools.vcf.gz	52709	Mon Jun 17 11:58:04 CEST 2013
 ```
+## Example
+
+* 20014-04: moved package
 
