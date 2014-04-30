@@ -4,6 +4,8 @@ Build a persistent database of NGS file. Dump as XML.
 
 ##Compilation
 
+This tool requires [[BerkeleyDB]].
+
 See also [[Compilation]].
 
 ```bash
