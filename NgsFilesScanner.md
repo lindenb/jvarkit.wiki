@@ -2,6 +2,12 @@
 
 Build a persistent database of NGS file. Dump as XML.
 
+Files handled:
+
+* illumina fastq files
+* bam files
+* vcf files
+
 ##Compilation
 
 This tool requires [[BerkeleyDB]].
