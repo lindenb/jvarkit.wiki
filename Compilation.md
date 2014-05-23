@@ -20,9 +20,7 @@ $ git submodule init
 $ git submodule update
 $ git submodule foreach git pull origin master
 $ cd htsjdk
-# the JAVA6_HOME : the path to the java directory containing the java dev-kit.
-# for example On my computer it is /commun/data/package/jdk1.7.0_01
-$ JAVA6_HOME=/your/path/to/JAVA_HOME ant
+$ ant
 $ cd ..
 
 ```
