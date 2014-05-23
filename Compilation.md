@@ -23,6 +23,7 @@ $ cd htsjdk
 # for example On my computer it is /commun/data/package/jdk1.7.0_01
 $ JAVA6_HOME=/your/path/to/JAVA_HOME ant
 $ cd ..
+$ git submodule foreach git pull origin master
 ```
 
 
