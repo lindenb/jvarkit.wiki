@@ -18,7 +18,6 @@ ant samgrep
 <tr><th>-n (int)</th><td>when found, remove the read from the list of names when found more that 'n' time (increase speed).</td></tr>
 <tr><th>-V </th><td>invert.</td></tr>
 <tr><th>-o (filename)</th><td>output file. default: stdout.</td></tr>
-<tr><th>-c (int)</th><td>compression level.</td></tr>
 <tr><th>-b</th><td>force binary.</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
