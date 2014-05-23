@@ -14,6 +14,13 @@ How to download and install jvarkit.
 git clone "https://github.com/lindenb/jvarkit.git"
 cd jvarkit.git
 ```
+for the branch htsjdk (currently in dev) 
+```
+git submodule init
+git submodule update
+```
+
+
 ## edit 'build.properties'
 
 edit **build.properties** to configure the project. Something like:
