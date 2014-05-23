@@ -35,7 +35,7 @@ picard.version=1.100
 picard.dir=/home/lindenb/package/picard-tools-${picard.version}
 ```
 
-## berkeleyDB
+## berkeleyDB (OPTIONAL)
 
 optional: a few tools required oracle berkeleyDB . See [[BerkeleyDB]].
 
