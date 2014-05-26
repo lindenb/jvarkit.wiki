@@ -218,4 +218,21 @@ $  java -jar dist/vcf2rdf.jar < in.vcf | xmllint --format -
 </rdf:RDF>
 
 ```
-
+## Example
+load with jena TDB
+```
+(cd /home/lindenb/src/jvarkit-git/ && ant vcf2rdf)
+export JENAROOT=/home/lindenb/package/apache-jena-2.11.0
+ 
+rm -rf TMPTDB
+for F in *.vcf.gz
+do
+gunzip -c ${F} |\
+java -jar ${HOME}/src/jvarkit-git/dist/vcf2rdf.jar > tmp.rdf
+${JENAROOT}/bin/tdbloader2 --loc=TMPTDB tmp.rdf
+du -hs TMPTDB
+done
+rm tmp.rdf
+${JENAROOT}/bin/tdbdump --loc=TMPTDB | head -n 100
+```
+loaded 78,258 variants / 20 Mbytes in Jena/TDB 11,193,250 triples / 892Mbytes 
