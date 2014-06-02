@@ -45,7 +45,7 @@ $ java -jar dist/sigframe.jar -R ref.fasta tabix1.gz tabix2.gz  tabix3.gz
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><th>-R</th><td>The reference sequence as a FASTA file and indexed with samtools faidx. Required</td></tr>
+<tr><th>-R</th><td>The reference sequence as a FASTA file and indexed with samtools faidx or simply, the faidx file itself (used to get the number & the order of the chromosomes). Required</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
