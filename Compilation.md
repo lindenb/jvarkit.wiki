@@ -20,6 +20,7 @@ $ git submodule init
 $ git submodule update
 $ git submodule foreach git pull origin master
 $ cd htsjdk
+$ ant clean
 $ ant
 $ cd ..
 
