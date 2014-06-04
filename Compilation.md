@@ -10,7 +10,7 @@ Since June 2014, I've moved the whole code from picard ( http://picard.sourcefor
 ## Download & Install
 
 ```bash
-$ git clone -b htsjdk "https://github.com/lindenb/jvarkit.git"
+$ git clone "https://github.com/lindenb/jvarkit.git"
 $ cd jvarkit
 $ git submodule init
 $ git submodule update
