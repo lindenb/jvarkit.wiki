@@ -1,40 +1,49 @@
-How to download and install jvarkit.
+How to download and install **jvarkit**.
 
 ## Requirements / Dependencies
 
-
 * java 1.7 http://www.oracle.com/technetwork/java/index.html
 * Apache Ant http://ant.apache.org/ ( tested with 1.7.1 )
-* The picard Library **1.100** http://sourceforge.net/projects/picard/
 
+Since June 2014, I've moved the whole code from picard ( http://picard.sourceforge.net/ ) to htsjdk ( https://github.com/samtools/htsjdk/ ). See [[Htsjdk]].
 
 ## Download & Install
 
 ```bash
-git clone "https://github.com/lindenb/jvarkit.git"
-cd jvarkit.git
-```
-for the branch htsjdk (future realease, currently in beta-dev, skip that paragraph please) 
-```
+$ git clone -b htsjdk "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
 $ git submodule init
 $ git submodule update
-$ git submodule foreach git pull origin master
 $ cd htsjdk
 $ ant clean
 $ ant
 $ cd ..
+```
+## Update
 
+(is it the right way to update a submodule ?)
+```
+$ cd jvarkit
+$ git pull origin
+$ git submodule update
+$ cd htsjdk
+$ ant clean
+$ ant
+$ cd ..
 ```
 
 
-## edit 'build.properties'
+## edit 'build.properties' (optional)
 
-edit **build.properties** to configure the project. Something like:
+The file **build.properties** can be edited to override/add some paths.
+By default it is empty, or all lines are commented.
+For example, it is the place to set the path  for [[BerkeleyDB]]. 
 
-```
-picard.version=1.100
-picard.dir=/home/lindenb/package/picard-tools-${picard.version}
-```
+
+## Compilation
+
+there is no 'compile-all', each target should be compiled independently
+
 
 ## berkeleyDB (OPTIONAL)
 
