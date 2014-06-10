@@ -1,4 +1,3 @@
-
 ## Motivation
 
 "Sequence logo ( http://weblogo.berkeley.edu/logo.cgi ) for different alleles or generated from SAM/BAM" http://www.biostars.org/p/73021
@@ -17,15 +16,21 @@ ant sam4weblogo
 
 <table>
 <tr><th>Name</th><th>Description</th></tr>
-<tr><td>INPUT=File</td><td>A BAM file to process.  Required. </td></tr>
-<tr><td>REGION=REGION</td><td> String Region to observe: chrom:start-end  Required.</td></tr>
+<tr><td>-c</td><td>use clipped bases</td></tr>
+<tr><td>-r (chrom:start-end)</td><td> String Region to observe: chrom:start-end  Required.</td></tr>
+<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
+<tr><th>-v</th><td>print version and exit.</td></tr>
+<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
+<tr><th>--doap</th><td>prints a DOAP+XML description of the program and exit</td></tr>
 </table>
 
+## Source code:
 
+main code at https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/sam4weblogo/SAM4WebLogo.java
 
 ## Example
 ```bash
-$ java -jar dist/sam4weblogo.jar I=sorted.bam R=seq1:80-110 2> /dev/null | head -n 50
+$ java -jar dist/sam4weblogo.jar -r seq1:80-110  sorted.bam  2> /dev/null | head -n 50
 >B7_593:4:106:316:452/1
 TGTTG--------------------------
 >B7_593:4:106:316:452a/1
@@ -69,3 +74,10 @@ TGTGGGGGCCGCAGTG---------------
 >EAS192_3:5:223:142:410b/1
 TGGGGGGGGCGCAGT----------------
 ```
+## History
+
+* June 2014 : moved to standard argc/argv. Loop over cigar string instead of locusIterator
+
+## See also
+
+* https://www.biostars.org/p/103052/
