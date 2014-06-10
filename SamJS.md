@@ -70,4 +70,5 @@ See also:
 *  http://www.biostars.org/p/81750/#81759
 *  http://www.biostars.org/p/75354/#75363
 *  http://www.biostars.org/p/77802/#77966
+*  https://www.biostars.org/p/103052
 * [[VCFFilterJS]].
