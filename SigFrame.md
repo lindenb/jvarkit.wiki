@@ -4,6 +4,9 @@ SigFrame displays CGH/ position+values in a GUI
 
 It is a copy of an old program I wrote ( https://code.google.com/p/code915/source/browse/trunk/sigframe/src/java/fr/inserm/umr915/sigframe/gui/SigFrame.java?r=277 ) but this version uses **tabix** datafiles.
 
+![screenshot](https://raw.githubusercontent.com/lindenb/jvarkit/master/doc/sigframe.jpg)
+
+
 ##Compilation
 
 See also [[Compilation]].
