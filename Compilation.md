@@ -2,7 +2,7 @@ How to download and install **jvarkit**.
 
 ## Requirements / Dependencies
 
-* java 1.7 http://www.oracle.com/technetwork/java/index.html
+* java 1.7 http://www.oracle.com/technetwork/java/index.html (**NOT the new Java 8**)
 * Apache Ant http://ant.apache.org/ ( tested with 1.7.1 )
 
 Since June 2014, I've moved the whole code from picard ( http://picard.sourceforge.net/ ) to htsjdk ( https://github.com/samtools/htsjdk/ ). See [[Htsjdk]].
