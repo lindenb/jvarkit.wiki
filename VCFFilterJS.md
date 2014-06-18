@@ -18,6 +18,10 @@ $ ant vcffilterjs
 <tr><th>Option</th><th>Description</th></tr>
 <tr><td>-f (file)</td><td>javascript file </td></tr>
 <tr><td>-e (expression)</td><td>javascript expression  </td></tr>
+<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
+<tr><th>-v</th><td>print version and exit.</td></tr>
+<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
+<tr><th>--doap</th><td>prints a DOAP+XML description of the program and exit</td></tr>
 </table>
 
 the script binds the following variables:
@@ -56,7 +60,7 @@ myfilterFunction();
 ```
 
 ```bash
-$ curl -s "https://raw.github.com/jamescasbon/PyVCF/master/vcf/test/gatk.vcf" |\
+$ curl -sL "https://raw.github.com/jamescasbon/PyVCF/master/vcf/test/gatk.vcf" |\
    java -jar  dist/vcffilterjs.jar  -f filter.js
    
 ##fileformat=VCFv4.1
@@ -181,6 +185,12 @@ uniq -c
       7 1|0
       1 1|1
 ```
+### Example 4
+filter homozygotes for sample NA12878
+```bash
+curl -sL "https://raw.github.com/jamescasbon/PyVCF/master/vcf/test/gatk.vcf" |\
+java -jar dist/vcffilterjs.jar -e 'variant.getGenotype("NA12878").isHom()'
+```
 
 
 ## History
@@ -189,6 +199,7 @@ uniq -c
 
 ## See also:
 
+*  https://www.biostars.org/p/104021/#104041
 *  http://www.biostars.org/p/80860/#80867
 *  http://www.biostars.org/p/83041/#83128
 *  http://www.biostars.org/p/72758/#72767
