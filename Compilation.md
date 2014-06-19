@@ -47,7 +47,12 @@ there is no 'compile-all', each target should be compiled independently
 
 ## berkeleyDB (OPTIONAL)
 
-optional: a few tools required oracle berkeleyDB . See [[BerkeleyDB]].
+optional: a few tools require oracle berkeleyDB . See [[BerkeleyDB]].
+
+## Mysql (OPTIONAL)
+
+optional: a few tools require the java driver for the SQL database . See [[Mysql]].
+
 
 ## proxy Settings
 
