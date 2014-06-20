@@ -72,3 +72,11 @@ no proxy, set build.dtd to
 <!ENTITY xjcproxyarg "">
 (...)
 ```
+
+
+## note to self
+to tell git ignore the config' changes:
+```
+git update-index --assume-unchanged build.properties 
+git update-index --assume-unchanged build.dtd
+```
