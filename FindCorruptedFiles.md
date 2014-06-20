@@ -1,5 +1,5 @@
 ## Motivation
-Reads filename from stdin and prints corrupted NGS files (VCF/BAM/FASTQ). 
+Reads filename from stdin and prints corrupted NGS files (VCF/BAM/FAST/BED). 
 
 When a parallel workflow/Makefile/cluster/qmake fails, some files may be truncated, this tool will detect the files having a problem.
 
@@ -16,7 +16,7 @@ ant findcorruptedfiles
 <table>
 <tr><th>Option</th><th>Description</th></tr>
 <tr><td>-V (arg)</td><td>picard validation stringency</td></tr>
-<tr><td>-N (Long)</td><td>number of features (sam-record, variant, fastq) to read. -1= read everything.   Default value: 100.</td></tr>
+<tr><td>-N (Long)</td><td>number of features (sam-record, variant, fastq, Bed) to read. -1= read everything.   Default value: 100.</td></tr>
 </table>
 
 ## Example
@@ -27,3 +27,7 @@ java -jar dist/findcorruptedfiles.jar \
 	-V SILENT 2> /dev/null > redo.txt
 	
 ```
+## History
+
+* 2014-06-20 added BED support.
+ 
