@@ -37,7 +37,7 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 
 ```bash
 $ find ./ -name "*.vcf" -o -name "*.vcf.gz" |\
-   java -jar dist/__TODO__.jar -p "chr1:1234" 
+   java -jar dist/findamutation.jar -p "chr1:1234" 
 ```
 ```
 htsjdk/testdata/htsjdk/samtools/intervallist/IntervalListFromVCFTestManual.vcf	1	8216713	8216713	yossi-1		NA12878	HET	A G
