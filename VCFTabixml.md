@@ -5,7 +5,7 @@ Annotate a value from a vcf+xml file.4th column of the BED indexed with TABIX is
 <properties><property key='key1'>value1</property><property key='key2'>values1</property></properies>
 ```
 
-INFO fields. Carriage returns will be removed.Parameters to be passed to the stylesheet:
+Carriage returns will be removed.Parameters to be passed to the stylesheet:
 
 * vcfchrom (string)
 * vcfpos(int)
