@@ -1,6 +1,9 @@
 ##Motivation
 
-Download data from **EVS** http://evs.gs.washington.edu/EVS as a BED chrom/start/end/XML
+Download data from **EVS** http://evs.gs.washington.edu/EVS as a BED chrom/start/end/XML.
+
+Note: Before indexing with tabix, you should perform a `sort| uniq` to remove duplicate data.
+
 For later use, see [[VCFTabixml]].
 
 ## Compilation
