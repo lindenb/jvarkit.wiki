@@ -1,5 +1,18 @@
 ##Motivation
-Annotate a value from a vcf+xml file.4th column of the BED indexed with TABIX is a XML string.It will be processed with the xslt-stylesheet and should procuce a xml result &lt;properties>&lt;property key='key1'>value1&lt;/property>&lt;property key='key2'>values1&lt;/property>&lt;/properies> INFO fields. Carriage returns will be removed.Parameters to be passed to the stylesheet: vcfchrom (string) vcfpos(int) vcfref(string) vcfalt(string). Version: 1.0
+Annotate a value from a vcf+xml file.4th column of the BED indexed with TABIX is a XML string.It will be processed with the xslt-stylesheet and should procuce a xml result
+
+```xml
+<properties><property key='key1'>value1</property><property key='key2'>values1</property></properies>
+```
+
+INFO fields. Carriage returns will be removed.Parameters to be passed to the stylesheet:
+
+* vcfchrom (string)
+* vcfpos(int)
+* vcfref(string)
+* vcfalt(string).
+
+Version: 1.0
 See also evs2bed
 
 ##Compilation
