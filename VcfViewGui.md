@@ -33,7 +33,7 @@ $  java -jar dist/vcfviewgui.jar file1.vcf.gz file2.vcf.gz
 
 ##See also
 
-*
+* [[JavaWebStart]]
 
 ##History
 
