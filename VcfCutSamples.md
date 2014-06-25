@@ -48,6 +48,7 @@ chr1	156011444	.	T	C	2523.46	.	AC=4;AF=0.50;AN=8;BaseQRankSum=-0.490;CSQ=missens
 
 ##See also
 
+* [[AlleleFrequencyCalculator]]
 * http://vcftools.sourceforge.net/htslib.html#subset
 
 ##History
