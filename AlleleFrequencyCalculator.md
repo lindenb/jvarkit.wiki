@@ -1,6 +1,8 @@
 ##Motivation
 
-Calculate Allele Frequency from VCF file
+Calculate Allele Frequency from a **VCF** file.
+
+The most frequent **ALT** allele is used.
 
 ##Compilation
 
