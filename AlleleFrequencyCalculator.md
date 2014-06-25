@@ -50,7 +50,7 @@ CHR	POS	ID	REF	ALT	TOTAL_CNT	ALT_CNT	FRQ
 
 ##See also
 
-* [VcfCutSamples]
+* [[VcfCutSamples]]
 
 #History
 
