@@ -3,6 +3,9 @@ At the time of writing this page, some applications using the **java web start t
 
 http://cardioserve.nantes.inserm.fr/~lindenb/jvarkit/jnlp/
 
+
+Please, use the oracle version of javaweb start.
+
 ## Running an application
 
 if your browser is properly configured you can run an application by just clicking on the *.jnlp file.
