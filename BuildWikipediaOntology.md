@@ -2,8 +2,11 @@
 
 Build a simple RDFS/XML ontology from Wikipedia Categories.
 
+## Screenshot
 
-##Compilation
+![http://i.imgur.com/KfkVKao.jpg](http://i.imgur.com/KfkVKao.jpg)
+
+## Compilation
 
 See also [[Compilation]].
 
