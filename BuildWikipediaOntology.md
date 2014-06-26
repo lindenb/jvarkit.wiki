@@ -39,7 +39,7 @@ $  java -jar dist/buildwpontology.jar
 
 ##See also
 
-*
+* [[JavaWebStart]]
 
 ##History
 
