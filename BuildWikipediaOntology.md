@@ -2,6 +2,8 @@
 
 Build a simple RDFS/XML ontology from Wikipedia Categories.
 
+This application is available as a [[JavaWebStart]] application.
+
 ## Screenshot
 
 ![http://i.imgur.com/KfkVKao.jpg](http://i.imgur.com/KfkVKao.jpg)
