@@ -44,6 +44,9 @@ For example, it is the place to set the path  for [[BerkeleyDB]].
 
 there is no 'compile-all', each target should be compiled independently
 
+## BigWig (OPTIONAL)
+
+optional: a few tools require the BigWig library for java . See [[BigWigLibrary]].
 
 ## berkeleyDB (OPTIONAL)
 
