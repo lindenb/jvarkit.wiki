@@ -9,7 +9,7 @@ $ cd bigwig
 $ ant
 ```
 
-Edit the file **build.properties** and add the path to the bigwig directory:
+In jvarkit, Edit the file **build.properties** and add the path to the bigwig directory:
 
 ```
 $ more build.properties 
