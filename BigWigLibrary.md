@@ -2,7 +2,12 @@ The **bigwig** library is available at http://code.google.com/p/bigwig/
 
 Last time I used this libary, I compiled it in 2012.
 
-Download and Compile the bigwig library.
+Download, extract and Compile the bigwig library. It should be
+
+ ```
+$ cd bigwig
+$ ant
+```
 
 Edit the file **build.properties** and add the path to the bigwig directory:
 
