@@ -2,16 +2,11 @@
 Annotate a VCF with the data of a bigwig file.
 
 ##Compilation
-Compiling **requires the bigwig library** http://code.google.com/p/bigwig/
+Compiling **requires the bigwig library** see [[BigWigLibrary]]
 
 See also [[Compilation]].
 
 ```bash
-$ more build.properties 
-(...)
-bigwig.dir=/path/to/bigwig
-(...)
-
 $ ant vcfbigwig
 ```
 ##Options
