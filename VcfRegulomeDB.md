@@ -47,8 +47,8 @@ $   curl -kLs "https://raw.githubusercontent.com/arq5x/gemini/master/test/ALL.wg
    grep -i REGU | head
 
 ##INFO=<ID=REGULOMEDB,Number=.,Type=String,Description="Format: Position|Distance|Rank">
-##VcfRegulomeDB CmdLine=-b regulomeDB.bed.gz -x 10
-##VcfRegulomeDB Version=235a18b083ea15c4ad94060de512f1edc74cec42
+##VcfRegulomeDBCmdLine=-b regulomeDB.bed.gz -x 10
+##VcfRegulomeDBVersion=235a18b083ea15c4ad94060de512f1edc74cec42
 1	10583	rs58108140	G	A	100	PASS	REGULOMEDB=10582|0|5
 1	13327	rs144762171	G	C	100	PASS	REGULOMEDB=13326|0|6
 1	13980	rs151276478	T	C	100	PASS	REGULOMEDB=13971|8|6,13979|0|6,13980|1|6
