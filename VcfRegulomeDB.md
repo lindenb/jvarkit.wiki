@@ -44,9 +44,11 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 $   curl -kLs "https://raw.githubusercontent.com/arq5x/gemini/master/test/ALL.wgs.phase1_release_v3.20101123.snps_indels_sv.sites.snippet.snpEff.vcf" |\
    java -jar dist/vcfstripannot.jar -k '*' |\
    java -jar dist/vcfregulomedb.jar -b regulomeDB.bed.gz -x 10  |\
-   grep REGU | head
+   grep -i REGU | head
 
-
+##INFO=<ID=REGULOMEDB,Number=.,Type=String,Description="Format: Position|Distance|Rank">
+##VcfRegulomeDB CmdLine=-b regulomeDB.bed.gz -x 10
+##VcfRegulomeDB Version=235a18b083ea15c4ad94060de512f1edc74cec42
 1	10583	rs58108140	G	A	100	PASS	REGULOMEDB=10582|0|5
 1	13327	rs144762171	G	C	100	PASS	REGULOMEDB=13326|0|6
 1	13980	rs151276478	T	C	100	PASS	REGULOMEDB=13971|8|6,13979|0|6,13980|1|6
