@@ -24,8 +24,6 @@ $ java -jar dist/vcfregulomedb.jar -b regulomedb.bed.gz (options) (stdin|file)
 <tr><th>-T (string)</th><td>tag in vcf INFO. Default:REGULOMEDB</td></tr>
 <tr><th>-x (int) base pairs.</th><td>look.for data around the variation +/- 'x' default:10</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
-<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
-<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
 <tr><th>--doap</th><td>prints a DOAP+XML description of the program and exit</td></tr>
