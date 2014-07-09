@@ -42,8 +42,8 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 ##Example
 
 ```bash
-$   curl -kLs "https://raw.githubusercontent.com/arq5x/gemini/master/test/ALL.wgs.phase1_release_v3.20101123.snps_indels_sv.sites.snippet.snpEff.vcf" |\
- java -jar dist/vcfregulomedb.jar -bregulomeDB.20140708.bed.gz -x 10  |\
+$  curl -kLs "https://raw.githubusercontent.com/arq5x/gemini/master/test/ALL.wgs.phase1_release_v3.20101123.snps_indels_sv.sites.snippet.snpEff.vcf" |\
+ java -jar dist/vcfregulomedb.jar -b regulomeDB.bed.gz -x 10  |\
  grep  -REGU | head
 
 
