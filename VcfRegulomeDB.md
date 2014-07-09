@@ -22,7 +22,8 @@ $ java -jar dist/vcfregulomedb.jar -b regulomedb.bed.gz (options) (stdin|file)
 <tr><th>Option</th><th>Description</th></tr>
 <tr><th>-b (file)</th><td>(regulome bed file indexed with tabix). See below </td></tr>
 <tr><th>-T (string)</th><td>tag in vcf INFO. Default:REGULOMEDB</td></tr>
-<tr><th>-x (int) base pairs.</th><td>look.for data around the variation +/- 'x' default:10</td></tr>
+<tr><th>-x (int) base pairs.</th><td>look.for data around the variation +/- 'x' default:5</td></tr>
+<tr><th>-r (regex-pattern)</th><td>if defined, only accept the rank matching the regular expression. Optional.</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
@@ -40,21 +41,22 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 ##Example
 
 ```bash
-$  curl -kLs "https://raw.githubusercontent.com/arq5x/gemini/master/test/ALL.wgs.phase1_release_v3.20101123.snps_indels_sv.sites.snippet.snpEff.vcf" |\
- java -jar dist/vcfregulomedb.jar -b regulomeDB.bed.gz -x 10  |\
- grep  -REGU | head
+$   curl -kLs "https://raw.githubusercontent.com/arq5x/gemini/master/test/ALL.wgs.phase1_release_v3.20101123.snps_indels_sv.sites.snippet.snpEff.vcf" |\
+   java -jar dist/vcfstripannot.jar -k '*' |\
+   java -jar dist/vcfregulomedb.jar -b regulomeDB.bed.gz -x 10  |\
+   grep REGU | head
 
 
-##INFO=<ID=REGULOMEDB,Number=.,Type=String,Description="Format: Position|Distance|Rank">
-1	10583	rs58108140	G	A	100	PASS	(...)REGULOMEDB=10582|0|5;(...)
-1	13327	rs144762171	G	C	100	PASS	(...)REGULOMEDB=13326|0|6;(...)
-1	13980	rs151276478	T	C	100	PASS	(...)REGULOMEDB=13971|8|6,13979|1|6,13980|1|6;RSQ=0.3603;(...)
-1	46402	.	C	CTGT	31	PASS	(...)REGULOMEDB=46402|1|6(...)
-1	55164	rs3091274	C	A	100	PASS	(...)REGULOMEDB=55163|0(...)
-1	55299	rs10399749	C	T	100	PASS	(...)REGULOMEDB=55298|1|6;(...)
-1	55313	rs182462964	A	T	100	PASS	(...)REGULOMEDB=55321|8|6;(...)
-1	55326	rs3107975	T	C	100	PASS	(...)REGULOMEDB=55321|5|6,55325|1|6;RSQ=0.6901;(...)
-1	55330	rs185215913	G	A	100	PASS	(...)REGULOMEDB=55321|9|6,55325|5|6;(...)
+1	10583	rs58108140	G	A	100	PASS	REGULOMEDB=10582|0|5
+1	13327	rs144762171	G	C	100	PASS	REGULOMEDB=13326|0|6
+1	13980	rs151276478	T	C	100	PASS	REGULOMEDB=13971|8|6,13979|0|6,13980|1|6
+1	46402	.	C	CTGT	31	PASS	REGULOMEDB=46402|1|6
+1	55164	rs3091274	C	A	100	PASS	REGULOMEDB=55163|0|6
+1	55299	rs10399749	C	T	100	PASS	REGULOMEDB=55298|0|6
+1	55313	rs182462964	A	T	100	PASS	REGULOMEDB=55321|9|6
+1	55326	rs3107975	T	C	100	PASS	REGULOMEDB=55321|4|6,55325|0|6
+1	55330	rs185215913	G	A	100	PASS	REGULOMEDB=55321|8|6,55325|4|6
+
 ```
 
 Those SNP can be seen at:
