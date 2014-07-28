@@ -12,6 +12,7 @@ $ ant fastqrevcomp
 ##Options
 <table>
 <tr><th>Name</th><th>Description</th></tr>
+<tr><th>-i</th><td>interleaced input: only reverse complement the second read / 2</td></tr>
 <tr><th>-h</th><td>help. This screen.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-o (filename)</td><td>Filename-out Optional. Default is stdout.</td></tr>
@@ -45,3 +46,13 @@ GATACATCGGTGACTGGAGTTCAGACGTGTGCTCTTCCGATCTCTATGGCCAGGAGAGGCCAACACTCAGGTGCAGAATG
 +
 BFFFF@?FFFFFFFFFFFFFFFFEF?FFFGGGEGEBBGGGGFFGFGGGGFGGGGGGGGHEAHHHGHHHHHHHHHHHHHHGCGGHHGHGHGHHHHHHHHHHGHGHHHGHGGGGGHC0/0GFFHFFHHGGGHGFFBGFFFHHHEHHEA0BGEGHFFFHFF1F2F2EFHHHFHFGFGBGFEGFHGHGFCBFHFGBFEGHFHFHHHFHGHFB1FGGGGCFGFHFC0CA//EC?ECEF1BB1BFD@@AAFB11>11
 ```
+
+##See also
+
+*
+
+##History
+
+* July 2014: added interleaved option. 
+* 2014: Creation
+
