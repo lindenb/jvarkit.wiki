@@ -10,6 +10,9 @@ See also [[Compilation]].
 ant bamstats04
 ```
 ##Options
+
+The standard options for picard :http://picard.sourceforge.net/command-line-overview.shtml like "VALIDATION_STRINGENCY".
+
 <table>
 <tr><th>Option</th><th>Description</th></tr>
 <tr><td>IN=File</td><td>BAM file to process.  Required. </td></tr>
