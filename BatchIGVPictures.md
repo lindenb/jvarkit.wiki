@@ -1,8 +1,17 @@
-
 ##Motivation
 Takes IGV pictures in batch. Save as HTML+png images.
 
 This application is available as a [[JavaWebStart]] application.
+
+
+##Screenshot
+
+![screenshot](http://i.imgur.com/pasROkt.jpg)
+
+##WebStart
+
+see [[JavaWebStart]]
+
 
 ##Compilation
 
@@ -31,12 +40,6 @@ $ java -jar distbatchigvpictures.jar
 ##Source Code
 
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/batchpicts/BatchIGVPictures.java
-
-##Screenshot
-
-![screenshot](http://i.imgur.com/pasROkt.jpg)
-
-##WebStart
 
 ##See also
 
