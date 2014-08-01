@@ -1,5 +1,5 @@
 ##Motivation
-Takes IGV pictures in batch. Save as HTML+png images.
+Takes IGV pictures in batch. Save as HTML+png images or OpenOffice/ODP.
 
 This application is available as a [[JavaWebStart]] application.
 
