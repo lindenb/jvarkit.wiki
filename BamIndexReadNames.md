@@ -1,6 +1,6 @@
 ##Motivation
 
-Build a dictionary of read names to be searched with [[BamQueryReadNames]]
+Builds a binary sorted list of read names to be searched with [[BamQueryReadNames]]
 
 ##Compilation
 
