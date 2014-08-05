@@ -26,7 +26,7 @@ with the following format:
 ```
 a read : 
 ```
-0-max-read-name: read name
+0-max-read-name: read name ( C-string ending with '0')
 4 bytes: chromosome id or -1 if read unmapped
 4 byte: position or 0
 ```
