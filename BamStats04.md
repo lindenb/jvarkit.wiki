@@ -24,6 +24,9 @@ The standard options for picard :http://picard.sourceforge.net/command-line-over
 <tr><td>MIN_COVERAGE=Integer</td><td>min coverage to say the position is not covered  Default value: 0. This option can be set to 'null' to clear the default value. </td></tr>
 </table>
 
+## Source code:
+
+https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/bamstats04/BamStats04.java
 
 ##Example:
 
