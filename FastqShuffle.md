@@ -1,6 +1,7 @@
 ##Motivation
 
-Shuffle Fastq files
+Shuffle/Randomize the order of Fastq files.
+Output is an interleaved fastq file. (see also [[FastqSplitInterleaved]]).
 
 ##Compilation
 
@@ -23,9 +24,8 @@ $ java -jar dist/fastqshuffle.jar [options] f1.fq.gz f2.fq.gz
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><th>-i</th><td>interleaved input of paired reads.(optional).</td></tr>
-<tr><th>-a (fastq1 )</th><td>file1 output Optional.</td></tr>
-<tr><th>-b (fastq2)</th><td> file2 output Optional.</td></tr>
+<tr><th>-i</th><td> single input is paired reads interleaved. (optional).</td></tr>
+<tr><th>-o (fastq )</th><td>fastq interleaved output. Optional . Default:stdout</td></tr>
 <tr><th>-N (int)</th><td>When writing SAM files that need to be sorted, this will specify the number of records stored in RAM before spilling to disk. Increasing this number reduces the number of file handles needed to sort a SAM file, and increases the amount of RAM needed. default:500000. Optional.</td></tr>
 <tr><th>-T (dir)</th><td>Add a temporary directory. Optional.</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
@@ -72,7 +72,9 @@ TAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTACCCCTAACCCTA
 
 ##See also
 
+* [[FastqSplitInterleaved]]
 * [[VCFShuffle]]
+
 
 ##History
 
