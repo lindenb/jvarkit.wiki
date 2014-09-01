@@ -55,7 +55,7 @@ java -jar dist/fastqsplitinterleaved.jar  -a x1.fq.gz -b x2.fq.gz
 
 ##See also
 
-* 
+* [[FastqShuffle]]
 
 ##History
 
