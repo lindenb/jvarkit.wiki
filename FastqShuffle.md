@@ -14,7 +14,7 @@ $  ant fastqshuffle
 ##Synopsis
 
 ```
-$ java -jar dist/fastqshuffle.jar [options] stdin
+$ cat f.fq | java -jar dist/fastqshuffle.jar [options] 
 $ java -jar dist/fastqshuffle.jar [options] f.fq.gz
 $ java -jar dist/fastqshuffle.jar [options] f1.fq.gz f2.fq.gz
 
