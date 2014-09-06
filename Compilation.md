@@ -19,6 +19,14 @@ $ ant clean
 $ ant
 $ cd ..
 ```
+### Got a SaxException ?
+
+```
+ /usr/local/genome/jvarkit/build.xml:8: java.util.InvalidPropertiesFormatException: org.xml.sax.SAXParseException; lineNumber: 1; columnNumber: 1; Content is not allowed in prolog.
+(...)
+```
+solve the issue here: https://github.com/lindenb/jvarkit/issues/11
+
 ## Update
 
 (is it the right way to update a submodule ?)
