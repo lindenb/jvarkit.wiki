@@ -13,8 +13,9 @@ $  ant referencetovcf
 ##Synopsis
 
 ```
-$ java -jar dist/referencetovcf.jar (reference.fa) 
+$ java -jar dist/referencetovcf.jar [options] reference.fa
 ```
+The reference must be indexed with samtools faidx
 
 ##Options
 
@@ -54,6 +55,8 @@ $   java -jar dist/referencetovcf.jar -L regions.bed -i 1 -d 1  human_g1k_v37.fa
 ```
 
 ##See also
+
+* 
 
 ##History
 
