@@ -62,6 +62,8 @@ NOTCH2	P	1090	M	uc001eil.3	NEGATIVE	P	3269	CCA	A	chr1	120480546	Exon 20
 ##See also
 
 * http://plindenbaum.blogspot.fr/2011/03/mapping-mutation-on-protein-to-genome.html
+* https://github.com/lindenb/jvarkit/issues/14
+* https://github.com/lindenb/jvarkit/issues/13
 
 ##History
 
