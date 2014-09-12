@@ -26,7 +26,6 @@ The reference must be indexed with samtools faidx
 <tr><th>-i (int)</th><td>generate insertions (size).</th></tr>
 <tr><th>-g</th><td>group ALT for same REF.</th></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
-<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
 <tr><th>--doap</th><td>prints a DOAP+XML description of the program and exit</td></tr>
