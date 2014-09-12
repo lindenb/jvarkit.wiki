@@ -38,7 +38,8 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 ##Example
 
 ```bash
-$   java -jar dist/referencetovcf.jar -L regions.bed -i 1 -d 1  human_g1k_v37.fasta | cut -f 1-5
+$   java -jar dist/referencetovcf.jar -L regions.bed -i 1 -d 1  human_g1k_v37.fasta |\
+grep -v "## | cut -f 1-5
 
 #CHROM	POS	ID	REF	ALT
 1	10874	.	A	C
