@@ -1,19 +1,19 @@
 ##Motivation
 
-__TODO__
+find intersection between VCF files
 
 ##Compilation
 
 See also [[Compilation]].
 
 ```bash
-$  ant __TODO__
+$  ant vcfcomm
 ```
 
 ##Synopsis
 
 ```
-$ java -jar dist/__TODO__.jar (stdin|file) 
+$ java -jar dist/vcfcomm.jar (stdin|file) 
 ```
 
 ##Options
