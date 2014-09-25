@@ -23,7 +23,7 @@ $ java -jar dist/vcfensemblreg.jar [options] (stdin|in.vcf) > out.vcf
 <table>
 <tr><th>Option</th><th>Description</th></tr>
 <tr><th> -d (url)</th><td>trackDB.txt URL. Default is: http://ngs.sanger.ac.uk/production/ensembl/regulation/hg19/trackDb.txt</td></tr>
-<tr><th> -t (dir)</th><td>. Add a temporary directory.</td></tr>
+<tr><th> -t (dir)</th><td>Add a temporary directory (optional)</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
@@ -50,6 +50,8 @@ chr22	42523003	rs116917064	A	G	7113.55	.	AC=8;AF=0.571;AN=14;BaseQRankSum=6.026;
 chr22	42523077	.	A	G	54.31	.	AC=1;AF=0.071;AN=14;BaseQRankSum=-0.563;DP=1521;DS;Dels=0.00;FS=0.000;HRun=0;HaplotypeScore=54.8434;MQ=164.04;MQ0=1;MQRankSum=-2.419;QD=2.59;ReadPosRankSum=-1.229
 (...)
 ```
+
+execute:
 
 ```bash
 $  curl -kLs "https://raw.githubusercontent.com/jamescasbon/PyVCF/master/vcf/test/gatk.vcf" |\
