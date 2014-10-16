@@ -20,8 +20,8 @@ ant samjs
 ## Scripting
 The script puts the following variables in the script context:
 
-*  '**record**' a SamRecord (http://picard.sourceforge.net/javadoc/htsjdk/htsjdk/samtools/SAMRecord.html) 
-*  '**header**' (http://picard.sourceforge.net/javadoc/htsjdk/htsjdk/samtools/SAMFileHeader.html)
+*  '**record**' a SamRecord (https://github.com/samtools/htsjdk/blob/master/src/java/htsjdk/samtools/SAMRecord.java) 
+*  '**header**' (https://github.com/samtools/htsjdk/blob/master/src/java/htsjdk/samtools/SAMFileHeader.html)
 
 
 ## Options
