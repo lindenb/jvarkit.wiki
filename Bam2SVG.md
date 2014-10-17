@@ -24,7 +24,7 @@ $ java -jar dist/bam2svg.jar [options] (stdin|file.bam)
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-R (file)</th><td>The reference sequence as a FASTA file and indexed with samtools faidx. </td></tr>
 <tr><th>-S (file)</th><td>add VCF indexed with tabix</td></tr>
-<tr><th>-L position</th><td>(chrom:start-end)</td></tr>
+<tr><th>-i position</th><td>(chrom:start-end) interval. Required.</td></tr>
 <tr><th>-w (width)</th><td>Page width</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
 <tr><th>--doap</th><td>prints a DOAP+XML description of the program and exit</td></tr>
@@ -39,7 +39,7 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 ```bash
 $ java -jar dist/bam2svg.jar \
     -R human_g1k_v37.fasta \
-    -L "19:252-260" \
+    -i "19:252-260" \
     -S variants.vcf.gz \
     file.bam > out.svg
 ```
