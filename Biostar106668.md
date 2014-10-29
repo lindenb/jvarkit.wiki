@@ -1,6 +1,6 @@
 ##Motivation
 
-Unmark duplicates
+Unmark duplicates. **Deprecated**: use picard/RevertSam http://broadinstitute.github.io/picard/command-line-overview.html#RevertSam
 
 https://www.biostars.org/p/106668/
 
