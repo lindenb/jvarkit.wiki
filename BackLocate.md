@@ -28,8 +28,8 @@ $ java -jar dist/backlocate.jar (stdin|file)
 <table>
 <tr><th>Option</th><th>Description</th></tr>
 <tr><th> -R (fasta)</th><td>The reference sequence as a FASTA file and indexed with samtools faidx.  </td></tr>
-<tr><th> -k (knownGene)</th><td>UCSC KnownGene URI . e.g: http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/knownGene.txt.gz chromosomes must be named the same way than the REF sequence. Default http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/kgXref.txt.gz </td></tr>
-<tr><th> -x (kgXRef uri)</th><td> UCSC kgXref URI  Default:http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/kgXref.txt.gz </td></tr>
+<tr><th> -k (knownGene)</th><td>UCSC KnownGene URI/File . e.g: http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/knownGene.txt.gz chromosomes must be named the same way than the REF sequence. Default http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/kgXref.txt.gz </td></tr>
+<tr><th> -x (kgXRef uri/file)</th><td> UCSC kgXref URI/File  Default:http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/kgXref.txt.gz </td></tr>
 <tr><th>-p</th><td>Print  mRNA & protein sequences. </td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
