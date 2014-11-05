@@ -34,7 +34,7 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 ##Example
 
 ```bash
-$  java -jar dist/vcfmerge.jar < in.vcf > out.vcf
+$  find ./ -name "*.vcf.gz" | xargs java -jar dist/vcfmerge.jar   > out.vcf
 ```
 
 ##See also
