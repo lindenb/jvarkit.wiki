@@ -109,5 +109,6 @@ chrUn	149	.	G	A	.	.	DP=7	GT:DP	0:1	0:1	0:1	0:1	1:1	0:1	0:1
 
 ##History
 
+* Nov 2014. alleles in VCF should be homozygotes thanks to  diviya.smith@biostars : https://www.biostars.org/p/94573/#118617 
 * 2014: Creation
 
