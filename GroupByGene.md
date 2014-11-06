@@ -102,6 +102,11 @@ xmllint --format -
   </gene>
 </genes>
 ```
+
+## Main code:
+
+https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/groupbygene/GroupByGene.java
+
 ##See also
 
 * [[VCFPredictions]]
