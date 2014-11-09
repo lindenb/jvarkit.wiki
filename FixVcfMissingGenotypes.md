@@ -30,7 +30,7 @@ $ java -jar dist/fixvcfmissinggenotypes.jar [options] (stdin|in.vcf)
 
 ##Source Code
 
-Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/FixVcfMissingGenotypes.java.java
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/FixVcfMissingGenotypes.java
 
 ##Example
 
