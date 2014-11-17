@@ -64,7 +64,7 @@ $ java -jar dist/samclipindelfraction.jar |\
 then, in R:
 ```R
 T<-read.table('output.txt',header=TRUE)
-plot(T[T$CLIP>0,]
+plot(T[T$CLIP>0,])
 ```
 
 ##See also
