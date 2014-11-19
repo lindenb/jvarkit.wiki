@@ -188,7 +188,7 @@ https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/
 
 * Moved to a standard argc/argv command line
 * 2014-04: added qual and samflag. Fixed a bug in soft-clip
-
+* 2014-11: manage hard+soft clip
 
 ##See also
 
