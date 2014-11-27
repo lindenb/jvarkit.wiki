@@ -49,5 +49,6 @@ $ java -jar dist/gcanddepth.jar -R ref.fasta -b capture.bed 1.bam 2.bam ... > re
 
 ##History
 
+* Nov-2014: now use cigar string for coverage. Added a extra column with the index in genome.
 * 2014: Creation
 
