@@ -51,7 +51,7 @@ htsjdk/testdata/htsjdk/samtools/intervallist/IntervalListFromVCFTestManual.vcf	2
 
 ##See also
 
-* 
+* [[FindAllCoverageAtPosition]]
 
 ##History
 
