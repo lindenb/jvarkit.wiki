@@ -1,7 +1,7 @@
 ##Motivation
 
 Creates the figure of a comparative view of the depths sample vs sample.
-Currently: Slow, too slow
+
 
 ##Compilation
 
