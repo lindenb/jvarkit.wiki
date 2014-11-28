@@ -2,6 +2,7 @@
 
 Creates the figure of a comparative view of the depths sample vs sample.
 
+Memory consideration: the tool alloc an array of bits which size is: `((maxdepth-mindepth) * count_samples)^2`
 
 ##Compilation
 
