@@ -37,6 +37,11 @@ $ java -jar dist/bamcmpcoverage.jar -o out.png bam_path.list
 
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/BamCmpCoverage.java
 
+## Screenshot
+
+![screenshot](https://pbs.twimg.com/media/B3in9wrIAAElLz8.jpg)
+
+
 ##Example
 
 ```bash
