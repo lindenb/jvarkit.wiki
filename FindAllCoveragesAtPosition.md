@@ -47,6 +47,9 @@ $ find ./  -type f -name "*.bam" |\
 
 ##See also
 
+* https://twitter.com/pjacock/status/538300664334798848
+* https://twitter.com/yokofakun/status/538300434109456385
+* https://twitter.com/pjacock/status/538299549455233024
 * [[FindAVariation]]
 
 ##History
