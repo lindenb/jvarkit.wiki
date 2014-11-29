@@ -35,7 +35,7 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 
 ```bash
 $ find ./  -type f -name "*.bam" |\
-   java -jar dist/findallcoverageatposition.jar -p "chr1:1234" 
+   java -jar dist/findallcoverageatposition.jar -p "chr2:1234" 
 
 
 #File	CHROM	POS	SAMPLE	DEPTH	M	I	D	N	S	H	P	EQ	X
