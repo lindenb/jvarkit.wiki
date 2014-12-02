@@ -2,7 +2,7 @@
 
 Creates the figure of a comparative view of the depths sample vs sample.
 
-Memory consideration: the tool alloc an array of bits which size is: `((maxdepth-mindepth) * count_samples)^2`
+Memory consideration: the tool alloc an array of bits which size is: `  (MIN(maxdepth-mindepth,pixel_width_for_one_sample) * count_samples)^2`
 
 ##Compilation
 
@@ -28,6 +28,7 @@ $ java -jar dist/bamcmpcoverage.jar -o out.png bam_path.list
 <tr><th>-m (int) </th><td>min depth . Default: 0</th></tr>
 <tr><th>-M (int) </th><td>max depth . Default: 1000</th></tr>
 <tr><th>-r (chrom:start-end) </th><td>region . Optional.</th></tr>
+<tr><th>-b (befile) </th><td>Limit to this BED . Optional.</th></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
@@ -55,5 +56,6 @@ $  java -jar distBamCmpCoverage.jar  -o out.png file1.bam file2.bam fileN.bam
 
 ##History
 
-* 2014: Creation
+* Nov 2014: Creation
+* Dec 2014: improved memory, added option -b (bedfile)
 
