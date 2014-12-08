@@ -2,6 +2,8 @@
 
 Extends a BED file by 'X' bases.
 
+Deprecated: use `bedtools slop` http://bedtools.readthedocs.org/en/latest/content/tools/slop.html
+
 ##Compilation
 
 See also [[Compilation]].
@@ -27,3 +29,7 @@ head test.bed |\
 	java -jar dist/extendbed.jar \
 	X=100 REF=human_g1k_v37.fa
 ```
+
+## See also
+
+* bedtools slop http://bedtools.readthedocs.org/en/latest/content/tools/slop.html
