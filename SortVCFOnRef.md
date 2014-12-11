@@ -1,6 +1,6 @@
-#WARNING
+#Deprecated
 
-I've moved **SortVCFOnRef**  to **SortVCFOnRef2** the new command line is now:
+Use picard SortVcf : http://broadinstitute.github.io/picard/command-line-overview.html#SortVcf
 
 ##Motivation
 
@@ -39,4 +39,6 @@ cat input.vcf |\
    bgzip -c > result.vcf.gz && \
    tabix -p vcf -f result.vcf.gz
 ```
+## See also
 
+* picard SortVcf : http://broadinstitute.github.io/picard/command-line-overview.html#SortVcf
