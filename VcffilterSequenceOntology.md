@@ -1,6 +1,6 @@
 ##Motivation
 
-Filter a VCF file annotated with SNPEff or VEP with terms from Sequence-Ontology. Reasoning : Children of user's SO-terms will be also used.
+Filter a VCF file annotated with SNPEff or VEP with terms from Sequence-Ontology ( http://www.sequenceontology.org/browser/obob.cgi ) . Reasoning : Children of user's SO-terms will be also used.
 
 ##Compilation
 
@@ -92,6 +92,7 @@ SO:0001599	3D_polypeptide_structure_variant
 
 * [[GroupByGene]]
 * [[VCFPredictions]]
+* http://www.sequenceontology.org/browser/obob.cgi
 
 ##History
 
