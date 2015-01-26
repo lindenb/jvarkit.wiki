@@ -20,7 +20,7 @@ $ java -jar dist/vcfin.jar database.vcf.gz (stdin|file.vcf)
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><th>-v</th><td>inverse. Print variants that are not part of the VCF-database</td></tr>
+<tr><th>-i</th><td>inverse. Print variants that are not part of the VCF-database</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
@@ -42,8 +42,8 @@ do
 gunzip -c NEWALIGN/{S}.gatk.vcf.gz |\
         java -jar jvarkit-git/dist/vcffilterso.jar -A SO:0001818 |\
         java -jar jvarkit-git/dist/vcfin.jar NEWALIGN/{S}.samtools.vcf.gz |\
-        java -jar jvarkit-git/dist/vcfin.jar -v OLDALIGN/{S}.samtools.vcf.gz |
-        java -jar jvarkit-git/dist/vcfin.jar -v OLDALIGN/${S}.gatk.vcf.gz |
+        java -jar jvarkit-git/dist/vcfin.jar -i OLDALIGN/{S}.samtools.vcf.gz |
+        java -jar jvarkit-git/dist/vcfin.jar -i OLDALIGN/${S}.gatk.vcf.gz |
         grep -vE '^#' |
         awk -v S=${S} -F '      ' '{printf("%s\t%s\t%s\t%s\t%s\t%s\t%s\n",S,$1,$2,$3,$4,$5,$8);}' 
 done
@@ -54,5 +54,6 @@ done
 
 ##History
 
+* 2015-01-26: changed option '-v' to option '-i' (-v is for version)
 * 2014: Creation
 
