@@ -40,6 +40,14 @@ $ find ./ -name "*.bam" > bams.txt
 $  java -jar dist/fixvcfmissinggenotypes.jar -f bams.txt merged.vcf > out.vcf
 ```
 
+```bash
+$ find DIR1 -name "PREFIX_*_variations.gatk.annotations.vcf.gz" |\
+grep -E '(S1|S2|S3|S4)' |\
+xargs perl -I vcftools_0.1.12b/perl vcftools_0.1.12b/bin/vcf-merge |\
+java -jar dist/fixvcfmissinggenotypes.jar -d 10 -f <( find DIR1 -name "PREFIX_*final.bam"  | grep -E '(S1|S2|S3|S4)' ) |\
+gzip --best > out.vcf.gz
+```
+
 ##See also
 
 * https://www.biostars.org/p/119007/
