@@ -23,4 +23,14 @@ $ java  -jar dist/evs2bed.jar L=10 2> /dev/null | cut -c 1-100
 1	69510	69511	<snpList><positionString>1:69511</positionString><chrPosition>69511</chrPosition><alle..
 ```
 ##See also
-*  [[VCFTabixml]].
+* [[VCFTabixml]].
+* [[Evs2Xml]]
+* [[VcfResetEvs]]
+
+##History
+
+* 2015 : Creation
+
+## License
+
+the project is licensed under the MIT license.
