@@ -15,7 +15,7 @@ $ java -jar dist/sam2tsv.jar [options] -r ref.fa (stdin |file1.sam.. fileX.bam) 
 ## Options 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><th>-r (fasta)</th><td>The reference sequence as a FASTA file and indexed with samtools faidx</td></tr>
+<tr><th>-r (fasta)</th><td>The reference sequence as a FASTA file and indexed with samtools faidx + picard CreateSequenceDictionary</td></tr>
 <tr><th>-A</th><td>print Alignments</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
