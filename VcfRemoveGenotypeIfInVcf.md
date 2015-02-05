@@ -22,7 +22,7 @@ $ java -jar dist/vcfresetvcf.jar -x another.vcf.gz  (stdin|file.vcf)
 <table>
 <tr><th>Option</th><th>Description</th></tr>
 <tr><th>-x (file.vcf.gz)</th><td>Tabix indexed VCF file. Required</td></tr>
-<tr><th>-r (file.vcf.gz)</th><td>remove variant if there is no called genotype.</td></tr>
+<tr><th>-r</th><td>remove whole variant if there is no called genotype.</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
