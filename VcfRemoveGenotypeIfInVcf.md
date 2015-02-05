@@ -1,6 +1,6 @@
 ##Motivation
 
-Reset Genotypes in VCF if they've been found in another VCF indexed with tabix
+Reset __Genotypes__ in VCF if an __alternative__ allele been found in another VCF indexed with tabix ?
 
 
 ##Compilation
