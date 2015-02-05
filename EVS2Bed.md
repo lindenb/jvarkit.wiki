@@ -25,7 +25,7 @@ $ java  -jar dist/evs2bed.jar L=10 2> /dev/null | cut -c 1-100
 ##See also
 * [[VCFTabixml]].
 * [[Evs2Xml]]
-* [[VcfResetEvs]]
+
 
 ##History
 
