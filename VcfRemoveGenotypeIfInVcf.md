@@ -36,7 +36,16 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 ##Example
 
 ```bash
-$  java -jar dist/vcfresetvcf.jar -x data.vcf < in.vcf > out.vcf
+$ gunzip -c input.vcf.gz | grep -E '1308871'
+1	1308871	.	A	T	6.2	.	.	GT:PL:DP:GQ	1/1:35,3,0:1:4
+
+
+
+$ gunzip -c input.vcf.gz | grep -E '(^#|1308871)' |\
+  java -jar dist/vcfresetvcf.jar -x ALL.wgs.phase1_release_v3.20101123.snps_indels_sv.sites.vcf.gz |\
+  grep -v '^#'
+1	1308871	.	A	T	6.20	.	.	GT	./.
+
 ```
 
 ## Contribute
