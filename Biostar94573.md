@@ -109,6 +109,16 @@ chrUn	149	.	G	A	.	.	DP=7	GT:DP	0:1	0:1	0:1	0:1	1:1	0:1	0:1
 
 ##History
 
+* Feb 2015: support for lines starting with "CLUSTAL 2"
 * Nov 2014. alleles in VCF should be homozygotes thanks to  diviya.smith@biostars : https://www.biostars.org/p/94573/#118617 
 * 2014: Creation
 
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues`
+- Source Code: http://github.com/lindenb/jvarkit
+
+
+## License
+
+The project is licensed under the MIT license.
