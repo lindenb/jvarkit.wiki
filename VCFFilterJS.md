@@ -26,8 +26,8 @@ $ ant vcffilterjs
 
 the script binds the following variables:
 
-* **variant** : the current variation;  a org.broadinstitute.variant.variantcontext.VariantContext ( http://picard.sourceforge.net/javadoc/htsjdk/htsjdk/variant/variantcontext/VariantContext.html )
-* **header** : the VCF header org.broadinstitute.variant.vcf.VCFHeader ( http://picard.sourceforge.net/javadoc/htsjdk/htsjdk/variant/vcf/VCFHeader.html ).
+* **variant** : the current variation;  a org.broadinstitute.variant.variantcontext.VariantContext ( https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/VariantContext.html )
+* **header** : the VCF header org.broadinstitute.variant.vcf.VCFHeader ( https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/vcf/VCFHeader.html ).
 
 the script should return '1' or true if the current VCF file should be printed.
 
