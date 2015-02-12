@@ -1,7 +1,7 @@
 
 ## Motivation
 
-Finds & filters the GO terms for VCF annotated with SNPEFF or VEP
+Finds & filters the GO terms for VCF annotated with __SNPEFF__ or __VEP__
 
 
 ##Compilation
@@ -11,6 +11,16 @@ See also [[Compilation]]
 ```bash
 ant vcfgo
 ```
+
+##Synopsis
+
+```
+$ java -jar dist/vcfgo.jar (stdin|file.vcf) 
+```
+
+##Options
+
+
 ## Options
 <table>
 <tr><th>Option</th><th>Description</th></tr>
