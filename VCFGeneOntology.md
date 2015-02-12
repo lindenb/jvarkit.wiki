@@ -1,6 +1,9 @@
 
 ## Motivation
-Finds the GO terms for VCF annotated with SNPEFF or VEP
+
+Finds & filters the GO terms for VCF annotated with SNPEFF or VEP
+
+
 ##Compilation
 
 See also [[Compilation]]
@@ -11,19 +14,120 @@ ant vcfgo
 ## Options
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><td>GOA=String</td><td>GOA file/URI.  Default value: http://cvsweb.geneontology.org/cgi-bin/cvsweb.cgi/go/gene-associations/gene_association.goa_human.gz?rev=HEAD.</td></tr>
-<tr><td>GO=String</td><td>GOA file/URI.  Default value: http://archive.geneontology.org/latest-termdb/go_daily-termdb.rdf-xml.gz.</td></tr>
-<tr><td>IN=String</td><td>VCF file/URL to process. Default stdin. </td></tr>
-<tr><td>OUT=File</td><td>VCF file to generate. Default stdout. </td></tr>
+<tr><th>-A (goa input url)</th><td>Default:http://cvsweb.geneontology.org/cgi-bin/cvsweb.cgi/go/gene-associations/gene_association.goa_human.gz?rev=HEAD.</td></tr>
+<tr><th>-G (go url)</th><td>pDefault:http://archive.geneontology.org/latest-termdb/go_daily-termdb.rdf-xml.gz.</td></tr>
+<tr><th>-r</th><td>remove variant if no GO term is found associated to variant.</td></tr>
+<tr><th>-T (string)</th><td>pINFO tag. Default:GOA.</td></tr>
+<tr><th>-C (Go:Term)</th><td>pAdd children to the list of go term to be filtered. Can be used multiple times..</td></tr>
+<tr><th>-v</th><td>pinverse filter if -C is used..</td></tr>
+<tr><th>-F (filter)</th><td>pif -C is used, don't remove the variant but set the filter.</td></tr>
+<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
+<tr><th>-v</th><td>print version and exit.</td></tr>
+<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
+<tr><th>--doap</th><td>prints a DOAP+XML description of the program and exit</td></tr>
 </table>
 
 ## Example
 
-```bash
-$ java -jar dist/vcfgo.jar I="https://raw.github.com/arq5x/gemini/master/test/test.snpeff.vcf" |\
-	grep -v -E '^##' | head -n 3
+```make
+INPUT=${HOME}/test.vcf.gz
+VCFGO=java -jar dist/vcfgo.jar -A  gene_association.goa_human.gz -G go_daily-termdb.rdf-xml.gz 
+DEPS=dist/vcfgo.jar gene_association.goa_human.gz go_daily-termdb.rdf-xml.gz 
 
-#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	1094PC0005	1094PC0009	1094PC0012	1094PC0013
-chr1	30860	.	G	C	33.46	.	AC=2;AF=0.053;AN=38;BaseQRankSum=2.327;DP=49;Dels=0.00;EFF=DOWNSTREAM(MODIFIER||||85|FAM138A|protein_coding|CODING|ENST00000417324|),DOWNSTREAM(MODIFIER|||||FAM138A|processed_transcript|CODING|ENST00000461467|),DOWNSTREAM(MODIFIER|||||MIR1302-10|miRNA|NON_CODING|ENST00000408384|),INTRON(MODIFIER|||||MIR1302-10|antisense|NON_CODING|ENST00000469289|),INTRON(MODIFIER|||||MIR1302-10|antisense|NON_CODING|ENST00000473358|),UPSTREAM(MODIFIER|||||WASH7P|unprocessed_pseudogene|NON_CODING|ENST00000423562|),UPSTREAM(MODIFIER|||||WASH7P|unprocessed_pseudogene|NON_CODING|ENST00000430492|),UPSTREAM(MODIFIER|||||WASH7P|unprocessed_pseudogene|NON_CODING|ENST00000438504|),UPSTREAM(MODIFIER|||||WASH7P|unprocessed_pseudogene|NON_CODING|ENST00000488147|),UPSTREAM(MODIFIER|||||WASH7P|unprocessed_pseudogene|NON_CODING|ENST00000538476|);FS=3.128;HRun=0;HaplotypeScore=0.6718;InbreedingCoeff=0.1005;MQ=36.55;MQ0=0;MQRankSum=0.217;QD=16.73;ReadPosRankSum=2.017	GT:AD:DP:GQ:PL	0/0:7,0:7:15.04:0,15,177	0/0:2,0:2:3.01:0,3,39	0/0:6,0:6:12.02:0,12,143	0/0:4,0:4:9.03:0,9,119
-chr1	69270	.	A	G	2694.18	.	AC=40;AF=1.000;AN=40;DP=83;Dels=0.00;EFF=SYNONYMOUS_CODING(LOW|SILENT|tcA/tcG|S60|305|OR4F5|protein_coding|CODING|ENST00000335137|exon_1_69091_70008);FS=0.000;GOA=OR4F5|GO:0004984&GO:0005886&GO:0004930&GO:0016021;HRun=0;HaplotypeScore=0.0000;InbreedingCoeff=-0.0598;MQ=31.06;MQ0=0;QD=32.86	GT:AD:DP:GQ:PL	./.	./.	1/1:0,3:3:9.03:106,9,0	1/1:0,6:6:18.05:203,18,0
+all: $(addsuffix .vcf,$(addprefix test,1 2 3 4 5 6 7))
+	$(foreach F,$^,echo -e "Output of $F:"  && cat $F; )
+
+test1.vcf: ${DEPS}
+	${VCFGO} ${INPUT} |  grep -v "#" | grep GO | cut -f 7,8 | head -n 1 > $@
+
+test2.vcf: ${DEPS}
+	${VCFGO}  -T MYGOATAG ${INPUT} |  grep -v "#" | grep MYGOATAG | cut -f 7,8 | head -n 1 > $@
+	
+test3.vcf: ${DEPS}
+	${VCFGO}  -C GO:0007283 ${INPUT} |  grep -v "#" | grep GO  | cut -f 7,8 | head -n 1 > $@
+	
+test4.vcf: ${DEPS}
+	${VCFGO} -C GO:0007283 -v  ${INPUT}|  grep -v "#" |  grep GO | cut -f 7,8 | head -n 1 > $@
+
+test5.vcf: ${DEPS}
+	${VCFGO}  -C GO:0007283 -F GOFILTER ${INPUT}| grep -v "#" |   grep GOFILTER | cut -f 7,8 | head -n1 > $@
+	
+test6.vcf: ${DEPS}
+	${VCFGO} -C GO:0007283 -F GOFILTER -v  ${INPUT}| grep -v "#" |   grep GOFILTER | cut -f 7,8 | head -n1 > $@	
+	
+test7.vcf: ${DEPS}
+	${VCFGO} -r ${INPUT} | grep -v "#" | cut -f 7,8 | head -n1 > $@
+		
+	
+gene_association.goa_human.gz :
+	curl -o $@ "http://cvsweb.geneontology.org/cgi-bin/cvsweb.cgi/go/gene-associations/gene_association.goa_human.gz?rev=HEAD"
+
+go_daily-termdb.rdf-xml.gz :
+	curl -o $@ "http://archive.geneontology.org/latest-termdb/$@"
+
+dist/vcfgo.jar:
+	ant vcfgo
+
 ```
+output of GNU make:
+
+Output of test1.vcf:
+
+```
+.	(...)GOA=AURKAIP1|GO:0070124&GO:0005739&GO:0005515&GO:0070125&GO:0045839&GO:0070126&GO:0032543&GO:0006996&GO:0005743&GO:0005654&GO:0005634&GO:0045862&GO:0043231;MQ=39	GT:PL:DP:GQ	1/1:35,3,0:1:4
+```
+
+Output of test2.vcf:
+
+```
+.	(...)MYGOATAG=AURKAIP1|GO:0070124&GO:0005739&GO:0005515&GO:0070125&GO:0045839&GO:0070126&GO:0032543&GO:0006996&GO:0005743&GO:0005654&GO:0005634&GO:0045862&GO:0043231
+```
+
+Output of test3.vcf:
+
+```
+.	(...)GOA=GJA9|GO:0007154&GO:0005922&GO:0016021,MYCBP|GO:0005739&GO:0005515&GO:0006355&GO:0005813&GO:0005737&GO:0003713&GO:0005634&GO:0007283&GO:0006351;MQ=46
+```
+
+Output of test4.vcf:
+````
+.	(...)GOA=AURKAIP1|GO:0070124&GO:0005739&GO:0005515&GO:0070125&GO:0045839&GO:0070126&GO:0032543&GO:0006996&GO:0005743&GO:0005654&GO:0005634&GO:0045862&GO:0043231
+```
+
+Output of test5.vcf:
+
+```
+GOFILTER	(...)GOA=AURKAIP1|GO:0070124&GO:0005739&GO:0005515&GO:0070125&GO:0045839&GO:0070126&GO:0032543&GO:0006996&GO:0005743&GO:0005654&GO:0005634&GO:0045862&GO:0043231
+```
+
+Output of test6.vcf:
+
+```
+GOFILTER	(...)GOA=GJA9|GO:0007154&GO:0005922&GO:0016021,MYCBP|GO:0005739&GO:0005515&GO:0006355&GO:0005813&GO:0005737&GO:0003713&GO:0005634&GO:0007283&GO:0006351
+```
+
+Output of test7.vcf:
+
+```
+.	(...)GOA=AURKAIP1|GO:0070124&GO:0005739&GO:0005515&GO:0070125&GO:0045839&GO:0070126&GO:0032543&GO:0006996&GO:0005743&GO:0005654&GO:0005634&GO:0045862&GO:0043231
+```
+
+
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues`
+- Source Code: http://github.com/lindenb/jvarkit
+
+##See also
+
+* 
+
+##History
+
+* 2015 : rewritten, using the htsjdk library
+* 2014 : Creation
+
+## License
+
+The project is licensed under the MIT license.
