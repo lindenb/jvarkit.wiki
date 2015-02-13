@@ -24,6 +24,20 @@ $ java -jar dist/sam2tsv.jar [options] -r ref.fa (stdin |file1.sam.. fileX.bam) 
 <tr><th>--doap</th><td>prints a XML description of the program and exit</td></tr>
 </table>
 
+## Output
+
+Columns are:
+
+  * read name
+  * read flags
+  * reference name
+  * read-pos
+  * read-base
+  * read-qual
+  * ref-pos
+  * ref-base
+  * cigar-op
+			
 
 ## Example 
 ```bash
