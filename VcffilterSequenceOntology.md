@@ -27,6 +27,7 @@ $ java -jar dist/vcffilterso.jar -A acn1 -A acn2 -f file1.acns -f file2.acns (st
 <tr><th>-S</th><td>list the available SO accession and exit.</td></tr>
 <tr><th>-v</th><td>invert selection.</td></tr>
 <tr><th>-d</th><td>disable reasoning, don't use term's children.</td></tr>
+<tr><th>-o (outfile)</th><td>output file (default stdout).</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
@@ -96,4 +97,5 @@ SO:0001599	3D_polypeptide_structure_variant
 
 ##History
 
+* 2015-02-18 : modified code for [[Knime]] compatibilty
 * 2013-12-13 : creation. First version pushed today contained a bug in prediction parsers.
