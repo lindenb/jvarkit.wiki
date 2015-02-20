@@ -18,6 +18,7 @@ $ ant vcffilterjs
 <tr><th>Option</th><th>Description</th></tr>
 <tr><td>-f (file)</td><td>javascript file </td></tr>
 <tr><td>-e (expression)</td><td>javascript expression  </td></tr>
+<tr><td>-o (file)</td><td>output file. Default: stdout </td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
@@ -28,8 +29,19 @@ the script binds the following variables:
 
 * **variant** : the current variation;  a org.broadinstitute.variant.variantcontext.VariantContext ( https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/VariantContext.html )
 * **header** : the VCF header org.broadinstitute.variant.vcf.VCFHeader ( https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/vcf/VCFHeader.html ).
+* **snpEff** (new 2015-02-20 ) a java.util.List of SnpEffPredictionParser$SnpEffPrediction (  https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/util/vcf/predictions/SnpEffPredictionParser.java )
+* **vep** (new 2015-02-20 )  a java.util.List of VepPredictionParser$VepPrediction  ( https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/util/vcf/predictions/VepPredictionParser.java  ) .
+
+
 
 the script should return '1' or true if the current VCF file should be printed.
+
+
+
+##Source Code
+
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/vcffilterjs/VCFFilterJS.java
+
 
 ## Examples
 
@@ -195,6 +207,7 @@ java -jar dist/vcffilterjs.jar -e 'variant.getGenotype("NA12878").isHom()'
 
 ## History
 
+* 2015-02-20 added output file, snpEff and vep
 * 2013-12-13 moved to a standard argc/argv command line
 
 ## See also:
@@ -204,3 +217,13 @@ java -jar dist/vcffilterjs.jar -e 'variant.getGenotype("NA12878").isHom()'
 *  http://www.biostars.org/p/83041/#83128
 *  http://www.biostars.org/p/72758/#72767
 *  http://www.biostars.org/p/88921
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues`
+- Source Code: http://github.com/lindenb/jvarkit
+
+
+## License
+
+The project is licensed under the MIT license.
