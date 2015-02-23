@@ -18,9 +18,6 @@ ant vcfgo
 $ java -jar dist/vcfgo.jar (stdin|file.vcf) 
 ```
 
-##Options
-
-
 ## Options
 <table>
 <tr><th>Option</th><th>Description</th></tr>
@@ -36,6 +33,13 @@ $ java -jar dist/vcfgo.jar (stdin|file.vcf)
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
 <tr><th>--doap</th><td>prints a DOAP+XML description of the program and exit</td></tr>
 </table>
+
+
+##Source code
+
+main code at: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/vcfgo/VcfGeneOntology.java
+
+
 
 ## Example
 
