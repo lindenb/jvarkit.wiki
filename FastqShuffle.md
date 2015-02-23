@@ -8,7 +8,7 @@ Output is an interleaved fastq file. (see also [[FastqSplitInterleaved]]).
 See also [[Compilation]].
 
 ```bash
-$  ant fastqshuffle
+$ make fastqshuffle
 ```
 
 ##Synopsis

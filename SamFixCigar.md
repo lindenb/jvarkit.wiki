@@ -5,7 +5,7 @@ alter the SAM cigar string by changed the 'M' (match) to either '=' (same base) 
 ## Compilation
 see also [[Compilation]].
 ```bash
-$ ant samfixcigar
+$ make samfixcigar
 ```
 ##Options
 <table>

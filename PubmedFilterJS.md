@@ -10,7 +10,7 @@ and 'index', the index in the XML file.
 See also [[Compilation]].
 
 ```bash
-$  ant pubmedfilterjs
+$ make pubmedfilterjs
 ```
 
 ##Synopsis

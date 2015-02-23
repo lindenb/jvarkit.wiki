@@ -12,7 +12,7 @@ It is a copy of an old program I wrote ( https://code.google.com/p/code915/sourc
 See also [[Compilation]].
 
 ```bash
-$  ant sigframe
+$ make sigframe
 ```
 ##Input file:
 

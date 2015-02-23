@@ -11,7 +11,7 @@ The script puts 'rec' a **Record** , or 'pair' a **Pair** for an interleaved inp
 See also [[Compilation]].
 
 ```bash
-$  ant fastqjs
+$ make fastqjs
 ```
 
 ##Synopsis

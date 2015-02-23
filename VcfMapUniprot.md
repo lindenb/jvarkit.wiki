@@ -7,7 +7,7 @@ Map uniprot features on VCF annotated with **VEP** or **SNPEff**. Amino Acid pos
 See also [[Compilation]].
 
 ```bash
-$  ant vcfmapuniprot
+$ make vcfmapuniprot
 ```
 
 

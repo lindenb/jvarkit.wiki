@@ -9,7 +9,7 @@ transforms a **VCF** to **XML** : you can later parse this XML with a SAX parser
 see [[Compilation]]
 
 ```bash
-$ ant vcf2xml
+$ make vcf2xml
 ```
 
 ## Options

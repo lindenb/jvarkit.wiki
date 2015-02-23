@@ -5,7 +5,7 @@ creates a table for DESEQ with the number of reads within a sliding window for m
 See also [[Compilation]]
 
 ```bash
-ant bam4deseq01
+$ make bam4deseq01
 ```
 ## Options
 

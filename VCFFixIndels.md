@@ -7,7 +7,7 @@ Fix samtools INDELS for @SolenaLS
 See also [[Compilation]]
 
 ```bash
-ant vcffixindels
+$ make vcffixindels
 ```
 ## Options
 <table>

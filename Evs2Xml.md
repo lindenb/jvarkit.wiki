@@ -7,7 +7,7 @@ Download data from the Exome Variant Server as XML data and create a tribble ind
 See also [[Compilation]].
 
 ```bash
-$  ant evs2xml
+$ make evs2xml
 ```
 
 ##Synopsis

@@ -8,7 +8,7 @@ Most variants should be sorted but a few  consecutive lines might have been swit
 See also [[Compilation]].
 
 ```bash
-$  ant almostsortedvcf
+$ make almostsortedvcf
 ```
 
 ##Synopsis

@@ -7,7 +7,7 @@ convert the chromosome names from a BED file
 See also [[Compilation]].
 
 ```bash
-$  ant bedrenamechr
+$ make bedrenamechr
 ```
 
 ##Synopsis

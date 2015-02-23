@@ -6,7 +6,7 @@ Reverse complement a FATQ file for mate-pair alignment (see http://seqanswers.co
 see also [[Compilation]].
 
 ```bash
-$ ant fastqrevcomp
+$ make fastqrevcomp
 ```
 
 ##Options

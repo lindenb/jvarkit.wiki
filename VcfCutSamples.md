@@ -7,7 +7,7 @@ Select/Exclude some samples from a VCF
 See also [[Compilation]].
 
 ```bash
-$  ant vcfcutsamples
+$ make vcfcutsamples
 ```
 
 ##Usage

@@ -17,7 +17,7 @@ It adds an extra FORMAT **GR**=1 (the genotype was reset)
 see also [[Compilation]].
 
 ```bash
-$ ant biostar86363
+$ make biostar86363
 ```
 
 ## Example

@@ -7,7 +7,7 @@ Rename the Samples in a VCF. See: https://github.com/lindenb/jvarkit/issues/2
 See also [[Compilation]].
 
 ```bash
-$  ant vcfrenamesamples
+$ make vcfrenamesamples
 ```
 
 

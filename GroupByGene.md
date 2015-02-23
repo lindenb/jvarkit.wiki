@@ -6,7 +6,7 @@ Group VCF data by gene/transcript. By default it tries to use data from VEP and 
 
 See also [[Compilation]].
 ```bash
-$  ant groupbygene
+$ make groupbygene
 ```
 
 

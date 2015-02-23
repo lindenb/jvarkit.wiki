@@ -7,7 +7,7 @@ find intersection between VCF files
 See also [[Compilation]].
 
 ```bash
-$  ant vcfcomm
+$ make vcfcomm
 ```
 
 ##Synopsis

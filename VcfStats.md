@@ -7,7 +7,7 @@ The output is an (x)HTML file that can be processed/formatted using a XSLT style
 See also [[Compilation]].
 
 ```bash
-$  ant vcfstats
+$ make vcfstats
 ```
 
 

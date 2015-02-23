@@ -8,7 +8,7 @@ BamToFastq is an implementation of https://twitter.com/DNAntonie/status/40290985
 See also [[Compilation]].
 
 ```bash
-$ ant bam2fastq
+$ make bam2fastq
 ```
 
 ##See also

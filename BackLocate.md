@@ -11,7 +11,7 @@ See also [[Compilation]].
 
 
 ```bash
-$  ant backlocate
+$ make backlocate
 ```
 ##Input
 

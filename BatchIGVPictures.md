@@ -18,7 +18,7 @@ see [[JavaWebStart]]
 See also [[Compilation]].
 
 ```bash
-$  ant batchigvpictures
+$ make batchigvpictures
 ```
 
 ##Synopsis

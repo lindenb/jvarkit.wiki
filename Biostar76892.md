@@ -6,7 +6,7 @@ Fix strand of two paired reads close but on the same strand http://www.biostars.
 See also [[Compilation]].
 
 ```bash
-ant biostar76892
+$ make biostar76892
 ```
 ##Options
 <table>

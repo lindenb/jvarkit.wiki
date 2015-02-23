@@ -7,7 +7,7 @@ Convert UCSC LiftOver chain files ( https://genome.ucsc.edu/goldenPath/help/chai
 See also [[Compilation]].
 
 ```bash
-$  ant liftover2svg
+$ make liftover2svg
 ```
 
 ##Synopsis
@@ -84,7 +84,7 @@ hg19ToHg38.over.chain hg19ToPanTro4.over.chain :
 
 
 dist/liftover2svg.jar: ./src/main/java/com/github/lindenb/jvarkit/tools/liftover/LiftOverToSVG.java
-	ant liftover2svg
+	$(MAKE)  liftover2svg
 
 ```
 

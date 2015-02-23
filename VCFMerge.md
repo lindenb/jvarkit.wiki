@@ -7,7 +7,7 @@ Merge VCF Files.
 See also [[Compilation]].
 
 ```bash
-$  ant vcfmerge
+$ make vcfmerge
 ```
 
 ##Synopsis

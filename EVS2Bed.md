@@ -11,7 +11,7 @@ For later use, see [[VCFTabixml]].
 see also [[Compilation]].
 
 ```bash
-ant evs2bed
+$ make evs2bed
 ```
 
 ## Example

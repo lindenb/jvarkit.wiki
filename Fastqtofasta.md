@@ -7,7 +7,7 @@ Stupid program Fastq->Fasta. Mostly for testing API etc...
 see also [[Compilation]].
 
 ```bash
-$ ant fastq2fasta
+$ make fastq2fasta
 ```
 
 ##Options

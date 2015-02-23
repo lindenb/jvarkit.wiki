@@ -7,7 +7,7 @@ Coverage statistics for a BED file. It uses the Cigar string instead of the star
 See also [[Compilation]].
 
 ```bash
-ant bamstats04
+$ make bamstats04
 ```
 ##Options
 

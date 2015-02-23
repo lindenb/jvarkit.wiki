@@ -7,7 +7,7 @@ Filter a VCF file annotated with SNPEff or VEP with terms from Sequence-Ontology
 See also [[Compilation]].
 
 ```bash
-$  ant vcffilterso
+$ make vcffilterso
 ```
 
 

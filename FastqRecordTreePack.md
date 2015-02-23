@@ -8,7 +8,7 @@ Ouput is a SVG file.
 See also [[Compilation]].
 
 ```bash
-$  ant fastqrecordtreepack
+$ make fastqrecordtreepack
 ```
 
 ##Synopsis

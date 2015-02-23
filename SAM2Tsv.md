@@ -3,7 +3,7 @@ display a tabular view of each base of the reads vs the reference.
 ## Compilation
 See also [[Compilation]].
 ```bash
-ant sam2tsv
+$ make sam2tsv
 ```
 
 ## Synopsis 

@@ -9,7 +9,7 @@ Duplicates are removed.
 See also [[Compilation]].
 
 ```bash
-$  ant bamgenscan
+$ make bamgenscan
 ```
 
 ##Synopsis

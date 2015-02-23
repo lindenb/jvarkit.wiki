@@ -7,7 +7,7 @@ after a VCF-merge, read a VCF, look back at some BAMS to tells if the missing ge
 See also [[Compilation]].
 
 ```bash
-$  ant fixvcfmissinggenotypes
+$ make fixvcfmissinggenotypes
 ```
 
 ##Synopsis

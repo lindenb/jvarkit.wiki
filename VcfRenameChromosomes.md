@@ -7,7 +7,7 @@ Rename chromosomes in a VCF (eg. convert hg19/ucsc to grch37/ensembl). Rename th
 See also [[Compilation]].
 
 ```bash
-$  ant vcfrenamechr
+$ make vcfrenamechr
 ```
 
 

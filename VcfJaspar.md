@@ -7,7 +7,7 @@ Finds JASPAR profiles in VCF ( http://jaspar.genereg.net/ )
 See also [[Compilation]].
 
 ```bash
-$  ant vcfjaspar
+$ make vcfjaspar
 ```
 
 ##Synopsis

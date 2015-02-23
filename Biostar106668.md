@@ -9,7 +9,7 @@ https://www.biostars.org/p/106668/
 See also [[Compilation]].
 
 ```bash
-$  ant biostar106668
+$ make biostar106668
 ```
 
 ##Synopsis

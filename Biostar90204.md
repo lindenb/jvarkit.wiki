@@ -8,7 +8,7 @@ linux **split** equivalent for BAM file . See also http://www.biostars.org/p/902
 See also [[Compilation]].
 
 ```bash
-$  ant biostar90204
+$ make biostar90204
 ```
 
 ##Synopsis

@@ -7,7 +7,7 @@ For a BWA-MEM record, merge its **SA:Z:*** attributes to the primary alignment: 
 See also [[Compilation]].
 
 ```bash
-$  ant bwamemnop
+$ make bwamemnop
 ```
 
 ##Synopsis

@@ -5,7 +5,7 @@ Number of repeated REF bases around POS.
 ## Compilation
 see also [[Compilation]].
 ```bash
-ant vcfpolyx
+$ make vcfpolyx
 ```
 
 ## Options

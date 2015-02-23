@@ -7,7 +7,7 @@ Generate one VCF file for each sample from a multi-samples VCF
 See also [[Compilation]].
 
 ```bash
-$ ant biostar130456
+$ make biostar130456
 ```
 
 ##Synopsis

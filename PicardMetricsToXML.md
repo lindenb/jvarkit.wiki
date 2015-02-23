@@ -8,7 +8,7 @@ First described in http://plindenbaum.blogspot.fr/2013/02/making-use-of-picard-m
 See also [[Compilation]]
 
 ```bash
-ant metrics2xml
+$ make metrics2xml
 ```
 ## Stylesheets
 

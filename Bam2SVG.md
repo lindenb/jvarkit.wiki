@@ -7,7 +7,7 @@ display a BAM as **SVG**
 See also [[Compilation]].
 
 ```bash
-$  ant bam2svg
+$ make bam2svg
 ```
 
 ##Synopsis

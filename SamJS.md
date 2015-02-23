@@ -14,7 +14,7 @@ $  java -jar dist/samjs.jar [options] (-e script | -f file ) (f.bam|f.sam|stdin)
 See also [[Compilation]]
 
 ```bash
-ant samjs
+$ make samjs
 ```
 
 ## Scripting

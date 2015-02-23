@@ -9,7 +9,7 @@ Deprecated: use `bedtools slop` http://bedtools.readthedocs.org/en/latest/conten
 See also [[Compilation]].
 
 ```bash
-$ ant extendbed
+$ make extendbed
 ```
 
 ## Options

@@ -6,7 +6,7 @@ Fix PL format in VCF. Problem is described in http://gatkforums.broadinstitute.o
 
 See also [[Compilation]].
 ```bash
-$  ant fixvcfformat
+$ make fixvcfformat
 ```
 
 

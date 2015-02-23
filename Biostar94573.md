@@ -9,7 +9,7 @@ input is a clustalw file like: https://github.com/biopython/biopython/blob/maste
 See also [[Compilation]].
 
 ```bash
-$  ant biostar94573
+$ make biostar94573
 ```
 
 ##Synopsis

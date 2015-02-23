@@ -8,7 +8,7 @@ Compare two  BAM files mapped on two different builds. Requires a liftover chain
 See also [[Compilation]].
 
 ```bash
-$  ant cmpbamsandbuild
+$ make cmpbamsandbuild
 ```
 
 ##Synopsis

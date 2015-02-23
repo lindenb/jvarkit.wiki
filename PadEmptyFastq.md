@@ -12,7 +12,7 @@ compiled version of awk:
 See also [[Compilation]].
 
 ```bash
-$ ant pademptyfastq
+$ make pademptyfastq
 ```
 
 ##Options

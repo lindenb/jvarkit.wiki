@@ -11,7 +11,7 @@ What ? **bamtobed** http://bedtools.readthedocs.org/en/latest/content/tools/bamt
 See also [[Compilation]].
 
 ```bash
-$  ant sam2psl
+$ make sam2psl
 ```
 
 ##Synopsis

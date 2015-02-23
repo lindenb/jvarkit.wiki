@@ -8,7 +8,7 @@ When a parallel workflow/Makefile/cluster/qmake fails, some files may be truncat
 See also [[Compilation]].
 
 ```bash
-ant findcorruptedfiles
+$ make findcorruptedfiles
 ```
 
 ## Options

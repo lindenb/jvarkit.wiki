@@ -7,7 +7,7 @@ Split interleaved Fastq files.
 See also [[Compilation]].
 
 ```bash
-$  ant fastqsplitinterleaved
+$ make fastqsplitinterleaved
 ```
 
 ##Synopsis

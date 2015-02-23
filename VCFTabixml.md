@@ -20,7 +20,7 @@ See also evs2bed
 See also [[Compilation]].
 
 ```bash
-ant vcftabixml
+$ make vcftabixml
 ```
 
 ##Options

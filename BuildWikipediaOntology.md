@@ -13,7 +13,7 @@ This application is available as a [[JavaWebStart]] application.
 See also [[Compilation]].
 
 ```bash
-$  ant buildwpontology
+$ make buildwpontology
 ```
 
 ##Synopsis

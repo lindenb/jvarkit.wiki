@@ -1,93 +1,67 @@
 How to download and install **jvarkit**.
 
+
+Since 2015-02-23 I've moved from **apache ant** to **GNU make**.
+
+"Why ?": GNU make is **much** simple.
+
+"Will you re-use Apache ant ?" NO NO NO NO NO
+
+"How about using Apache Maven ?" NO NO NO NO NO NO NO NO NO
+
+Since June 2014, I've moved the whole code from picard to htsjdk ( https://github.com/samtools/htsjdk/ ). See [[Htsjdk]].
+
+
 ## Requirements / Dependencies
 
 * java 1.7 http://www.oracle.com/technetwork/java/index.html (**NOT the new Java 8**)
-* Apache Ant http://ant.apache.org/ ( tested with 1.7.1 , my linux distribution also contains *ant-optional* http://stackoverflow.com/questions/8944128 )
+* GNU Make 3.81
+* curl
+* git
 
-Since June 2014, I've moved the whole code from picard ( http://picard.sourceforge.net/ ) to htsjdk ( https://github.com/samtools/htsjdk/ ). See [[Htsjdk]].
 
 ## Download & Install
 
 ```bash
 $ git clone "https://github.com/lindenb/jvarkit.git"
-$ cd jvarkit
-$ git submodule init
-$ git submodule update
-$ cd htsjdk
-$ ant clean
-$ ant
-$ cd ..
-```
-### Got a SaxException ?
 
 ```
- /usr/local/genome/jvarkit/build.xml:8: java.util.InvalidPropertiesFormatException: org.xml.sax.SAXParseException; lineNumber: 1; columnNumber: 1; Content is not allowed in prolog.
-(...)
-```
-solve the issue here: https://github.com/lindenb/jvarkit/issues/11
-
-## Update
-
-(is it the right way to update a submodule ?)
-```
-$ cd jvarkit
-$ git pull origin
-$ git submodule update
-$ cd htsjdk
-$ ant clean
-$ ant
-$ cd ..
-```
-
-
-## edit 'build.properties' (optional)
-
-The file **build.properties** can be edited to override/add some paths.
-By default it is empty, or all lines are commented.
-For example, it is the place to set the path  for [[BerkeleyDB]]. 
-
 
 ## Compilation
 
-there is no 'compile-all', each target should be compiled independently
+to compile a specific tool, say vcffilterjs , type
 
-## BigWig (OPTIONAL)
+```
+$ cd jvarkit
+$ make vcffilterjs
+```
 
-optional: a few tools require the BigWig library for java . See [[BigWigLibrary]].
+the required libraries will be downloaded and installed in the `dist-XXX` directory.
 
-## berkeleyDB (OPTIONAL)
+the target 'all' exists in the Makefile but it will generate a large number of tools I don't use/maintain anymore.
 
-optional: a few tools require oracle berkeleyDB . See [[BerkeleyDB]].
+## edit 'local.mk' (optional)
 
-## Mysql (OPTIONAL)
+The a file **local.mk** can be created edited to override/add some paths.
 
-optional: a few tools require the java driver for the SQL database . See [[Mysql]].
+For example it can be used to set the HTTP proxy.
+
+
+## Third Party libraries
+
+some tools require a few external libraries that should be downloaded in the Makefile.
+
+* the BigWig library for java . See [[BigWigLibrary]].
+* Oracle berkeleyDB . See [[BerkeleyDB]].
+* the java driver for the SQL database . See [[Mysql]].
 
 
 ## proxy Settings
 
-Working behind a proxy ? Edit the file build.dtd.
-Change it to:
-```xml
-<!ENTITY httpProxyHost "proxy-upgrade.univ-nantes.prive">
-<!ENTITY httpProxyPort "3128">
-<!ENTITY xjcproxyarg " <arg value='-httpproxy'/> <arg value='&httpProxyHost;:&httpProxyPort;'/>">
-(...)
-```
-no proxy, set build.dtd to
+Working behind a proxy ? Edit the file **local.mk** and add the following keys/values
 
-```xml
-<!ENTITY httpProxyHost "">
-<!ENTITY httpProxyPort "">
-<!ENTITY xjcproxyarg "">
-(...)
+```
+http.proxy.host=your.host.com
+http.proxy.port=124567
 ```
 
-
-## note to self
-to tell git ignore the config' changes:
-```
-git update-index --assume-unchanged build.properties 
-git update-index --assume-unchanged build.dtd
-```

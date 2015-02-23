@@ -8,7 +8,7 @@ Reset __Genotypes__ in VCF if an __alternative__ allele been found in another VC
 See also [[Compilation]].
 
 ```bash
-$  ant vcfresetvcf
+$ make vcfresetvcf
 ```
 
 ##Synopsis

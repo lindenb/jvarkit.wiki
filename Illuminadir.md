@@ -12,7 +12,7 @@ Currently only tested with HiSeq data having an index
 See also [[Compilation]]
 
 ```bash
-ant illuminadir
+$ make illuminadir
 ```
 
 ## Options

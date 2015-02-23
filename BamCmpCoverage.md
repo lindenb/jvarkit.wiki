@@ -9,7 +9,7 @@ Memory consideration: the tool alloc an array of bits which size is: `  (MIN(max
 See also [[Compilation]].
 
 ```bash
-$  ant bamcmpcoverage
+$ make bamcmpcoverage
 ```
 
 ##Synopsis

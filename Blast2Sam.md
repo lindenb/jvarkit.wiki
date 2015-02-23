@@ -7,7 +7,7 @@ Convert a **BLASTN-XML** input to SAM
 See also [[Compilation]].
 
 ```bash
-$  ant blast2sam
+$ make blast2sam
 ```
 
 

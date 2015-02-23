@@ -12,7 +12,7 @@ See also http://www.biostars.org/p/95652/
 See also [[Compilation]].
 
 ```bash
-$  ant biostar95652
+$ make biostar95652
 ```
 
 ##Synopsis

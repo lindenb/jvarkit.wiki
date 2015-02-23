@@ -6,7 +6,7 @@ Scan folders and generate a summary of the files (SAMPLE/BAM SAMPLE/VCF etc..). 
 See also [[Compilation]].
 
 ```bash
-$ ant ngsfilessummary
+$ make ngsfilessummary
 ```
 
 ## History

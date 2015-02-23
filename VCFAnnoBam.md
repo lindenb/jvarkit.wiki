@@ -8,7 +8,7 @@ It uses the Cigar string instead of the start/end to get the voverage
 See also [[Compilation]]
 
 ```bash
-$ ant vcfannobam
+$ make vcfannobam
 ```
 ##Options
 <table>

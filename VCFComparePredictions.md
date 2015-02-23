@@ -7,7 +7,7 @@ Compare the predictions (currently the predicted **Sequence ontology** terms) fo
 See also [[Compilation]].
 
 ```bash
-$  ant vcfcmppred
+$ make vcfcmppred
 ```
 
 ##Synopsis

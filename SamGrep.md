@@ -7,7 +7,7 @@ grep read-names in a bam file
 see also [[Compilation]]
 
 ```bash
-ant samgrep
+$ make samgrep
 ```
 # Options
 

@@ -53,7 +53,7 @@ See also [[Compilation]].
 Important : the JAR/library files of picard should be visible from the CGI-bin. The path defined in the build.properties should be absolute.
 
 ```bash
-$ ant vcfregistry.cgi
+$ make vcfregistry.cgi
 ```
 It creates a jar file (vcfregistry.jar) and an executable shell script (vcfregistry.cgi) in the 'dist' folder. Both should be moved in the cgi-bin script of your server:
 ```bash

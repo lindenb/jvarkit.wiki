@@ -18,7 +18,7 @@ Save a BAM alignment as a PNG image.
 See also [[Compilation]]
 
 ```bash
-ant bam2raster
+$ make bam2raster
 ```
 ## History
 

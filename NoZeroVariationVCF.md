@@ -5,7 +5,7 @@ empty VCFs (no variant in the file), kill my workflow. The following program cre
 ## Compilation
 see also [[Compilation]].
 ```bash
-$ ant nozerovariationvcf
+$ make nozerovariationvcf
 ```
 ##Options
 <table>

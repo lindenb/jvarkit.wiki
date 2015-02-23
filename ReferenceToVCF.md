@@ -7,7 +7,7 @@ Creates a VCF containing all the possible substitutions from a Reference Genome.
 See also [[Compilation]].
 
 ```bash
-$  ant referencetovcf
+$ make referencetovcf
 ```
 
 ##Synopsis

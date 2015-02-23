@@ -8,7 +8,7 @@ Annotate a **VCF** with  **Combined Annotation Dependent Depletion (CADD**) (Kir
 See also [[Compilation]].
 
 ```bash
-$  ant vcfcadd
+$ make vcfcadd
 ```
 
 ##Synopsis

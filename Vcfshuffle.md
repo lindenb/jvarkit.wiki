@@ -6,7 +6,7 @@ Shuffle a VCF
 
 See also [[Compilation]].
 ```bash
-$  ant vcfshuffle
+$ make vcfshuffle
 ```
 
 

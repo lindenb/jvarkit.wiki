@@ -6,7 +6,7 @@
 See also [[Compilation]].
 
 ```bash
-$  ant vcfliftover
+$ make vcfliftover
 ```
 
 ##Synopsis

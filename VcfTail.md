@@ -6,7 +6,7 @@ Print  the last variants of a VCF.
 
 See also [[Compilation]].
 ```bash
-$  ant vcftail
+$ make vcftail
 ```
 
 

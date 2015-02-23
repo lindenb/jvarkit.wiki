@@ -9,7 +9,7 @@ Fix a VCF HEADER when I forget to declare a FILTER or an INFO field in the HEADE
 See also [[Compilation]].
 
 ```bash
-ant fixvcf
+$ make fixvcf
 ```
 ##Options
 <table>

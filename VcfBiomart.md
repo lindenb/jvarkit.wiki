@@ -7,7 +7,7 @@ annotate a VCF file with [Biomart](http://www.ensembl.org/biomart/martview) Data
 See also [[Compilation]].
 
 ```bash
-$  ant vcfbiomart
+$ make vcfbiomart
 ```
 
 

@@ -15,7 +15,7 @@ $ java -jar dist/vcfstripannot.jar[options] (stdin|in.vcf) > out.vcf
 See also [[Compilation]]
 
 ```bash
-ant vcfstripannot
+$ make vcfstripannot
 ```
 ## Options
 <table>

@@ -7,7 +7,7 @@ Dump NCBI taxonomy as a hierarchical XML document.
 See also [[Compilation]].
 
 ```bash
-$  ant ncbitaxonomy2xml
+$ make ncbitaxonomy2xml
 ```
 
 ##Synopsis

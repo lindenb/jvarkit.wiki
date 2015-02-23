@@ -7,7 +7,7 @@ Find jaspar ( http://jaspar.genereg.net/ ) patterns in FASTA sequences. Reports 
 See also [[Compilation]].
 
 ```bash
-$  ant genomicjaspar
+$ make genomicjaspar
 ```
 
 ##Synopsis

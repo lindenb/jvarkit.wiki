@@ -7,7 +7,7 @@ sort a **VCF** using a field in the **INFO** column
 See also [[Compilation]].
 
 ```bash
-$  ant sortvcfoninfo
+$ make sortvcfoninfo
 ```
 
 ##Synopsis

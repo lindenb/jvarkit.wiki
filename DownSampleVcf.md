@@ -6,7 +6,7 @@ Downsample a VCF.
 
 See also [[Compilation]].
 ```bash
-$  ant downsamplevcf
+$ make downsamplevcf
 ```
 
 

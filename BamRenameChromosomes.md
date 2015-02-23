@@ -7,7 +7,7 @@ Rename chromosomes in a BAM file (eg. convert hg19/ucsc to grch37/ensembl).
 See also [[Compilation]].
 
 ```bash
-$  ant bamrenamechr
+$ make bamrenamechr
 ```
 
 

@@ -6,7 +6,7 @@ Add the read group info to the sam file on a per lane basis
 See also [[Compilation]].
 
 ```bash
-ant biostar78400
+$ make biostar78400
 ```
 ##Options
 <table>

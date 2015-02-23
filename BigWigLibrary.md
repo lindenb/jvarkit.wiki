@@ -1,21 +1,12 @@
 The **bigwig** library is available at http://code.google.com/p/bigwig/
 
-Last time I used this libary, I compiled it in 2012.
+Since 2015-02-23, the library is downloaded and compiled to `lib/BigWig.jar` in the Makefile.
+This compilation requires apache __ant__ and __subversion__ .
 
-Download, extract and Compile the bigwig library. It should be
-
- ```
-$ cd bigwig
-$ ant
-```
-
-In jvarkit, Edit the file **build.properties** and add the path to the bigwig directory:
+One can override the location of lib/BigWig.jar by settting  bigwig.jar in a file local.mk
 
 ```
-$ more build.properties 
-(...)
-bigwig.dir=/path/to/bigwig
-(...)
+bigwig.jar=/my/path/to/BigWig.jar
 ```
 
 ## See also

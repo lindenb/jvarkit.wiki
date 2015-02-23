@@ -8,7 +8,7 @@ Simple java-Swing-based Bam viewer.
 See also [[Compilation]]
 
 ```bash
-ant bamviewgui
+$ make bamviewgui
 ```
 ## Options
 <table>

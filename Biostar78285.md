@@ -6,7 +6,7 @@ Extract regions of genome that have 0 coverage See http://www.biostars.org/p/782
 See also [[Compilation]].
 
 ```bash
-ant biostar78285
+$ make biostar78285
 ```
 
 ##Options

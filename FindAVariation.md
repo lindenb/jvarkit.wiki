@@ -9,7 +9,7 @@ The program will try to fix the chromosome names according to the dictionary in 
 See also [[Compilation]].
 
 ```bash
-$  ant findamutation
+$ make findamutation
 ```
 
 ##Synopsis

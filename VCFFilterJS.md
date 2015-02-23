@@ -5,7 +5,7 @@ Filters a **VCF** with **javascript** ( java rhino engine http://en.wikipedia.or
 see also [[Compilation]].
 
 ```bash
-$ ant vcffilterjs 
+$ make vcffilterjs 
 ```
 
 ## Usage

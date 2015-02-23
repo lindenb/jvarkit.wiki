@@ -7,7 +7,7 @@ Only prints variants that are contained/not contained into another VCF.
 See also [[Compilation]].
 
 ```bash
-$  ant vcfin
+$ make vcfin
 ```
 
 ##Synopsis

@@ -8,7 +8,7 @@ Input is a BED file: chrom/start/end/country:
 See also [[Compilation]].
 
 ```bash
-$  ant worldmapgenome
+$ make worldmapgenome
 ```
 
 ##Synopsis

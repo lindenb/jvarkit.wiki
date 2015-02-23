@@ -6,7 +6,7 @@ Set the <b>VCF FILTERs</b> on VCF files annotated with SNPEFF or VEP testing wet
 See also [[Compilation]].
 
 ```bash
-ant vcffiltergo
+$ make vcffiltergo
 ```
 
 ##Options

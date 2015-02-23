@@ -6,7 +6,7 @@ Statistics about the reads in a BAM.
 See also [[Compilation]].
 
 ```bash
-$ ant bamstats01
+$ make bamstats01
 ```
 
 ##Options

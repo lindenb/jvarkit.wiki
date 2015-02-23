@@ -4,7 +4,7 @@ Low resolution sequence alignment visualization http://www.biostars.org/p/77288/
 ##Compilation
 See also [[Compilation]].
 ```bash
-ant biostar77288
+$ make biostar77288
 ```
 ##Options
 <table>

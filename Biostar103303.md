@@ -6,7 +6,7 @@ Calculate Percent Spliced In (PSI) See https://www.biostars.org/p/103303/)
 See also [[Compilation]].
 
 ```bash
-$  ant biostar103303
+$ make biostar103303
 ```
 
 ##Synopsis

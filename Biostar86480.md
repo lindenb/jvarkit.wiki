@@ -7,7 +7,7 @@ See http://www.biostars.org/p/86480/
 see also [[Compilation]].
 
 ```bash
-$ ant biostar86480
+$ make biostar86480
 ```
 
 ##Options

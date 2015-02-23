@@ -6,7 +6,7 @@ Print  the first variants of a VCF.
 
 See also [[Compilation]].
 ```bash
-$  ant vcfhead
+$ make vcfhead
 ```
 
 

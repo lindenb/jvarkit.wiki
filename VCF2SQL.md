@@ -7,7 +7,7 @@ Generate the SQL code to insert a VCF into sqlite3. http://www.sqlite.org/
 See also [[Compilation]]
 
 ```bash
-ant vcf2sql
+$ make vcf2sql
 ```
 
 ## Options

@@ -7,7 +7,7 @@ Annotate a VCF with the Regulome data (http://regulome.stanford.edu/)
 See also [[Compilation]].
 
 ```bash
-$  ant vcfregulomedb
+$ make vcfregulomedb
 ```
 
 ##Synopsis

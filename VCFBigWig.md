@@ -7,7 +7,7 @@ Compiling **requires the bigwig library** see [[BigWigLibrary]]
 See also [[Compilation]].
 
 ```bash
-$ ant vcfbigwig
+$ make vcfbigwig
 ```
 ##Options
 <table>

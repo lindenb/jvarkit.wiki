@@ -7,7 +7,7 @@ Divide the human genome among X cores, taking into account gaps See http://www.b
 See also  [[Compilation]].
 
 ```bash
-$ ant biostar77828
+$ make biostar77828
 ```
 ## Options
 <table>

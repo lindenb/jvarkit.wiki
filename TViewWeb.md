@@ -38,7 +38,7 @@ See also [[Compilation]].
 Important : the JAR/library files of picard should be visible from the CGI-bin. The path defined in the build.properties should be absolute.
 
 ```bash
-$ ant tview.cgi
+$ make tview.cgi
 ```
 It creates a jar file (tviewweb.jar) and an executable shell script (tviewweb.cgi) in the 'dist' folder. Both should be placed in the cgi-bin script of your server:
 ```bash

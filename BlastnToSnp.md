@@ -7,7 +7,7 @@ parse a BLASTn-XML stream and extract the variations.
 See also [[Compilation]].
 
 ```bash
-$  ant blastn2snp
+$ make blastn2snp
 ```
 
 ##Synopsis

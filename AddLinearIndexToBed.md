@@ -7,7 +7,7 @@ Use a Sequence dictionary to create a linear index for a BED file. Can be used a
 See also [[Compilation]].
 
 ```bash
-$  ant addlinearindextobed
+$ make addlinearindextobed
 ```
 
 ##Synopsis

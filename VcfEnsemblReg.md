@@ -9,7 +9,7 @@ This program **requires** the [[BigWigLibrary]] library for java.
 See also [[Compilation]].
 
 ```bash
-$  ant vcfensemblreg
+$ make vcfensemblreg
 ```
 
 ##Synopsis

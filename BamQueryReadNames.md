@@ -7,7 +7,7 @@ Query a Bam file indexed with [[BamIndexReadNames]].
 See also [[Compilation]].
 
 ```bash
-$  ant bamqueryreadnames
+$ make bamqueryreadnames
 ```
 
 ##Synopsis

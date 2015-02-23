@@ -12,7 +12,7 @@ This tool requires the BIGWIG library for java: See [[BigWigLibrary]]
 See also [[Compilation]].
 
 ```bash
-$  ant biostar105754
+$ make biostar105754
 ```
 
 ##Synopsis

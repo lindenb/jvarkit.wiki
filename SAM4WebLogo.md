@@ -9,7 +9,7 @@
 See also [[Compilation]]
 
 ```bash
-ant sam4weblogo
+$ make sam4weblogo
 ```
 
 ## Options

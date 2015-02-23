@@ -7,7 +7,7 @@ Extract clipping/indel fraction from BAM
 See also [[Compilation]].
 
 ```bash
-$  ant samclipindelfraction
+$ make samclipindelfraction
 ```
 
 ##Synopsis

@@ -7,7 +7,7 @@ converts UCSC knownGenes file to BED.
 See also [[Compilation]].
 
 ```bash
-$  ant kg2bed
+$ make kg2bed
 ```
 
 ##Synopsis

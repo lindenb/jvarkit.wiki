@@ -7,7 +7,7 @@ Answer to  "Memory-efficient way to transpose csv/text file" ( http://www.biosta
 see [[Compilation]]
 
 ```bash
-$ ant  biostar84786
+$ make  biostar84786
 ```
 
 ## Options

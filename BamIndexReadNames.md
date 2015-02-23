@@ -7,7 +7,7 @@ Builds a binary sorted list of read names to be searched with [[BamQueryReadName
 See also [[Compilation]].
 
 ```bash
-$  ant bamindexreadnames
+$ make bamindexreadnames
 ```
 
 ##Synopsis

@@ -6,7 +6,7 @@ convert a VCF file to RDF.
 
 See also [[Compilation]].
 ```bash
-$  ant vcf2rdf
+$ make vcf2rdf
 ```
 
 
@@ -221,7 +221,7 @@ $  java -jar dist/vcf2rdf.jar < in.vcf | xmllint --format -
 ## Example
 load with jena TDB
 ```
-(cd /home/lindenb/src/jvarkit-git/ && ant vcf2rdf)
+(cd /home/lindenb/src/jvarkit-git/ && make vcf2rdf)
 export JENAROOT=/home/lindenb/package/apache-jena-2.11.0
  
 rm -rf TMPTDB

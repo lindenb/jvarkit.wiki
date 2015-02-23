@@ -5,7 +5,7 @@ Comparing two or more BAMS</h3>
 See also [[Compilation]].
 
 ```bash
-ant cmpbams
+$ make cmpbams
 ```
 
 ## Options

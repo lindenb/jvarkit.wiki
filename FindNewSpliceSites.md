@@ -7,7 +7,7 @@ Find new/unknown splice sites in spliced reads (containing cigar Operator 'N').
 See also [[Compilation]].
 
 ```bash
-$  ant findnewsplicesites
+$ make findnewsplicesites
 ```
 
 ##Synopsis

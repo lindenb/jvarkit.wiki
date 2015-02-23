@@ -15,7 +15,7 @@ This tool requires [[BerkeleyDB]].
 See also [[Compilation]].
 
 ```bash
-$  ant ngsfilesscanner
+$ make ngsfilesscanner
 ```
 
 ##Synopsis

@@ -16,7 +16,7 @@ picard.dir=/path/to/picard-tools-${picard.version}
 
 
 ```bash
-$  ant biostar92368
+$ make biostar92368
 ```
 
 ##Synopsis

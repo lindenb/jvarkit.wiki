@@ -11,7 +11,7 @@ Generate Statistics for FASTQs.
 see also [[Compilation]]
 
 ```bash
-ant ilmnfastqstats
+$ make ilmnfastqstats
 ```
 
 ## Options

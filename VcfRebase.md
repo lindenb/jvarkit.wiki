@@ -6,7 +6,7 @@ Finds restriction sites overlapping variants in a VCF file
 
 see also [[Compilation]].
 ```bash
-$ ant vcfrebase
+$ make vcfrebase
 ```
 
 ##Options

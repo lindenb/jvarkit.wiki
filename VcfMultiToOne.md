@@ -7,7 +7,7 @@ Convert a multiple-samples VCF to a VCF with one SAMPLE . Each variant is copied
 See also [[Compilation]].
 
 ```bash
-$  ant vcfmulti2one
+$ make vcfmulti2one
 ```
 
 ##Synopsis

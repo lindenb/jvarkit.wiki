@@ -13,7 +13,7 @@ Sort  a **VCF** using the order defined by the indexed **Reference genome**.
 see also [[Compilation]]
 
 ```bash
-ant sortvcfonref2
+$ make sortvcfonref2
 ```
 
 ##Synopsis

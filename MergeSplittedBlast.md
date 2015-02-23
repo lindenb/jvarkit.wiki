@@ -11,7 +11,7 @@ Warning: I've not much worked with the score, e-value, etc...
 See also [[Compilation]].
 
 ```bash
-$  ant mergesplittedblast
+$ make mergesplittedblast
 ```
 
 ##Synopsis

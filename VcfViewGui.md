@@ -8,7 +8,7 @@ Simple java-Swing-based VCF viewer.
 See also [[Compilation]]
 
 ```bash
-ant vcfviewgui
+$ make vcfviewgui
 ```
 ## Options
 <table>

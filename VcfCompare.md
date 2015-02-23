@@ -7,7 +7,7 @@ Compares two VCF files, output a HTML file.
 See also [[Compilation]].
 
 ```bash
-$  ant vcfcompare.jar
+$ make vcfcompare.jar
 ```
 ##Usage
 

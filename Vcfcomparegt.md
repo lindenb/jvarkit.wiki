@@ -2,10 +2,13 @@
 compare two or more genotype-callers for the same individuals. Produce a VCF with FORMAT fields indicating if a genotype is new or modified.
 
 ##Compilation
+
 See also [[Compilation]]
+
 ```bash
-$ ant  vcfcomparegt
+$ make  vcfcomparegt
 ```
+
 ##Options
 <table>
 <tr><th>Name</th><th>Description</th></tr>

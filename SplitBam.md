@@ -5,7 +5,7 @@ Split a BAM by chromosome group. Create EMPTY bams if no reads was found for a g
 See also [[Compilation]].
 
 ```bash
-ant splitbam
+$ make splitbam
 ```
 
 # Options

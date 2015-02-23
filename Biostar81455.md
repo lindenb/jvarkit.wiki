@@ -6,7 +6,7 @@ Question: Defining precisely the genomic context based on a position http://www.
 ## Compilation
 See also [[Compilation]].
 ```bash
-ant biostar81455
+$ make biostar81455
 ```
 
 ## Example

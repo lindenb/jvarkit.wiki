@@ -7,7 +7,7 @@ __TODO__
 See also [[Compilation]].
 
 ```bash
-$  ant __TODO__
+$ make __TODO__
 ```
 
 ##Synopsis

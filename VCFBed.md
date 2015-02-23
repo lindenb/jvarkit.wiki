@@ -7,7 +7,7 @@ Annotate a VCF with the content of a BED file indexed with tabix
 See also [[Compilation]].
 
 ```bash
-ant vcfbed
+$ make vcfbed
 ```
 ## Options
 <table>

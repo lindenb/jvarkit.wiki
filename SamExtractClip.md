@@ -7,7 +7,7 @@ Extract Clipped Sequences from a SAM. Ouput is a FASTQ
 See also [[Compilation]].
 
 ```bash
-$  ant samextractclip
+$ make samextractclip
 ```
 
 ##Synopsis

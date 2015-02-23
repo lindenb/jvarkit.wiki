@@ -7,7 +7,7 @@ Dump NCBI pubmed data as XML. No matter the number of results (retmax>100000)
 See also [[Compilation]].
 
 ```bash
-$  ant pubmeddump
+$ make pubmeddump
 ```
 
 ##Synopsis

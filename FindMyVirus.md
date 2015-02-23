@@ -14,7 +14,7 @@ BAM statistics for VIRUS and HOST chromosomes.
 See also [[Compilation]].
 
 ```bash
-$  ant findmyvirus
+$ make findmyvirus
 ```
 
 ##Usage

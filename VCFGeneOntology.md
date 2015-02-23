@@ -9,7 +9,7 @@ Finds & filters the GO terms for VCF annotated with __SNPEFF__ or __VEP__
 See also [[Compilation]]
 
 ```bash
-ant vcfgo
+$ make vcfgo
 ```
 
 ##Synopsis
@@ -80,7 +80,7 @@ go_daily-termdb.rdf-xml.gz :
 	curl -o $@ "http://archive.geneontology.org/latest-termdb/$@"
 
 dist/vcfgo.jar:
-	ant vcfgo
+	$(MAKE) vcfgo
 
 ```
 output of GNU make:

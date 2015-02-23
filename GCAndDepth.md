@@ -8,7 +8,7 @@ Extracts GC% and depth for multiple bam using a sliding window
 See also [[Compilation]].
 
 ```bash
-$  ant gcanddepth
+$ make gcanddepth
 ```
 
 ##Synopsis

@@ -9,7 +9,7 @@ The most frequent **ALT** allele is used.
 See also [[Compilation]].
 
 ```bash
-$  ant allelefreqcalc
+$ make allelefreqcalc
 ```
 
 ##Synopsis

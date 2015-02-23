@@ -11,7 +11,7 @@ Transcripts structure : it uses a file designed like the UCSC knownGenes. See ht
 See also [[Compilation]]
 
 ```bash
-ant vcfpredictions
+$ make vcfpredictions
 ```
 ## Options
 

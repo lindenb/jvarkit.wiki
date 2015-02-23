@@ -7,7 +7,7 @@ Compute the Entropy of a Fastq file (distribution of the length(gzipped(sequence
 See also [[Compilation]].
 
 ```bash
-$  ant fastqentropy
+$ make fastqentropy
 ```
 
 ##Synopsis

@@ -7,7 +7,7 @@ Simple concatenation of VCF files.
 See also [[Compilation]].
 
 ```bash
-$  ant vcfconcat
+$ make vcfconcat
 ```
 
 

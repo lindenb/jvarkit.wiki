@@ -7,7 +7,7 @@ remove clipped bases from BAM. See: http://www.biostars.org/p/84452/
 See also [[Compilation]].
 
 ```bash
-$  ant biostar84452
+$ make biostar84452
 ```
 
 

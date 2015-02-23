@@ -5,7 +5,7 @@ for @abinouze : quickly find the number of distinct BAM Dictionaries from a set 
 ## Compilation
 See also [[Compilation]].
 ```bash
-$ ant howmanybamdict
+$ make howmanybamdict
 ```
 
 ## Options

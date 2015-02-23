@@ -9,7 +9,7 @@ Memory intensive: must alloc sizeof(int)*size(chrom)
 ## Compilation
 see also [[Compilation]].
 ```bash
-$ ant bam2wig
+$ make bam2wig
 ```
 ##Options
 <table>

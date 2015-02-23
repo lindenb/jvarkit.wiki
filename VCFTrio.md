@@ -14,7 +14,7 @@ $ java -jar dist/vcftrio.jar (stdin|file.vcf)
 See also [[Compilation]].
 
 ```bash
-ant vcftrio
+$ make vcftrio
 ```
 
 ##Options

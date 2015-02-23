@@ -8,7 +8,7 @@ See [[Compilation]]
 
 This tools call ${JAVA_HOME}/bin/xjc. If you're working being a proxy, you might have to edit the build.xml file to add the -httpproxy option.
 ```bash
-ant blastmapannots
+$ make blastmapannots
 ```
 
 ## Options

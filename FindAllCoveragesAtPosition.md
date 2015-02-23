@@ -7,7 +7,7 @@ My colleague Estelle asked: in all the BAM we sequenced, can you give me the dep
 See also [[Compilation]].
 
 ```bash
-$  ant findallcoverageatposition
+$ make findallcoverageatposition
 ```
 
 ##Synopsis

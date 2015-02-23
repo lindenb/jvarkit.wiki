@@ -7,7 +7,7 @@ Position of mismatches per read from a sam/bam file (XML) See http://www.biostar
 See also [[Compilation]].
 
 ```bash
-$  ant biostar59647
+$ make biostar59647
 ```
 ##Usage
 
