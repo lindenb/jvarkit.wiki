@@ -20,7 +20,9 @@ $ java -jar dist/vcfin.jar database.vcf.gz (stdin|file.vcf)
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
+<tr><th>-t</th><td>The VCF-database is a TABIX indexed database</td></tr>
 <tr><th>-i</th><td>inverse. Print variants that are not part of the VCF-database</td></tr>
+<tr><th>-A</th><td>When set: requires that all user ALT alleles are found in the VCF-database</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
@@ -54,6 +56,19 @@ done
 
 ##History
 
+* 2015-02-24: rewritten. all files must be sorted: avoid to sort on disk. Support for tabix. Option -A
 * 2015-01-26: changed option '-v' to option '-i' (-v is for version)
 * 2014: Creation
 
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues`
+- Source Code: http://github.com/lindenb/jvarkit
+
+##History
+
+* 2015 : Creation
+
+## License
+
+The project is licensed under the MIT license.
