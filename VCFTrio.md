@@ -6,7 +6,7 @@ Check for mendelian incompatibilities in a VCF.
 ##Synopsis
 
 ```
-$ java -jar dist/vcftrio.jar (stdin|file.vcf) 
+$ java -jar dist/vcftrio.jar [options] (stdin|file.vcf) 
 ```
 
 ###Compilation
