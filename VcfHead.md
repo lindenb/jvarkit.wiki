@@ -36,12 +36,6 @@ chr1	69270	.	A	G	2694.18	.	AC=40;AF=1.000;AN=40;DP=83;Dels=0.00;EFF=SYNONYMOUS_C
 
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/VcfHead.java
 
-##Example
-
-```bash
-$  java -jar dist/__TODO__.jar < in.vcf > out.vcf
-
-``
 ## Contribute
 
 - Issue Tracker: http://github.com/lindenb/jvarkit/issues`
@@ -49,7 +43,7 @@ $  java -jar dist/__TODO__.jar < in.vcf > out.vcf
 
 ##See also
 
-* 
+* [[VcfTail]]
 
 ##History
 
