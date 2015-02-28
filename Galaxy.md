@@ -13,3 +13,7 @@ make galaxy
 ```
 
 it will create a tar file named `galaxy-bundle.tar' containing the files to be placed under the 'tools' directory of galaxy.
+
+## See also
+
+* [[GalaxyIntegrationNotebook]]
