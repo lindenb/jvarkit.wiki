@@ -1,5 +1,7 @@
 Filters a **VCF** with **javascript** ( java rhino engine http://en.wikipedia.org/wiki/Rhino_%28JavaScript_engine%29 )
 
+This tool is not safe for a public [[Galaxy]] server, because the javascript code can access the filesystem.
+
 ## Compilation
 
 see also [[Compilation]].
@@ -212,6 +214,7 @@ java -jar dist/vcffilterjs.jar -e 'variant.getGenotype("NA12878").isHom()'
 
 ## See also:
 
+* [[Galaxy]]
 *  https://www.biostars.org/p/104021/#104041
 *  http://www.biostars.org/p/80860/#80867
 *  http://www.biostars.org/p/83041/#83128
