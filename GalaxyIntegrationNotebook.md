@@ -67,7 +67,25 @@ The number of lines is declared in:
 <param name="num" type="integer" label="Number of variants" min="0" value="10"/>
 ```
 
- 
+Those two variables will be replaced in the command line at runtime by galaxy.
+The command line is 
+
+```
+(gunzip -c ${input} || cat ${input}) | \
+java -cp $__tool_directory__/commons-jexl-2.1.1.jar:$__tool_directory__/commons-logging-1.1.1.jar:$__tool_directory__/htsjdk-1.128.jar:$__tool_directory__/snappy-java-1.0.3-rc3.jar:$__tool_directory__/vcfhead.jar \
+ com.github.lindenb.jvarkit.tools.misc.VcfHead \
+ -n '${num}' -o ${output}.vcf.gz  &amp;&amp; \
+mv ${output}.vcf.gz ${output}
+```
+
+it starts with `(gunzip -c ${input} || cat ${input})` because we don't know if the input will be gzipped.
+The main problem here is to set the **CLASSPATH** and tell java where to find the jar libraries. With the help of [@pjacock](https://twitter.com/pjacock) and [@jmchilton](https://twitter.com/jmchilton) I found that the recent release of galaxy defines a variable `$__tool_directory__` defining the location of your repository, so you'll just have to append the jar file to this variable:
+
+```
+$__tool_directory__/commons-jexl-2.1.1.jar:$__tool_directory__/commons-logging-1.1.1.jar:....
+```
+
+
  
 lindenb@hardyweinberg:~/tmp/GALAXY/galaxy-galaxy-central-9dcc6d00e76e$ tail -20 config/tool_conf.xml
 <tool file="solid_tools/solid_qual_boxplot.xml" />
