@@ -110,7 +110,7 @@ Clicking on a link will make galaxy displaying a form for your tool:
 ![screenshot](http://i.imgur.com/dDhAFiU.jpg)
 
 
-As far as I can see for now, making a tar archive of your tool directory and uploading it in the galaxy toolshed ( https://toolshed.g2.bx.psu.edu/repository ), will make them your tools available to the scientific community.
+As far as I can see for now, making a tar archive of your tool directory and uploading it in the galaxy toolshed ( https://toolshed.g2.bx.psu.edu/repository ), will make your tools available to the scientific community.
 
 ![toolshed](http://i.imgur.com/Esup5C6.jpg)
 
