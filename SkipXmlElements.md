@@ -18,6 +18,12 @@ Context contain '__element__' the current element. It implementsthe interface Ta
 		}
 
 ```
+the script should return a number:
+
+* 0 remove node and descendants
+* 1 keep element
+* 2 keep element and descendants
+
 
 ##Compilation
 
