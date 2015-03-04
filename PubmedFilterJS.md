@@ -108,9 +108,18 @@ xmllint  --format -  | grep PMID
 * [[PubmedDump]]
 * [[SamJS]]
 * [[VCFFilterJS]]
+* [[UniprotFilterJS]]
 
 ##History
 
 * 2014: Creation
 
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues`
+- Source Code: http://github.com/lindenb/jvarkit
+
+## License
+
+The project is licensed under the MIT license.
 
