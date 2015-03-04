@@ -1,7 +1,8 @@
 ##Motivation
 
-Filter XML elements with a javascript  (java rhino) expression to reduce the size of the document during streaming.
-Context contain 'element' the current element. It implementsthe interface Tag described in com.github.lindenb.jvarkit.tools.misc.SkipXmlElements
+Filter XML elements with a javascript  (java rhino) expression to reduce the size of the document during streaming, before processing with XSLT for example.
+
+Context contain '__element__' the current element. It implementsthe interface Tag described in com.github.lindenb.jvarkit.tools.misc.SkipXmlElements
 
 ```java
 	public interface Tag
