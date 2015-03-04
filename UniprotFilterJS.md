@@ -70,7 +70,8 @@ accept(entry);
 ```bash
 $   curl -skL "ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.xml.gz" | gunzip -c |\
 java -jar dist/uniprotfilterjs.jar  -f filter.js > output.xml
-``
+```
+
 ## Contribute
 
 - Issue Tracker: http://github.com/lindenb/jvarkit/issues`
