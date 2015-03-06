@@ -1,4 +1,17 @@
 
+
+### DEPRECATED (I'm currently working on this... )
+
+
+
+
+
+
+
+
+
+
+
 ## Motivation
 Generate the SQL code to insert a VCF into sqlite3. http://www.sqlite.org/
 
