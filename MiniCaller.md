@@ -37,7 +37,8 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 ```bash
 $  java -jar dist/minicaller.jar -R ref.fa  bam.list > out.vcf
 
-``
+```
+
 ## Contribute
 
 - Issue Tracker: http://github.com/lindenb/jvarkit/issues`
