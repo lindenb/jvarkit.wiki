@@ -23,7 +23,10 @@ $ make downsamplevcf
 ##Example
 
 ```bash
-$  java -jar dist/downsamplevcf.jar -n 100 < in.vcf > out.vcf
+$ curl -skL "ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/release/20130502/ALL.wgs.phase3_shapeit2_mvncall_integrated_v5a.20130502.sites.vcf.gz" |\
+ gunzip -c |\
+java -jar dist/downsamplevcf.jar -n 100 > output.vcf
+
 ```
 
 
