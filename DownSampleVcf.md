@@ -25,3 +25,22 @@ $ make downsamplevcf
 ```bash
 $  java -jar dist/downsamplevcf.jar -n 100 < in.vcf > out.vcf
 ```
+
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues`
+- Source Code: http://github.com/lindenb/jvarkit
+
+##See also
+
+* 
+
+##History
+
+* 2015 : Creation
+
+## License
+
+The project is licensed under the MIT license.
+
