@@ -48,4 +48,15 @@ $ bash ./d2r-server --verbose ~/src/jvarkit-git/src/main/resources/d2rq/d2rq_map
 
 open firefox at  http://localhost:2020/
 
+# SPARQL
 
+## List Sequence ontology terms
+
+```sparql
+SELECT  ?acn
+WHERE
+{
+  ?so a owl:Class .
+  ?so rdfs:label ?acn . 
+} LIMIT 10
+```
