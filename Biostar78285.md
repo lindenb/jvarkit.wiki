@@ -8,12 +8,20 @@ See also [[Compilation]].
 ```bash
 $ make biostar78285
 ```
+##Synopsis
+
+```
+$ java -jar dist/biostar78285.jar (stdin|file.bam) 
+```
+
+
 
 ##Options
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><td>IN=File</td><td>BAM file (sorted on coordinate). Default:stdin  Default value: null. </td></tr>
-<tr><td>USECIGAR=Boolean</td><td>scan the CIGAR string & detect the gaps in the reads. Slower & requires more memory  Default value: false.</td></tr>
+<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
+<tr><th>-v</th><td>print version and exit.</td></tr>
+<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
 </table>
 
 ##Source
@@ -22,11 +30,26 @@ https://github.com/lindenb/jvarkit/blob/HEAD/src/main/java/com/github/lindenb/jv
 
 ##Example
 ```bash
- $ java -jar dist/biostar78285.jar \
- 	I=sorted.bam \
- 	USECIGAR=false \
- 	VALIDATION_STRINGENCY=LENIENT
+ $ java -jar dist/biostar78285.jar  sorted.bam 
+ 	
 
 seq1	1569	1575
 seq2	1567	1584
 ```
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues`
+- Source Code: http://github.com/lindenb/jvarkit
+
+##See also
+
+* 
+
+##History
+
+* 2014 : Creation
+
+## License
+
+The project is licensed under the MIT license.
