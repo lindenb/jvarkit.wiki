@@ -48,6 +48,7 @@ seq2	1567	1584
 
 ##History
 
+* 2015 : rewrote with htsjdk. always use cigar.
 * 2014 : Creation
 
 ## License
