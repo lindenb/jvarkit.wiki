@@ -33,7 +33,7 @@ $ java -jar dist/vcf2sql.jar file.vcf
 java -jar dist/vcf2sql.jar  file.vcf | mysql -u user -p -D vcf_db 
 ```
 ## Database schema
-![Schema](https://chart.googleapis.com/chart?cht=gv&chl=digraph{HEADER->FILE;VARIATION->FILE;ALT->VARIATION;FILTER->VARIATION;INFO->VARIATION;SAMPLE->GENOTYPE;GENOTYPE->VARIATION;GTPROP->GENOTYPE;EXTRAINFO->INFO;EXTRAINFOPROP->EXTRAINFO;})
+![Schema](https://chart.googleapis.com/chart?cht=gv&chl=digraphG{vcffile;sample;sample2file;allele;filter;chromosome;variant;variant2alt;variant2filter;vepPrediction;vepPrediction2so;genotype;sample2file->vcffile[label=vcffile_id];sample2file->sample[label=sample_id];filter->vcffile[label=vcffile_id];chromosome->vcffile[label=vcffile_id];variant->vcffile[label=vcffile_id];variant->chromosome[label=chromosome_id];variant->allele[label=ref_id];variant2alt->variant[label=variant_id];variant2alt->allele[label=alt_id];variant2filter->variant[label=variant_id];variant2filter->filter[label=filter_id];vepPrediction->variant[label=variant_id];vepPrediction2so->vepPrediction[label=vepPrediction_id];genotype->variant[label=variant_id];genotype->sample[label=sample_id];genotype->allele[label=a1_id];genotype->allele[label=a2_id];})
 
 ## See also
 
