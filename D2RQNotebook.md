@@ -38,6 +38,7 @@ map:allele a d2rq:ClassMap;
 	d2rq:classDefinitionLabel "allele";
 	.
 (...)
+```
 
 start D2RQ server
 
