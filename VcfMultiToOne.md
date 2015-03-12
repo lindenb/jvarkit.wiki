@@ -1,6 +1,6 @@
 ##Motivation
 
-Convert a multiple-samples VCF to a VCF with one SAMPLE . Each variant is copied for each sample , and the original sample name is added in the __INFO__ column.
+Convert a multiple-samples VCF(s) to a VCF with one SAMPLE . Each variant is copied for each sample , and the original sample name is added in the __INFO__ column.
 
 ##Compilation
 
@@ -13,7 +13,7 @@ $ make vcfmulti2one
 ##Synopsis
 
 ```
-$ java -jar dist/vcfmulti2one.jar (stdin|file.vcf) 
+$ java -jar dist/vcfmulti2one.jar (stdin|file1.vcf file2.vcf ...) 
 ```
 
 ##Options
