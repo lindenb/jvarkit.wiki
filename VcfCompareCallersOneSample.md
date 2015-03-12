@@ -24,6 +24,7 @@ $ java -jar dist/vcfcomparecallersonesample.jar [options] (stdin|file)
 <tr><th>-f (file.vcf|vcf.list)</th><td>can be specified multiple times. List of VCF to be challenged. Must be sorted on dict. Must contain a dict. Only VCF containing the same sample will be considered. Input file remove itself from the list</td></tr>
 <tr><th>-m (int)</th><td>min number of challengers found, inclusive. default:0</td></tr>
 <tr><th>-M (int)</th><td>max number of challengers found, inclusive. default:unbounded</td></tr>
+<tr><th>-a (int)</th><td>ignore ALT</td></tr>
 <tr><th>-o (fileout).</th><td>Optional. Default: stdout</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
