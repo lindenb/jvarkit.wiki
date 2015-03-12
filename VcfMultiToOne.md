@@ -31,7 +31,7 @@ $ java -jar dist/vcfmulti2one.jar (stdin|file.vcf)
 
 ##Source Code
 
-Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/VcfMultiToOne.java
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/onesamplevcf/VcfMultiToOne.java
 
 ##Example
 
