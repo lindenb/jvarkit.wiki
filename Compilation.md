@@ -14,7 +14,7 @@ Since June 2014, I've moved the whole code from picard to htsjdk ( https://githu
 
 ## Requirements / Dependencies
 
-* java 1.7 http://www.oracle.com/technetwork/java/index.html (**NOT the new Java 8**)
+* java 1.7 http://www.oracle.com/technetwork/java/index.html (**NOT the new Java 8**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
 * GNU Make 3.81
 * curl
 * git
