@@ -26,6 +26,7 @@ $ java -jar dist/vcfensemblvep.jar (stdin|file)
 <tr><th>-s (server)</th><td>REST server . Default: http://grch37.rest.ensembl.org</td></tr>
 <tr><th>-e (path extension)</th><td>Default: stdout/vep/homo_sapiens/region</td></tr>
 <tr><th>-n (batch size)</th><td>Default: 100</td></tr>
+<tr><th>-T</th><td>'tee' the XML response to stderr.</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
