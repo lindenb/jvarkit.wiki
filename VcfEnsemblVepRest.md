@@ -64,7 +64,6 @@ gunzip -c  | java -jar dist/vcfensemblvep.jar | grep -v '^#' | cut -f 1,2,4,5,8
 [INFO/VcfEnsemblVepRest] 2015-03-19 17:19:04 "done: N=20"
 [INFO/VcfEnsemblVepRest] 2015-03-19 17:19:04 "Number of Variants:0"
 1	53234	CAT	C	VEPTRCSQ=unprocessed_pseudogene|||||ENSG00000268020|OR4G4P|HGNC|14822|1|ENST00000594647||SO:0001627&SO:0001619,unprocessed_pseudogene|763|764|||ENSG00000268020|OR4G4P|HGNC|14822|1|ENST00000606857||SO:0001792&SO:0001619
-[INFO/VcfEnsemblVepRest] 2015-03-19 17:19:04 "End JOB status=0 [Thu Mar 19 17:19:04 CET 2015] com.github.lindenb.jvarkit.tools.ensembl.VcfEnsemblVepRest done. Elapsed time: 0.05 minutes."
 1	54353	C	A	VEPTRCSQ=unprocessed_pseudogene|||||ENSG00000268020|OR4G4P|HGNC|14822|1|ENST00000594647|A|SO:0001627&SO:0001619,unprocessed_pseudogene|||||ENSG00000268020|OR4G4P|HGNC|14822|1|ENST00000606857|A|SO:0001632
 
 ```
