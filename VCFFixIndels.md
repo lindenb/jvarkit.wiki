@@ -37,7 +37,7 @@ $ java -jar dist/vcffixindels.jar I=input.vcf.gz | grep FIX
 
 ##History
 
-* 2015 : Creation
+* 2013 : Creation
 
 ## License
 
