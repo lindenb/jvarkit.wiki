@@ -28,7 +28,7 @@ $ java -jar dist/vcffixindels.jar I=input.vcf.gz | grep FIX
 
 ## See also
 
-* "Unified Representation of Genetic Variants" http://bioinformatics.oxfordjournals.org/content/early/2015/02/19/bioinformatics.btv112.abstract
+* "Unified Representation of Genetic Variants" http://bioinformatics.oxfordjournals.org/content/early/2015/02/19/bioinformatics.btv112.abstract (hey ! it was published __after__ I wrote this tool !)
 
 ## Contribute
 
