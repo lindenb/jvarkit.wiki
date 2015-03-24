@@ -12,14 +12,16 @@ $ make vcffixindels
 ## Options
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><td>IN=File</td><td>VCF file to process. Default stdin.   Default value: null. </td></tr>
-<tr><td>OUT=File</td><td>VCF file to generate. Default stdout.   Default value: null. </td></tr>
+<tr><th>-o (filename)</th><td>filename out. Default: stdout</td></tr>
+<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
+<tr><th>-v</th><td>print version and exit.</td></tr>
+<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
 </table>
-<br/>
+
 
 ## Example
 ```bash
-$ java -jar dist/vcffixindels.jar I=input.vcf.gz | grep FIX
+$ java -jar dist/vcffixindels.jar input.vcf.gz | grep FIX
 
 2	749862	.	T	TT	94.50	.	AC1=2;AF1=1;DP=13;DP4=0,0,5,8;FQ=-73.5;INDEL;INDELFIXED=CTTTTTT|CTTTTTTT|74954856;IS=13,1.000000;MQ=50;VDB=4.019414e-04	GT:PL:DP:GQ	1/1:135,39,0:13:75
 
@@ -29,6 +31,7 @@ $ java -jar dist/vcffixindels.jar I=input.vcf.gz | grep FIX
 ## See also
 
 * "Unified Representation of Genetic Variants" http://bioinformatics.oxfordjournals.org/content/early/2015/02/19/bioinformatics.btv112.abstract (hey ! it was published __after__ I wrote this tool !)
+* https://github.com/quinlan-lab/vcftidy/blob/master/vcftidy.py
 
 ## Contribute
 
