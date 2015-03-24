@@ -1,6 +1,9 @@
 ## Motivation
 
-Fix samtools INDELS for @SolenaLS
+Fix variants Alleles in VCF (for @SolenaLS)
+Works with multiple allele in the ALT column
+
+
 
 ## Compilation
 
@@ -27,6 +30,11 @@ $ java -jar dist/vcffixindels.jar input.vcf.gz | grep FIX
 
 
 ```
+
+##Source Code
+
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/vcffixindels/VCFFixIndels.java
+
 
 ## See also
 
