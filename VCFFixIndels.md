@@ -32,6 +32,7 @@ $ java -jar dist/vcffixindels.jar input.vcf.gz | grep FIX
 
 * "Unified Representation of Genetic Variants" http://bioinformatics.oxfordjournals.org/content/early/2015/02/19/bioinformatics.btv112.abstract (hey ! it was published __after__ I wrote this tool !)
 * https://github.com/quinlan-lab/vcftidy/blob/master/vcftidy.py
+* http://www.cureffi.org/2014/04/24/converting-genetic-variants-to-their-minimal-representation/
 
 ## Contribute
 
