@@ -1,6 +1,6 @@
 ##Motivation
 
-Description: Compare two VCFs; Prints a list table f(Y=sample, X=category)
+Compare two VCFs and print common/exclusive information for each sample/genotype
 
 
 ##Compilation
