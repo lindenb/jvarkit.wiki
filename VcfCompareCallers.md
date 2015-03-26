@@ -14,8 +14,8 @@ $  make vcfcomparecallers
 ##Synopsis
 
 ```
-$ java -jar dist/vcfcomparecallers.jar.jar file1.vcf(.gz) stdin 
-$ java -jar dist/vcfcomparecallers.jar.jar file1.vcf(.gz) file2.vcf(.gz) 
+$ java -jar dist/vcfcomparecallers.jar file1.vcf(.gz) stdin 
+$ java -jar dist/vcfcomparecallers.jar file1.vcf(.gz) file2.vcf(.gz) 
 ```
 
 ##Options
