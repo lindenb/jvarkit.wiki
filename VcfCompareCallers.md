@@ -146,8 +146,63 @@ the following XSLT stylesheet can be used to produce a HTML table for a few diff
 </xsl:stylesheet>
 ```
 
+This other stylesheet can be used to print the context of the variant for a given BAM (pipe the output to bash )
 
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns="http://www.w3.org/1999/xhtml" version="1.0">
 
+  <xsl:output method="text"/>
+  <xsl:template match="/">
+
+    <xsl:apply-templates select="compare-callers/diff">
+    	 <xsl:sort select="@sample" />
+    	 <xsl:sort select="@type" /> 
+    </xsl:apply-templates>
+  </xsl:template>
+  
+  <xsl:template match="diff">
+
+  	
+  	
+  	<xsl:variable name="type" select="@type"/>  	
+  	<xsl:variable name="sample" select="@sample"/>  	
+
+  	
+  	echo "Sample **<xsl:value-of select="@sample"/>** and category **<xsl:value-of select="@type"/>** at **<xsl:choose>
+  		<xsl:when test="variant[@file='1']">
+  			<xsl:apply-templates select="variant[@file='1']"/>
+  		</xsl:when>
+  		<xsl:when test="variant[@file='2']">
+  			<xsl:apply-templates select="variant[@file='2']"/>
+  		</xsl:when>
+  	</xsl:choose>**"
+  	
+  	echo '```'
+  	
+  	COLUMNS=30 samtools tview -d T -p "<xsl:choose>
+  		<xsl:when test="variant[@file='1']">
+  			<xsl:apply-templates select="variant[@file='1']" mode="upstream"/>
+  		</xsl:when>
+  		<xsl:when test="variant[@file='2']">
+  			<xsl:apply-templates select="variant[@file='2']" mode="upstream"/>
+  		</xsl:when>
+  	</xsl:choose>" path/to/file.bam ref.fasta
+  	echo '```'
+  	
+
+  </xsl:template>
+ 
+   <xsl:template match="variant">
+    <xsl:value-of select="concat(chrom,':',pos)"/>
+   </xsl:template>
+ 
+    <xsl:template match="variant" mode="upstream">
+    <xsl:value-of select="concat(chrom,':',number(pos)-10)"/>
+   </xsl:template>
+ 
+</xsl:stylesheet>
+```
 
 ## Contribute
 
