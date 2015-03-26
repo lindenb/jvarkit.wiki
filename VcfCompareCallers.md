@@ -93,6 +93,58 @@ $12   called_but_discordant : 0
 <<< 4
 
 ```
+## Examples
+
+the following XSLT stylesheet can be used to produce a HTML table for a few differences:
+
+```xslt
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns="http://www.w3.org/1999/xhtml" version="1.0">
+  <xsl:output method="xml"/>
+  <xsl:template match="/">
+  	<table>
+  	<thead>
+  		<tr><th>Category</th><th>Sample</th><th>Variant 1</th><th>Genotype 1</th><th>Variant 2</th><th>Genotype 2</th></tr>
+  	</thead>
+  	<tbody>
+    <xsl:apply-templates select="compare-callers/diff"/>
+    </tbody>
+    </table>
+  </xsl:template>
+  
+  <xsl:template match="diff">
+  	<tr>
+  		<td><xsl:value-of select="@type"/></td>
+  		<td><xsl:value-of select="@sample"/></td>
+  		<td><xsl:apply-templates select="variant[@file='1']"/></td>
+  		<td><xsl:apply-templates select="variant[@file='1']/genotype"/></td>
+  		<td><xsl:apply-templates select="variant[@file='2']"/></td>
+  		<td><xsl:apply-templates select="variant[@file='2']/genotype"/></td>
+  	</tr>
+  	<xsl:text>
+</xsl:text>
+  </xsl:template>
+ 
+   <xsl:template match="variant">
+    <xsl:value-of select="concat('(',@type,') ',chrom,':',pos,' ',id,' ',ref,'/',alts)"/>
+   </xsl:template>
+ 
+  <xsl:template match="genotype">
+  	<xsl:value-of select="concat('(',@type,')')"/>
+  	<xsl:for-each select="allele">
+  	<xsl:if test="position()>1">/</xsl:if>
+  	<xsl:value-of select="."/>
+  	</xsl:for-each>
+  	<xsl:if test="dp"> DP:<xsl:value-of select="dp"/></xsl:if>
+   </xsl:template>
+ 
+
+ 
+</xsl:stylesheet>
+```
+
+
+
 
 ## Contribute
 
