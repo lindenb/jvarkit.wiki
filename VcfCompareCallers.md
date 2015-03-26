@@ -107,7 +107,10 @@ the following XSLT stylesheet can be used to produce a HTML table for a few diff
   		<tr><th>Category</th><th>Sample</th><th>Variant 1</th><th>Genotype 1</th><th>Variant 2</th><th>Genotype 2</th></tr>
   	</thead>
   	<tbody>
-    <xsl:apply-templates select="compare-callers/diff"/>
+    <xsl:apply-templates select="compare-callers/diff">
+    	 <xsl:sort select="@sample" />
+    	 <xsl:sort select="@type" /> 
+    </xsl:apply-templates>
     </tbody>
     </table>
   </xsl:template>
