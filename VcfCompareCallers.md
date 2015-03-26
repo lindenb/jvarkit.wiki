@@ -49,8 +49,6 @@ B00G5XE	43589	15393	27515	0	10764	11708	2425	558691	534970	22481	55052	1042648	0
 ```
 $ java -jar dist-1.128/vcfcomparecallers.jar  Proj1.samtools.vcf.gz  Proj1.varscan.vcf.gz | verticalize
 
-$ verticalize diff_20150313LefortAdes_20141212LindenbSamtools.tsv  | more
-
 >>> 2
 $1	#Sample	B00G5XG
 $2	unique_to_file_1	43739
