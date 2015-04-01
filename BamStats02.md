@@ -104,6 +104,16 @@ $18	count	458630
 <<< 4
 ```
 
+explore the output:
+
+```
+java -jar dist/bamstats02.jar gui output.tsv
+```
+
+![http://i.imgur.com/xC6grmV.jpg](http://i.imgur.com/xC6grmV.jpg)
+
+
+
 ## Contribute
 
 - Issue Tracker: http://github.com/lindenb/jvarkit/issues`
