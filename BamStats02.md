@@ -1,7 +1,8 @@
 ##Motivation
 
 Generate statistics about the flags and reads in a BAM.
-Explore those statistics with a graphical user interface.
+
+Explore those statistics with a graphical user interface. Left-click shows a popup menu used to include/exclude categories.
 
 ##Compilation
 
@@ -112,7 +113,8 @@ java -jar dist/bamstats02.jar gui output.tsv
 
 ![http://i.imgur.com/xC6grmV.jpg](http://i.imgur.com/xC6grmV.jpg)
 
-
+---
+![http://i.imgur.com/cjItYY0.jpg](http://i.imgur.com/cjItYY0.jp)
 
 ## Contribute
 
