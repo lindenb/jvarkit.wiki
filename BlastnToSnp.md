@@ -22,6 +22,8 @@ $ java -jar dist/blastn2snp.jar (xml-stdin|blast.xml) | column -t -s '\t' > out.
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
+<tr><th>-o (output file) </th><td>default: stdout</td></tr>
+<tr><th>-n (int)</th><td>min gap size. Default n=3</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
@@ -74,5 +76,17 @@ No definition line  Homo sapiens chromosome 19, alternate assembly HuRef        
 
 ##History
 
+* 2015: added option -n ( for https://github.com/lindenb/jvarkit/issues/26#issuecomment-92193999 )
 * 2013 : Create
+
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues`
+- Source Code: http://github.com/lindenb/jvarkit
+
+## License
+
+The project is licensed under the MIT license.
+
 
