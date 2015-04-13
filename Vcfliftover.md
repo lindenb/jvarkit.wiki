@@ -1,3 +1,8 @@
+#DEPRECATED
+
+Use GATK LiftoverVariants https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_variantutils_LiftoverVariants.php
+
+
 ##Motivation
 [LiftOver](http://genome.ucsc.edu/cgi-bin/hgLiftOver) a VCF file. The program uses the following picard LiftOver class: http://picard.sourceforge.net/javadoc/net/sf/picard/liftover/LiftOver.html
 
@@ -81,6 +86,7 @@ chrX	17729298	.	T	C	7515.25	.	LIFTOVER=chrX|17819377	GT:AD:DP:GQ:PL1/1:0,125:126
 
 ##See also
 
+* https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_variantutils_LiftoverVariants.php
 * [[VcfRenameChromosomes]]
 
 ##History
