@@ -28,6 +28,8 @@ $ java -jar dist/gcanddepth.jar -R ref.fasta -b capture.bed 1.bam 2.bam ...
 <tr><th>-N (file)</th><td>chrom name file helper (name1)(tab2)(name2) Optional.</td></tr>
 <tr><th>-m (int)</th><td>min depth :0</td></tr>
 <tr><th>-n</th><td>skip window if Reference contains one 'N'.</td></tr>
+<tr><th>-o (file)</th><td>output file (stdout)</td></tr>
+<tr><th>-x</th><td>don't print genomic index (1st column) </td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
@@ -51,4 +53,16 @@ $ java -jar dist/gcanddepth.jar -R ref.fasta -b capture.bed 1.bam 2.bam ... > re
 
 * Nov-2014: now use cigar string for coverage. Added a extra column with the index in genome.
 * 2014: Creation
+
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues`
+- Source Code: http://github.com/lindenb/jvarkit
+
+
+## License
+
+The project is licensed under the MIT license.
+
 
