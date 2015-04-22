@@ -18,6 +18,8 @@ $ java -jar dist/vcfcomparecallers.jar file1.vcf(.gz) stdin
 $ java -jar dist/vcfcomparecallers.jar file1.vcf(.gz) file2.vcf(.gz) 
 ```
 
+both vcf **must** be sorted on CHROM/POS/REF
+
 ##Options
 
 <table>
