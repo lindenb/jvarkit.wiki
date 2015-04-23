@@ -74,6 +74,28 @@ $11    reads_sample2_supporting_other : 9
 
 ```
 
+generating in parallel:
+
+```make
+CHROMS=1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
+
+.PHONY:all
+
+define xcont
+
+$$(addprefix tmp.xcont.,$$(addsuffix .tsv.gz,$(1))) :
+        bcftools view -r "$(1)" unifiedgenotyper.vcf.gz -Tcapture.bed | java -Xmx1g -jar xcontaminations.jar - bal.list  | gzip --best > $$(addsuffix .tmp.gz,$$@) && mv  $$(addsuffix .tmp.gz,$$@) $$@
+
+
+endef
+
+all: $(foreach C,${CHROMS},$(addprefix tmp.xcont.,$(addsuffix .tsv.gz,${C})))
+        $(foreach I,0 1, gunzip -c $^ |  awk -F '       ' '($$5==$I)'  |awk -F '        ' 'BEGIN {T=0;N=0;} {for(i=6;i<=NF;++i) T+=int($$i); N+=int($$7); N+=int($$10);} END { printf("%f\n",N/T);}'; )
+
+$(foreach C,${CHROMS},$(eval $(call xcont,$C)))
+```
+
+
 ## Contribute
 
 - Issue Tracker: http://github.com/lindenb/jvarkit/issues`
