@@ -215,6 +215,7 @@ java -jar dist/vcffilterjs.jar -e 'variant.getGenotype("NA12878").isHom()'
 ## See also:
 
 * [[Galaxy]]
+* [[VCFJoinVcfJS]]
 *  https://www.biostars.org/p/104021/#104041
 *  http://www.biostars.org/p/80860/#80867
 *  http://www.biostars.org/p/83041/#83128
