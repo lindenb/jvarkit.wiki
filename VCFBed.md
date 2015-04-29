@@ -1,6 +1,6 @@
 
 ## Motivation
-Annotate a VCF with the content of a BED file indexed with tabix or trubble
+Annotate a VCF with the content of a BED file indexed with tabix or tribble
 
 ## Compilation
 
@@ -13,7 +13,7 @@ $ make vcfbed
 <table>
 <tr><th>Option</th><th>Description</th></tr>
 <tr><td>-f (format)</td><td>format. Field with ${number} will be replaced with the column of the BED. Default value: ${1}:${2}-${3}. </td></tr>
-<tr><td>-B (file) </td><td>BED file indexed with tabix  Required. </td></tr>
+<tr><td>-B (file) </td><td>BED file indexed with tabix or tribble Required. </td></tr>
 <tr><td>-T TAG</td><td>Key for the INFO field  Default value: TAG.</td></tr>
 <tr><td>-o (File)</td><td>VCF file to generate. Default stdout.</td></tr>
 </table>
