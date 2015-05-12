@@ -13,7 +13,7 @@ $ make vcfmulti2one
 ##Synopsis
 
 ```
-$ java -jar dist/vcfmulti2one.jar (stdin|file1.vcf file2.vcf ...) 
+$ java -jar dist/vcfmulti2one.jar (stdin|vcf.list|file1.vcf file2.vcf ...) 
 ```
 
 ##Options
