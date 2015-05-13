@@ -2,6 +2,18 @@
 
 Bioinformatics file javascript-based reformatter ( java rhino engine http://en.wikipedia.org/wiki/Rhino_%28JavaScript_engine%29 ). Something like awk for VCF, BAM, SAM, FASTQ, FASTA etc...
 
+the program injects the following variables:
+
+* **out** a java.io.PrintWriter ( https://docs.oracle.com/javase/7/docs/api/java/io/PrintWriter.html ) for output
+* **FILENAME** the name of the current input
+* **format** the format of the current input.
+
+###VCF
+for VCF , the program injects the following variables:
+
+* **header** a htsjdk.variant.vcf.VCFHeader https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/vcf/VCFHeader.html
+* **iterator** a java.util.Iterator<htsjdk.variant.variantcontext.VariantContext>  https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/VariantContext.html
+
 ##Compilation
 
 See also [[Compilation]].
