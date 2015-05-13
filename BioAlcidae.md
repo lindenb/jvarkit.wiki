@@ -2,18 +2,6 @@
 
 Bioinformatics file javascript-based reformatter ( java rhino engine http://en.wikipedia.org/wiki/Rhino_%28JavaScript_engine%29 ). Something like awk for VCF, BAM, SAM, FASTQ, FASTA etc...
 
-the program injects the following variables:
-
-* **out** a java.io.PrintWriter ( https://docs.oracle.com/javase/7/docs/api/java/io/PrintWriter.html ) for output
-* **FILENAME** a string, the name of the current input
-* **format** a string, the format of the current input ("VCF"...)
-
-###VCF
-for VCF , the program injects the following variables:
-
-* **header** a htsjdk.variant.vcf.VCFHeader https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/vcf/VCFHeader.html
-* **iterator** a java.util.Iterator<htsjdk.variant.variantcontext.VariantContext>  https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/VariantContext.html
-
 ##Compilation
 
 See also [[Compilation]].
@@ -40,6 +28,51 @@ $ java -jar dist/bioalcidae.jar [options] (stdin|file1 file2 ... fileN|file.list
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
 </table>
+
+##Variables
+
+the program injects the following variables:
+
+* **out** a java.io.PrintWriter ( https://docs.oracle.com/javase/7/docs/api/java/io/PrintWriter.html ) for output
+* **FILENAME** a string, the name of the current input
+* **format** a string, the format of the current input ("VCF"...)
+
+###VCF
+
+for VCF , the program injects the following variables:
+
+* **header** a htsjdk.variant.vcf.VCFHeader https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/vcf/VCFHeader.html
+* **iter** a java.util.Iterator<htsjdk.variant.variantcontext.VariantContext>  https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/VariantContext.html
+
+###Fasta
+
+* **iter** a java.util.Iterator<Fasta>   
+
+```java
+
+	public class Fasta 
+		{
+		public String getSequence();
+		public String getName();
+		public void print();
+		public int getSize();
+		public char charAt(int i);
+		}
+
+```
+
+###BAM or SAM
+
+* **header** a htsjdk.samtools.SAMFileHeader http://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/samtools/SAMFileHeader.html
+* **iter** a htsjdk.samtools.SAMRecordIterator  https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/samtools/SAMRecordIterator.html
+
+
+###FASTQ
+
+* **iter** a java.util.Iterator<htsjdk.samtools.fastq.FastqRecord>  https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/samtools/fastq/FastqRecord.html
+
+
+
 
 ##Source Code
 
