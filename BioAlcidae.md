@@ -5,8 +5,8 @@ Bioinformatics file javascript-based reformatter ( java rhino engine http://en.w
 the program injects the following variables:
 
 * **out** a java.io.PrintWriter ( https://docs.oracle.com/javase/7/docs/api/java/io/PrintWriter.html ) for output
-* **FILENAME** the name of the current input
-* **format** the format of the current input.
+* **FILENAME** a string, the name of the current input
+* **format** a string, the format of the current input ("VCF"...)
 
 ###VCF
 for VCF , the program injects the following variables:
