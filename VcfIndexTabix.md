@@ -31,7 +31,7 @@ $ java -jar dist/vcfindextabix.jar [options] -o out.vcf.gz (stdin|file)
 
 ##Source Code
 
-Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/.VcfIndexTabix.java
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/VcfIndexTabix.java
 
 ##Example
 
