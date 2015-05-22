@@ -66,7 +66,7 @@ grep NCBI135_
 
 ##See also
 
-* 
+* SnpSift annotate : http://snpeff.sourceforge.net/SnpSift.html#annotate
 
 ##History
 
