@@ -15,9 +15,10 @@ Since June 2014, I've moved the whole code from picard to htsjdk ( https://githu
 ## Requirements / Dependencies
 
 * java 1.7 http://www.oracle.com/technetwork/java/index.html (**NOT the new Java 8**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
-* GNU Make 3.81
+* GNU Make > 3.81
 * curl
 * git
+* apache ant is only required to compile htsjdk
 
 
 ## Download & Install
@@ -58,7 +59,7 @@ some tools require a few external libraries that should be downloaded in the Mak
 
 ## proxy Settings
 
-Working behind a proxy ? Edit the file **local.mk** and add the following keys/values
+Working behind a proxy ? Edit the file **local.mk** in the main directory (create an empty file 'local.mk' if it's missing ) and add the following keys/values
 
 ```
 http.proxy.host=your.host.com
