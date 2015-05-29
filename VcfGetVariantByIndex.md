@@ -1,8 +1,8 @@
 ##Motivation
 
-access a (plain or tabix-indexed) VCF file by the line index.
+access a (plain or tabix-indexed) VCF file by the i-th index.
 
-the program creates and uses an index file with a '.ith' prefix.
+the program creates and uses an index file with a '.ith' prefix. (8 bytes-long pointer offsets)
 
 
 ##Compilation
