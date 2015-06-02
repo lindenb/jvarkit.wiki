@@ -19,6 +19,7 @@ Since June 2014, I've moved the whole code from picard to htsjdk ( https://githu
 * curl
 * git
 * apache ant is only required to compile htsjdk
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
 
 
 ## Download & Install
