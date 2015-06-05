@@ -1,6 +1,6 @@
 ##Motivation
 
- Index and sort a VCF on the fly with Tabix.
+ Index and sort a VCF on the fly with Tabix (Used in knime5bio)
 
 ##Compilation
 
