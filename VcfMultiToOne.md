@@ -163,7 +163,7 @@ $10  SAMPLE : 0|1
 
 ##See also
 
-* 
+* [[Biostar130456]]
 
 ##History
 
