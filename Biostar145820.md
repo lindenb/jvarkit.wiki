@@ -43,7 +43,7 @@ $ java -jar dist/biostar145820.jar -n 10  -o out.bam  in.bam
 
 ## Contribute
 
-- Issue Tracker: http://github.com/lindenb/jvarkit/issues`
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues
 - Source Code: http://github.com/lindenb/jvarkit
 
 ##See also
