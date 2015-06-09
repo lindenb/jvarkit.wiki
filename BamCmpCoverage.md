@@ -52,7 +52,7 @@ $  java -jar distBamCmpCoverage.jar  -o out.png file1.bam file2.bam fileN.bam
 
 ##See also
 
-* 
+* https://twitter.com/yokofakun/status/608198929470128128
 
 ##History
 
