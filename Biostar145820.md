@@ -32,7 +32,7 @@ $ java -jar dist/biostar145820.jar [options] (stdin|file.bam)
 
 ##Source Code
 
-Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/__TODO__.java
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/biostar/Biostar145820.java
 
 ##Example
 
