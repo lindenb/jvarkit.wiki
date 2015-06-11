@@ -23,7 +23,7 @@ $ java -jar dist/bam2svg.jar [options] (stdin|file.bam)
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-R (file)</th><td>The reference sequence as a FASTA file and indexed with samtools faidx. </td></tr>
-<tr><th>-S (file)</th><td>add VCF indexed with tabix</td></tr>
+<tr><th>-S (file)</th><td>add VCF indexed with tabix. Optinal. the Samples's name must be the same than in the BAM.</td></tr>
 <tr><th>-i position</th><td>(chrom:start-end) interval. Required.</td></tr>
 <tr><th>-w (width)</th><td>Page width</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
