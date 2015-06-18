@@ -51,6 +51,9 @@ java -jar dist-1.133/pcrclipreads.jar -B test.bed -b  samtools-0.1.19/examples/e
 samtools tview -p seq2:1100  clipped.bam  samtools-0.1.19/examples/ex1.fa
 ```
 output:
+
+![http://i.imgur.com/bjDEnMW.jpg](http://i.imgur.com/bjDEnMW.jpg)
+
 ```
     1091      1101      1111      1121      1131      1141      1151      1161      1171      1181      1191
 AAACAAAGGAGGTCATCATACAATGATAAAAAGATCAATTCAGCAAGAAGATATAACCATCCTACTAAATACATATGCACCTAACACAAGACTACCCAGATTCATAAAACAAATNNNNN
