@@ -25,7 +25,7 @@ $ java -jar dist/biostar94573.jar (stdin|file.aln)
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><th>-R (name)</th><td>Reference name (optional)</td></tr>
+<tr><th>-R (name)</th><td>Reference name (optional) used in the VCF/contig</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
