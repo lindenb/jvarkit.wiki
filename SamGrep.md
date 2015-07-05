@@ -1,6 +1,9 @@
 ##Motivation
 
-grep read-names in a bam file
+grep read-names in a bam file.
+
+
+See also: picard **FilterSamReads** https://broadinstitute.github.io/picard/command-line-overview.html 
 
 ## Compilation
 
@@ -52,6 +55,7 @@ r001	163	ref	7	30	8M4I4M1D3M	=	37	39	TTAGATAAAGAGGATACTG	*	XX:B:S,12561,2,20,112
 ##See also
 
 * [[SamJs]]
+* **FilterSamReads** https://broadinstitute.github.io/picard/command-line-overview.html 
 
 ##History
 
