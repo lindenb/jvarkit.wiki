@@ -2,6 +2,8 @@
 
 Mark PCR reads to their PCR amplicon https://www.biostars.org/p/149687/
 
+Experimental, use with care.
+
 * reads must have a read group id (see picard  addorreplacereadgroups http://broadinstitute.github.io/picard/ )
 * if the read is not a paired-end read , then the quality of the read is set to zero
 * if the MATE is not mapped , then the quality of the current read is set to zero
