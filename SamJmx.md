@@ -20,9 +20,9 @@ $ java -jar dist/samjmx.jar (stdin|file)
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><th>-p (stream-identifier)</th><th. Optional.</td></tr>
-<tr><th>-o (file)</th><thoutput file. Default: stdout</td></tr>
-<tr><th>-T (format)</th><thoutput format. optional. One of sam bam </td></tr>
+<tr><th>-p (stream-identifier)</th><td>will be displayed in the JMX console to identify the stream, Optional.</td></tr>
+<tr><th>-o (file)</th><td>output file. Default: stdout</td></tr>
+<tr><th>-T (format)</th><td>output format. optional. One of sam bam </td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
