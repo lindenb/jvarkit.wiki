@@ -59,7 +59,9 @@ $ java -jar dist/vcfjmx.jar -p 1000G  ALL.wgs.phase3_shapeit2_mvncall_integrated
 [INFO/VcfJmx] 2015-07-10 14:11:08 "reading from stdin"
 [INFO/VcfJmx] 2015-07-10 14:11:08 "reading from stdin"
 [INFO/VcfJmx] 2015-07-10 14:11:08 "reading from ALL.wgs.phase3_shapeit2_mvncall_integrated_v5a.20130502.sites.vcf.gz"
+
 [SEVERE/VcfJmx] 2015-07-10 14:11:46 "#### Process "1000G-3" received message BREAK"
+
 [INFO/VcfJmx] 2015-07-10 14:11:46 "Number of Variants:1130774"
 [INFO/VcfJmx] 2015-07-10 14:11:46 "End JOB status=0 [Fri Jul 10 14:11:46 CEST 2015] com.github.lindenb.jvarkit.tools.jmx.VcfJmx done. Elapsed time: 0.64 minutes."
 [INFO/VcfJmx] 2015-07-10 14:11:46 "Number of Variants:1120774"
