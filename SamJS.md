@@ -72,4 +72,24 @@ See also:
 *  http://www.biostars.org/p/77802/#77966
 *  https://www.biostars.org/p/103052
 *  https://www.biostars.org/p/106900/#106912
+*  https://www.biostars.org/p/150530/
 * [[VCFFilterJS]].
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues
+- Source Code: http://github.com/lindenb/jvarkit
+
+##See also
+
+* 
+
+##History
+
+* 2013 : Creation
+
+## License
+
+The project is licensed under the MIT license.
+
+
