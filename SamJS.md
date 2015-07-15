@@ -64,7 +64,7 @@ EAS188_4:8:12:628:973	89	seq1	18	75	35M	*	0	0	AAATGTGTGGTTTAACTCGTCCATGGCCCAGCAT
 * Dec 2013: moved to a standard argc/argv command line.
 * Dec 2013-20: added option -X
 
-See also:
+##See also
 
 *  http://www.biostars.org/p/75168/#75187
 *  http://www.biostars.org/p/81750/#81759
@@ -79,10 +79,6 @@ See also:
 
 - Issue Tracker: http://github.com/lindenb/jvarkit/issues
 - Source Code: http://github.com/lindenb/jvarkit
-
-##See also
-
-* 
 
 ##History
 
