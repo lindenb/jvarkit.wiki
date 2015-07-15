@@ -80,9 +80,6 @@ EAS188_4:8:12:628:973	89	seq1	18	75	35M	*	0	0	AAATGTGTGGTTTAACTCGTCCATGGCCCAGCAT
 - Issue Tracker: http://github.com/lindenb/jvarkit/issues
 - Source Code: http://github.com/lindenb/jvarkit
 
-##History
-
-* 2013 : Creation
 
 ## License
 
