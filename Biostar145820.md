@@ -1,6 +1,6 @@
 ##Motivation
 
-subsample BAM to fixed number of alignments. see https://www.biostars.org/p/145820/
+shuffle or subsample BAM to fixed number of alignments. see https://www.biostars.org/p/145820/
 
 ##Compilation
 
@@ -20,7 +20,7 @@ $ java -jar dist/biostar145820.jar [options] (stdin|file.bam)
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><th>-n (int)/th><td> number of reads</td></tr>
+<tr><th>-n (int)/th><td> number of reads. -1 = all reads (shuffle bam)</td></tr>
 <tr><th>-o (file)/th><td> output file (default stdout)</td></tr>
 <tr><th>-N (int) /th><td>max records in ram (optional)</td></tr>
 <tr><th>-b /th><td>force binary for stdout (optional)</td></tr>
@@ -49,6 +49,7 @@ $ java -jar dist/biostar145820.jar -n 10  -o out.bam  in.bam
 ##See also
 
 * https://www.biostars.org/p/145820/
+* https://www.biostars.org/p/151102
 
 ##History
 
