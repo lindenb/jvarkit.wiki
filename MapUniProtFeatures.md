@@ -5,18 +5,23 @@ map uniprot features on reference genome.
 ##Options
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><td>REF=File</td><td>Reference  Required. </td></tr>
-<tr><td>OUT=File</td><td>output name (default: stdout)  Required. </td></tr>
-<tr><td>KGURI=String</td><td>KnownGene data  Default value: http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/knownGene.txt.gz. This option can be set to 'null' to clear the default value. </td></tr>
-<tr><td>UNIPROT=String</td><td>Uniprot URL/File  Default value: ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.xml.gz. This option can be set to 'null' to clear the default value. </td></tr>
+<tr><td>-R File</td><td>Fasta Genome Reference  Required. </td></tr>
+<tr><td>-o File</td><td>output name (default: stdout)  Required. </td></tr>
+<tr><td>-k String</td><td>KnownGene data  Default value: http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/knownGene.txt.gz. This option can be set to 'null' to clear the default value. </td></tr>
+<tr><td>-u String</td><td>Uniprot URL/File  Default value: ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.xml.gz. This option can be set to 'null' to clear the default value. </td></tr>
 </table>
+
+##Source Code
+
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/miscMapUniProtFeatures.java
+
 
 ##Example
 ```bash
 $ java  -jar dist/mapuniprot.jar \
-	REF=/path/to/human_g1k_v37.fasta \
-	UNIPROT=/path/uri/uniprot.org/uniprot_sprot.xml.gz  \
-	kgUri=<(curl -s "http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/knownGene.txt.gz" | gunzip -c | awk -F '        ' '{if($2 ~ ".*_.*") next; OFS="       "; gsub(/chr/,"",$2);print;}'   ) |\
+	-R /path/to/human_g1k_v37.fasta \
+	-u /path/uri/uniprot.org/uniprot_sprot.xml.gz  \
+	-k <(curl -s "http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/knownGene.txt.gz" | gunzip -c | awk -F '        ' '{if($2 ~ ".*_.*") next; OFS="       "; gsub(/chr/,"",$2);print;}'   ) |\
 	LC_ALL=C sort -t '	' -k1,1 -k2,2n -k3,3n  | uniq | head
 
 
@@ -31,3 +36,21 @@ $ java  -jar dist/mapuniprot.jar \
 1	69486	69543	transmembrane_region	1000	+	69486	69543	255,0,0	1	57	0
 1	69543	69654	topological_domain	1000	+	69543	69654	255,0,0	1	111	0
 ```
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues
+- Source Code: http://github.com/lindenb/jvarkit
+
+##See also
+
+* 
+
+##History
+
+* 2013 : Creation
+
+## License
+
+The project is licensed under the MIT license.
+
