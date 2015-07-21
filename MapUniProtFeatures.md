@@ -13,7 +13,7 @@ map uniprot features on reference genome.
 
 ##Source Code
 
-Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/miscMapUniProtFeatures.java
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/MapUniProtFeatures.java
 
 
 ##Example
