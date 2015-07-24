@@ -171,6 +171,7 @@ java -jar dist/bioalcidae.jar  -F VCF -e 'while(iter.hasNext()) {var ctx=iter.ne
 ##See also
 
 * BioAwk : https://github.com/lh3/bioawk
+* https://www.biostars.org/p/152016/
 
 ##History
 
