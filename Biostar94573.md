@@ -26,6 +26,8 @@ $ java -jar dist/biostar94573.jar (stdin|file.aln)
 <table>
 <tr><th>Option</th><th>Description</th></tr>
 <tr><th>-R (name)</th><td>Reference name (optional) used in the VCF/contig</td></tr>
+<tr><th>-f (name)</th><td>Save fasta sequences in this file (optional)</td></tr>
+<tr><th>-m</th><td>Haploid output</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
@@ -109,6 +111,7 @@ chrUn	149	.	G	A	.	.	DP=7	GT:DP	0:1	0:1	0:1	0:1	1:1	0:1	0:1
 
 ##History
 
+* July 2015: fixed clustal bug: consensus was wrong when there was no consensus, sometimes, in some blocks. (via Vanessa Goncalves) 
 * Feb 2015: support for lines starting with "CLUSTAL 2"
 * Nov 2014. alleles in VCF should be homozygotes thanks to  diviya.smith@biostars : https://www.biostars.org/p/94573/#118617 
 * 2014: Creation
