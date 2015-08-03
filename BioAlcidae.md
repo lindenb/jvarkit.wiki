@@ -174,6 +174,7 @@ java -jar dist/bioalcidae.jar  -F VCF -e 'while(iter.hasNext()) {var ctx=iter.ne
 * https://www.biostars.org/p/152016/
 * https://www.biostars.org/p/152720/
 * https://www.biostars.org/p/152820/
+* https://www.biostars.org/p/153060/
 
 ##History
 
