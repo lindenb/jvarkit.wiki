@@ -4,7 +4,9 @@ Capping coverage in bam file .
 
 BAM Input **MUST** be sorted on REF/read-name (see [[SortSamRefName]] ).
 
-Secondary, supplementary, duplicate are ignored  in the depth calculation.
+MAPQ=0,Secondary, supplementary, duplicate are ignored  in the depth calculation.
+
+unmapped reads are ignored but are part of the ouput. 
 
 For each set of reads having the same name, it checks if after adding those reads, the depth would be lower than the expected depth. If true, those reads are added to the BAM.
 
