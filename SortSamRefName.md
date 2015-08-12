@@ -22,9 +22,9 @@ $ java -jar dist/sortsamrefname.jar [options] (stdin|file.bam)
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><th>-t (dir)</th><td>gadd tmp directory. Optional</td></tr>
-<tr><th>-n (int)</th><td>gmax records in RAM. Default 50000</td></tr>
-<tr><th>-o (file)</th><td>goutput file. Default: stdout</td></tr>
+<tr><th>-t (dir)</th><td>add tmp directory. Optional</td></tr>
+<tr><th>-n (int)</th><td>max records in RAM. Default 50000</td></tr>
+<tr><th>-o (file)</th><td>output file. Default: stdout</td></tr>
 <tr><th>-T (format)</th><td>goutput format. optional. One of sam bam </td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
