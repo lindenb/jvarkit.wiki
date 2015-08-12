@@ -3,7 +3,7 @@
 Capping coverage in bam file . 
 
 BAM Input **MUST** be sorted on REF/read-name (see [[SortSamRefName]] ).
-
+secondary, supplementary, duplicate are ignored  in the depth calculation.
 
 
 ##Compilation
