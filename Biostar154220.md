@@ -3,8 +3,10 @@
 Capping coverage in bam file . 
 
 BAM Input **MUST** be sorted on REF/read-name (see [[SortSamRefName]] ).
-secondary, supplementary, duplicate are ignored  in the depth calculation.
-for each set of read having the same name, it checks if after adding those reads, the depth would be lower than the expected depth. If true, those reads are added to the BAM.
+
+Secondary, supplementary, duplicate are ignored  in the depth calculation.
+
+For each set of reads having the same name, it checks if after adding those reads, the depth would be lower than the expected depth. If true, those reads are added to the BAM.
 
 ##Compilation
 
