@@ -4,7 +4,7 @@ Capping coverage in bam file .
 
 BAM Input **MUST** be sorted on REF/read-name (see [[SortSamRefName]] ).
 secondary, supplementary, duplicate are ignored  in the depth calculation.
-
+for each set of read having the same name, it checks if after adding those reads, the depth would be lower than the expected depth. If true, those reads are added to the BAM.
 
 ##Compilation
 
@@ -39,7 +39,9 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 ##Example
 
 ```bash
-$  java -jar dist/__TODO__.jar < in.vcf > out.vcf
+$ java -jar dist/sortsamrefname.jar -T bam /input.bam  |\
+  java -jar dist/biostar154220.jar  -n 20 -T bam |\
+  samtools sort - output
 
 ```
 
