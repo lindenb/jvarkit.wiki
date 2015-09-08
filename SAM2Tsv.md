@@ -207,6 +207,7 @@ https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/
 ##See also
 
 * [[Biostar59647]]
+* https://www.biostars.org/p/157232/
 
 ## Citations
 
