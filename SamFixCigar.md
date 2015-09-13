@@ -66,3 +66,27 @@ x5	0	ref2	12	30	2=1X21=	*	0	0	AATAATTAAGTCTACAGAGCAACT	????????????????????????
 x6	0	ref2	14	30	1X22=	*	0	0	TAATTAAGTCTACAGAGCAACTA	???????????????????????
 
 ```
+
+##Source Code
+
+Main code is: 
+https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/samfixcigar/SamFixCigar.java
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues
+- Source Code: http://github.com/lindenb/jvarkit
+
+## See also
+
+* https://www.biostars.org/p/157634/
+
+##History
+
+* 2015 : Creation
+
+## License
+
+The project is licensed under the MIT license.
+
+
