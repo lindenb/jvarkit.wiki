@@ -42,6 +42,8 @@ the required libraries will be downloaded and installed in the `dist-XXX` direct
 
 the target 'all' exists in the Makefile but it will generate a large number of tools I don't use/maintain anymore.
 
+don't move things after compilation : https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011
+
 ## edit 'local.mk' (optional)
 
 The a file **local.mk** can be created edited to override/add some paths.
