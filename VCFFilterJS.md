@@ -51,8 +51,7 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 the file filter.js
 
 ```javascript
-/** prints a VARIATION if two samples at least
-have a DP<200 */ 
+/** prints a VARIATION if two samples at least have a DP<200 */ 
 function myfilterFunction()
 	{
 	var samples=header.genotypeSamples;
