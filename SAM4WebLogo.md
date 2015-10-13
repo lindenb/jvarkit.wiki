@@ -81,3 +81,4 @@ TGGGGGGGGCGCAGT----------------
 ## See also
 
 * https://www.biostars.org/p/103052/
+* http://www.sciencedirect.com/science/article/pii/S1874778715300210
