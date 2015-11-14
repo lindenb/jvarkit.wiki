@@ -40,6 +40,15 @@ $ ls -la ~/blastn.xml out*.xml
 -rw-rw-r-- 1 lindenb lindenb  88297 nov.  14 16:17 out004.xml
 -rw-rw-r-- 1 lindenb lindenb  87123 nov.  14 16:17 out005.xml
 
+
+$ grep -cF "<Hit>" ~/blastn.xml out*.xml
+/home/lindenb/blastn.xml:100
+out001.xml:20
+out002.xml:20
+out003.xml:20
+out004.xml:20
+out005.xml:20
+
 ```
 
 ## Contribute
