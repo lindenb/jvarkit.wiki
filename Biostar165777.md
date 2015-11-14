@@ -1,6 +1,6 @@
 ##Motivation
 
-split a XML file
+split a XML file e.g: https://www.biostars.org/p/165777/
 
 ##Compilation
 
@@ -49,7 +49,7 @@ $ ls -la ~/blastn.xml out*.xml
 
 ##See also
 
-* 
+* https://www.biostars.org/p/165777/
 
 ##History
 
