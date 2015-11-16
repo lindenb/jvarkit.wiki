@@ -32,7 +32,7 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 
 
 ### Examples
-Filter Hit having <Hit_len> <1500
+Filter Hit having `<Hit_len>` < 1500
 
 
 
@@ -57,8 +57,7 @@ $ java -jar dist/blastfilterjs.jar blastn.xml  -e 'parseInt(hit.getHitLen())<150
 
 
 
-keep hsp having 100>> Hsp_align-len <= 200 
-
+keep hsp having 100 > Hsp_align-len <= 200 
 
 
 ```
