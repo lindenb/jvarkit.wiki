@@ -24,7 +24,8 @@ $ java -jar dist/sam2psl.jar (stdin|file.bam)
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><th>-s</th><td>treat all reads as single end-B export as BED 12 -h get help (this screen)
+<tr><th>-s</th><td>treat all reads as single end</td></tr>
+<th><th>-B</th><td> export as BED 12</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
