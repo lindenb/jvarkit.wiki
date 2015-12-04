@@ -4,7 +4,7 @@ Convert **SAM/BAM** to **PSL** http://genome.ucsc.edu/FAQ/FAQformat.html#format2
 
 Properly-paired reads are extended to the mate's position.
 
-What ? **bamtobed** http://bedtools.readthedocs.org/en/latest/content/tools/bamtobed.html does the same job ?! too late.
+**deprecated**: What ? **bamtobed** http://bedtools.readthedocs.org/en/latest/content/tools/bamtobed.html does the same job ?! too late.
 
 ##Compilation
 
