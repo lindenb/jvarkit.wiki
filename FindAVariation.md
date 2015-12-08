@@ -31,7 +31,7 @@ $ java -jar dist/findamutation.jar -p chr1:pos1  -p chr2:pos2  (stdin|list-of-pa
 
 ##Source Code
 
-Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/FindAMutation.java
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/FindAVariation.java
 
 ##Example
 
