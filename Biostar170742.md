@@ -17,7 +17,8 @@ $ java -jar dist/biostar170742.jar  [options ] (stdin|file)
 ```
 
 ## Options
-  * -o,--output <FILENAME> output file.
+  * -o,--output <OUTPUT-FILE>     Output file. Default:stdout
+  * -R,--REF <faidx>              indexed Fasta sequence
   * -h,--help print help
   * -version,--version show version and exit
 
