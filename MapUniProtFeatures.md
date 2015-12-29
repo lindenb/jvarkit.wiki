@@ -5,7 +5,7 @@ map uniprot features on reference genome.
 ##Options
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><td>-R File</td><td>Fasta Genome Reference  Required. </td></tr>
+<tr><td>-R File</td><td>Fasta Genome Reference index with samtools+picard  Required. </td></tr>
 <tr><td>-o File</td><td>output name (default: stdout)  Required. </td></tr>
 <tr><td>-k String</td><td>KnownGene data  Default value: http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/knownGene.txt.gz. This option can be set to 'null' to clear the default value. </td></tr>
 <tr><td>-u String</td><td>Uniprot URL/File  Default value: ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.xml.gz. This option can be set to 'null' to clear the default value. </td></tr>
