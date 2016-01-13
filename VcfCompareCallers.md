@@ -33,6 +33,33 @@ both vcf **must** be sorted on CHROM/POS/REF
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
 </table>
 
+## Columns
+  * off_target_only_1 : variant for this sample is found in vcf1 but not in vcf2, but variant is off target
+  * off_target_only_2 : variant for this sample is found in vcf2 but not in vcf1, but variant is off target
+  * off_target_both : variant for this sample is found in both vcf, but it variant off target
+  * unique_to_file_1 :  variant for this sample is found in vcf1 but not in vcf2 (in target)
+  * unique_to_file_1_snp : variant for this sample is found in vcf1 but not in vcf2 (in target) and it is a snp
+  * unique_to_file_1_indel : variant for this sample is found in vcf1 but not in vcf2 (in target) and it is an indel
+  * unique_to_file_2 :  variant for this sample is found in vcf2 but not in vcf1 (in target)
+  * unique_to_file_2_snp: variant for this sample is found in vcf2 but not in vcf1 (in target) and it is a snp
+  * unique_to_file_2_indel: variant for this sample is found in vcf2 but not in vcf1 (in target) and it is an indel
+  * both_missing: there is no genotype for this variant (chrom/pos/ref), while some other samples can have a called genotype.
+  * common_context: a genotype is available for this sample for this context in vcf1 and vcf2.
+  * common_context_snp:  a genotype is available for this sample for this context in vcf1 and vcf2 and it's a snp.
+  * common_context_indel:  a genotype is available for this sample for this context in vcf1 and vcf2 and it's an indel.
+  * common_context_discordant_id:  a genotype is available for this sample for this context in vcf1 and vcf2  but the column ID was not the same.
+  * called_and_same : vcf1 and vcf2 have the same genotype for this sample and variant (chrom/pos/ref).
+  * called_and_same_hom_ref :  vcf1 and vcf2 have the same hom-ref genotype for this sample and variant (chrom/pos/ref).
+  * called_and_same_hom_var :  vcf1 and vcf2 have the same hom-var genotype for this sample and variant (chrom/pos/ref).
+  * called_and_same_het : vcf1 and vcf2 have the same het genotype for this sample and variant (chrom/pos/ref).
+  * called_but_discordant : vcf1 and vcf2 don't have the same genotype for this variant and sample.
+  * called_but_discordant_hom1_het2 :  vcf1 and vcf2 don't have the same genotype for this variant and sample. vcf1 is hom and vcf2 is het
+  * called_but_discordant_het1_hom2 :  vcf1 and vcf2 don't have the same genotype for this variant and sample. vcf1 is het and vcf2 is hom
+  * called_but_discordant_hom1_hom2 :  vcf1 and vcf2 don't have the same genotype for this variant and sample. vcf1 is hom and vcf2 is hom
+  * called_but_discordant_het1_het2 :  vcf1 and vcf2 don't have the same genotype for this variant and sample. vcf1 is het and vcf2 is het
+  * called_but_discordant_others :  vcf1 and vcf2 don't have the same genotype for this variant and sample. other cases.
+
+
 ##Source Code
 
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/vcfcmp/VcfCompareCallers.java
