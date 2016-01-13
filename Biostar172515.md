@@ -13,7 +13,7 @@ $  make biostar172515
 ##Synopsis
 
 ```
-$ java -jar dist/biostar172515.jar  [options ] (stdin|file) 
+$ java -jar dist/biostar172515.jar  *.bam
 ```
 
 ## Options
