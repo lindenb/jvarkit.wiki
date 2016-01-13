@@ -27,6 +27,7 @@ both vcf **must** be sorted on CHROM/POS/REF
 <tr><th>-o (filename)</th><td>output file. default:stdout</td></tr>
 <tr><th>-e (filename.xml)</th><td>Save some examples of variant/genotype in each category. Optional</td></tr>
 <tr><th>-n (int)</th><td>Number of example to save with option '-e '</td></tr>
+<tr><th>-c</th><td>consider HomRef as NoCall : when merging multiple vcf with GATK. there is no homref because everything is no call. Problem when comparing  with multiple called VCF</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
