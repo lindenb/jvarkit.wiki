@@ -26,6 +26,7 @@ $ java -jar dist/biostar173114.jar  [options ] (stdin|file)
 
 ## Example
 
+```bash
 $ java -jar dist/biostar173114.jar --formatout sam  my.bam  | samtools view -h | head -n 100
 
 @HD	VN:1.5	GO:none	SO:coordinate
