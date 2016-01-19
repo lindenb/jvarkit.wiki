@@ -17,9 +17,19 @@ $ java -jar dist/samslop.jar  [options ] (stdin|file)
 ```
 
 ## Options
-  * -m num bases to extends on 5'  * -M num bases to extends on 3'  * -q default base quality (one letter)  * -c remove clipped bases  * -o,--output <FILENAME> output file.
-  * -h,--help print help
-  * -version,--version show version and exit
+
+    -c,--rmClip                         remove clipped bases. default: false
+    -formatout,--formatout <FORMAT>     output format : sam or bam.  if stdout
+                                        is used. default: sam
+    -h,--help                           show help (this screen)
+    -m,--extend5 <BASES>                num bases to extends on 5'. default: 0
+    -M,--extend3 <BASES>                num bases to extends on 3'. default: 0
+    -o,--output <OUTPUT-FILE>           Output file. Default:stdout
+    -q,--defaultQual <QUAL>             default base quality (one letter).
+                                        default: #
+    -r,--REF <faidx>                    indexed Fasta sequence
+    -version,--version                  show version and exit
+
 
 
 
