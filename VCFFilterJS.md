@@ -36,7 +36,7 @@ the script binds the following variables:
 
 
 
-the script should return '1' or true if the current VCF file should be printed.
+the script should return '1' or true if the current variant should be printed.
 
 
 
