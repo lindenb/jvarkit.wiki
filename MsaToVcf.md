@@ -1,3 +1,5 @@
+**DEPRECATED** use https://github.com/sanger-pathogens/snp_sites
+
 ##Motivation
 
 Getting a VCF file from a CLUSTAW alignment. See also http://www.biostars.org/p/94573/
@@ -109,6 +111,7 @@ chrUn	149	.	G	A	.	.	DP=7	GT:DP	0:1	0:1	0:1	0:1	1:1	0:1	0:1
 
 ##See also
 
+* https://github.com/sanger-pathogens/snp_sites
 * http://www.biostars.org/p/94573/
 
 ##History
