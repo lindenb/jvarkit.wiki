@@ -69,9 +69,9 @@ Alt1  |  A  |  Alternate allele of variant 1
 Codon1  |  TCC  |  Codon with variant 1 alone
 AA1  |  S  |  Amino acid prediction for variant 1
 INFO_*_1  |  1  |  Data about alternate allele 1 taken out of original VCF
-POS2  |  120612013  |  +1 based position of variant 1
-ID2  |  rs200646249  |  RS ID of variant 1
-PosInCodon2  |  2  |  Position in codon (1,2,3) of variant 1
+POS2  |  120612013  |  +1 based position of variant 2
+ID2  |  rs200646249  |  RS ID of variant 2
+PosInCodon2  |  2  |  Position in codon (1,2,3) of variant 2
 Alt2  |  A  |  Alternate allele of variant 2
 Codon2  |  GTC  |   Codon with variant 2 alone
 AA2  |  V  |  Amino acid prediction for variant 2
