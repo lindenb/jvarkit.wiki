@@ -1,16 +1,7 @@
 How to download and install **jvarkit**.
 
 
-Since 2015-02-23 I've moved from **apache ant** to **GNU make**.
-
-"Why ?": GNU make is **much** simple.
-
-"Will you re-use Apache ant ?" NO NO NO NO NO
-
-"How about using Apache Maven ?" NO NO NO NO NO NO NO NO NO
-
-Since June 2014, I've moved the whole code from picard to htsjdk ( https://github.com/samtools/htsjdk/ ). See [[Htsjdk]].
-
+**GNU make** is required to compile jvarkit
 
 ## Requirements / Dependencies
 
@@ -69,3 +60,10 @@ http.proxy.host=your.host.com
 http.proxy.port=124567
 ```
 
+## Why using GNU make instead of 'insert your favorite project builder here'
+
+"Why ?": GNU make is **much** simple than ant.
+
+"Will you re-use Apache ant ?" NO NO NO NO NO
+
+"How about using Apache Maven ?" NO NO NO NO NO NO NO NO NO
