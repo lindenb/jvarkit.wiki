@@ -20,6 +20,7 @@ $ make vcffilterjs
 <tr><th>Option</th><th>Description</th></tr>
 <tr><td>-f (file)</td><td>javascript file </td></tr>
 <tr><td>-e (expression)</td><td>javascript expression  </td></tr>
+<tr><td>-F (Filter name)</td><td>If not empty, variants won't be discarded and this name will be used in the FILTER column</td></tr>
 <tr><td>-o (file)</td><td>output file. Default: stdout </td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
@@ -208,8 +209,10 @@ java -jar dist/vcffilterjs.jar -e 'variant.getGenotype("NA12878").isHom()'
 
 ## History
 
+* 2016-02-19 added option -F filter
 * 2015-02-20 added output file, snpEff and vep
 * 2013-12-13 moved to a standard argc/argv command line
+
 
 ## See also:
 
