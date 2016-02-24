@@ -25,15 +25,20 @@ $ java -jar dist/pcrclipreads.jar [options] -b pcr.bed (stdin|file)
 
 ##Options
 
-<table>
-<tr><th>Option</th><th>Description</th></tr>
-<tr><th> -o (file) </th><td>output file (default stdout)
-<tr><th> -b </th><td>force binary for stdout (optional)
-<tr><th> -B (file) </th><td>Bed file containing non-overlapping PCR fragments.
-<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
-<tr><th>-v</th><td>print version and exit.</td></tr>
-<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
-</table>
+```
+    -B,--bed <bedFile>                  Bed file containing non-overlapping PCR
+                                        fragments
+    -flag,--flag <onlyFlag>             Only run on reads having sam flag
+                                        (flag). -1 = all reads. (as
+                                        https://github.com/lindenb/jvarkit/issue
+                                        s/43). default: -1
+    -formatout,--formatout <FORMAT>     output format : sam or bam.  if stdout
+                                        is used. default: sam
+    -h,--help                           show help (this screen)
+    -o,--output <OUTPUT-FILE>           Output file. Default:stdout
+    -version,--version                  show version and exit
+
+```
 
 ##Source Code
 
