@@ -34,6 +34,11 @@ $ java -jar dist/pcrclipreads.jar [options] -b pcr.bed (stdin|file)
                                         s/43). default: -1
     -formatout,--formatout <FORMAT>     output format : sam or bam.  if stdout
                                         is used. default: sam
+    -largest,--largest                  see if a read overlaps two bed intervals
+                                        use the bed region sharing the longest
+                                        sequence with a read. see
+                                        https://github.com/lindenb/jvarkit/issue
+                                        s/44 . default: false
     -h,--help                           show help (this screen)
     -o,--output <OUTPUT-FILE>           Output file. Default:stdout
     -version,--version                  show version and exit
