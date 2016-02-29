@@ -1,7 +1,7 @@
 ##Motivation
 
 VCF: "one variant with N ALT alleles" to "N variants with one ALT".
-Genotypes are removed (no samples)
+
 
 ##Compilation
 
