@@ -1,6 +1,6 @@
 ##Motivation
 
-Reset Genotype in VCF using a javascript expression
+Reset Genotypes in VCF using a javascript expression
 
 ##Compilation
 
