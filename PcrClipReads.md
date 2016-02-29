@@ -42,6 +42,8 @@ $ java -jar dist/pcrclipreads.jar [options] -b pcr.bed (stdin|file)
     -h,--help                           show help (this screen)
     -o,--output <OUTPUT-FILE>           Output file. Default:stdout
     -version,--version                  show version and exit
+    -pr,--programId                     add a program ID to the clipped SAM
+                                        records. default: false
 
 ```
 
