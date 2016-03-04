@@ -1,3 +1,5 @@
+This tool has moved to picard: http://broadinstitute.github.io/picard/ in FilterSamReads.
+
 Filtering a **SAM**/**BAM** file with **javascript**
 
 ## Motivation
