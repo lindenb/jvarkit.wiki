@@ -1,3 +1,7 @@
+This tool has moved to picard: http://broadinstitute.github.io/picard/ in FilterVcf.
+
+
+
 Filters a **VCF** with **javascript** ( java rhino engine http://en.wikipedia.org/wiki/Rhino_%28JavaScript_engine%29 )
 
 This tool is not safe for a public [[Galaxy]] server, because the javascript code can access the filesystem.
