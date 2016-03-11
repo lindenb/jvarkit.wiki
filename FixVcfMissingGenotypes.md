@@ -20,7 +20,7 @@ $ java -jar dist/fixvcfmissinggenotypes.jar [options] (stdin|in.vcf)
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
-<tr><th>-f (file)</th><td>file containing the list of path to indexed BAM path with read Groups</td></tr>
+<tr><th>-f (file.list)</th><td>file containing the list of path to indexed BAM path with read Groups. End args with '--'</td></tr>
 <tr><th>-d (int)</th><td>minimal depth</td></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
 <tr><th>-v</th><td>print version and exit.</td></tr>
@@ -36,8 +36,8 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 
 ```bash
 $ yourtool-mergingvcf 1.vcf 2.vcf 3.vcf > merged.vcf
-$ find ./ -name "*.bam" > bams.txt
-$  java -jar dist/fixvcfmissinggenotypes.jar -f bams.txt < merged.vcf > out.vcf
+$ find ./ -name "*.bam" > bams.list
+$  java -jar dist/fixvcfmissinggenotypes.jar -f bams.list < merged.vcf > out.vcf
 ```
 
 ```bash
