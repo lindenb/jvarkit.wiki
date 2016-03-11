@@ -37,7 +37,7 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 ```bash
 $ yourtool-mergingvcf 1.vcf 2.vcf 3.vcf > merged.vcf
 $ find ./ -name "*.bam" > bams.txt
-$  java -jar dist/fixvcfmissinggenotypes.jar -f bams.txt merged.vcf > out.vcf
+$  java -jar dist/fixvcfmissinggenotypes.jar -f bams.txt < merged.vcf > out.vcf
 ```
 
 ```bash
