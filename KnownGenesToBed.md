@@ -1,40 +1,76 @@
+
+
 ##Motivation
 
 converts UCSC knownGenes file to BED.
 
 ##Compilation
 
-See also [[Compilation]].
+### Requirements / Dependencies
+
+* java 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
+* GNU Make > 3.81
+* curl/wget
+* git
+* apache ant is only required to compile htsjdk
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
+
+
+### Download and Compile
 
 ```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
 $ make kg2bed
+```
+
+by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
+
+
+```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
+$ make kg2bed standalone=yes
+```
+
+The required libraries will be downloaded and installed in the `dist` directory.
+
+### edit 'local.mk' (optional)
+
+The a file **local.mk** can be created edited to override/add some paths.
+
+For example it can be used to set the HTTP proxy:
+
+```
+http.proxy.host=your.host.com
+http.proxy.port=124567
 ```
 
 ##Synopsis
 
-```
-$ java -jar dist/kg2bed.jar (stdin|file) 
+```bash
+$ java -jar dist/knowngenestobed.jar  [options] (stdin|file) 
 ```
 
-##Options
+## Options
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -i|--intron Hide Introns
+  * -u|--utr Hide UTRs
+  * -c|--cds Hide CDSs
+  * -x|--exon Hide Exons
+  * -t|--transcript Hide Transcript
+  * -h|--help print help
+  * -version|--version show version and exit
 
-<table>
-<tr><th>Option</th><th>Description</th></tr>
-<tr><th>-i</th><td>don't print introns</td></tr>
-<tr><th>-u</th><td>don't print utr</td></tr>
-<tr><th>-c</th><td>don't print cds</td></tr>
-<tr><th>-x</th><td>don't print exons</td></tr>
-<tr><th>-t</th><td>don't print transcripts</td></tr>
-<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
-<tr><th>-v</th><td>print version and exit.</td></tr>
-<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
-</table>
+
 
 ##Source Code
 
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/KnownGenesToBed.java
 
-##Example
+
+
+### Example
 
 ```bash
 $ curl -s "http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/knownGene.txt.gz" |\
@@ -55,16 +91,24 @@ chr1	12227	12645	+	uc010nxr.1	INTRON	Intron 1
 chr1	11873	12227	+	uc010nxr.1	UTR	UTR3
 chr1	12645	12697	+	uc010nxr.1	EXON	Exon 2
 chr1	12697	13220	+	uc010nxr.1	INTRON	Intron 2
+
 ```
 
-##See also
 
-* https://www.biostars.org/p/151628
 
-##History
+### See also
 
-* 2014: Creation
-* 2015-07-21 : removed duplicate exon
+  * [https://www.biostars.org/p/151628](https://www.biostars.org/p/151628)
+
+
+
+### History
+
+  * 2014: Creation
+  * 2015-07-21 : removed duplicate exon
+
+
+
 
 ## Contribute
 
@@ -74,5 +118,12 @@ chr1	12697	13220	+	uc010nxr.1	INTRON	Intron 2
 ## License
 
 The project is licensed under the MIT license.
+
+## Citing
+
+http://dx.doi.org/10.6084/m9.figshare.1425030
+
+> Lindenbaum, Pierre (2015): JVarkit: java-based utilities for Bioinformatics. figshare.
+> http://dx.doi.org/10.6084/m9.figshare.1425030
 
 

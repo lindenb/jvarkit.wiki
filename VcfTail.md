@@ -1,32 +1,108 @@
+
+
 ##Motivation
 
-Print  the last variants of a VCF.
+Print the last variants of a VCF.
 
 ##Compilation
 
-See also [[Compilation]].
+### Requirements / Dependencies
+
+* java 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
+* GNU Make > 3.81
+* curl/wget
+* git
+* apache ant is only required to compile htsjdk
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
+
+
+### Download and Compile
+
 ```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
 $ make vcftail
 ```
 
+by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
 
-##Options
-<table>
-<tr><th>Option</th><th>Description</th></tr>
-<tr><th>-n (int)</th><td>number of variants to be printed. Optional</td></tr>
-<tr><th>-h</th><td>get help (this screen)</td></tr>
-<tr><th>-v</th><td>print version and exit.</td></tr>
-<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level .</td></tr>
-</table>
 
-##Example
+```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
+$ make vcftail standalone=yes
+```
+
+The required libraries will be downloaded and installed in the `dist` directory.
+
+### edit 'local.mk' (optional)
+
+The a file **local.mk** can be created edited to override/add some paths.
+
+For example it can be used to set the HTTP proxy:
+
+```
+http.proxy.host=your.host.com
+http.proxy.port=124567
+```
+
+##Synopsis
+
+```bash
+$ java -jar dist/vcftail.jar  [options] (stdin|file.vcf|file.vcf.gz) 
+```
+
+## Options
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -n|--count  (VALUE) number of variants to be printed
+  * -h|--help print help
+  * -version|--version show version and exit
+
+
+
+##Source Code
+
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/VcfTail.java
+
+
+
+### Example
 
 ```bash
 $  curl -s "https://raw.github.com/arq5x/gemini/master/test/test1.snpeff.vcf" |\
 java -jar dist/vcftail.jar -n2 |\
 grep -v "##"| cut -f 1,2,4,5
 
-#CHROM	POS	REF	ALT
-chr1	935492	G	T
-chr1	1334052	CTAGAG	C
+#CHROM  POS REF ALT
+chr1    935492  G   T
+chr1    1334052 CTAGAG  C
+
 ```
+
+
+
+### See also
+
+  * [https://github.com/lindenb/jvarkit/wiki/VcfHead](https://github.com/lindenb/jvarkit/wiki/VcfHead)
+
+
+
+
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues
+- Source Code: http://github.com/lindenb/jvarkit
+
+## License
+
+The project is licensed under the MIT license.
+
+## Citing
+
+http://dx.doi.org/10.6084/m9.figshare.1425030
+
+> Lindenbaum, Pierre (2015): JVarkit: java-based utilities for Bioinformatics. figshare.
+> http://dx.doi.org/10.6084/m9.figshare.1425030
+
+
