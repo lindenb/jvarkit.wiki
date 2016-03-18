@@ -1,51 +1,94 @@
-Basic Variant Effect prediction
 
-## Motivation
 
-Basic Variant Effect prediction . First described in http://plindenbaum.blogspot.fr/2011/01/my-tool-to-annotate-vcf-files.html
+##Motivation
 
-Transcripts structure : it uses a file designed like the UCSC knownGenes. See http://genome.ucsc.edu/FAQ/FAQformat.html#format9
+Basic Variant Effect prediction using ucsc-known gene
 
-## Compilation
+##Compilation
 
-See also [[Compilation]]
+### Requirements / Dependencies
+
+* java 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
+* GNU Make > 3.81
+* curl/wget
+* git
+* apache ant is only required to compile htsjdk
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
+
+
+### Download and Compile
 
 ```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
 $ make vcfpredictions
 ```
-## Options
 
-<table>
-<tr><th>Option</th><th>Description</th></tr>
-<tr><td>-R (file)</td><td>indexed Fasta genome REFERENCE.  Required. </td></tr>
-<tr><td>-k (uri)</td><td>KnownGene data URI/File. should look like http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/knownGene.txt.gz . Beware chromosome names are formatted the same as your REFERENCE.  Default value: http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/knownGene.txt.gz</td></tr>
-<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
-<tr><th>-v</th><td>print version and exit.</td></tr>
-<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
-</table>
+by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
 
-## Usage 
-
-```
-java -jar dist/vcfpredictions.jar -R ref.fa -k knownGene.txt.hz (stdin|in.vcf) > out.vcf
-```
-
-
-## Example
-
-###Example 1
 
 ```bash
-java -jar  dist/vcfpredictions.jar  \
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
+$ make vcfpredictions standalone=yes
+```
+
+The required libraries will be downloaded and installed in the `dist` directory.
+
+### edit 'local.mk' (optional)
+
+The a file **local.mk** can be created edited to override/add some paths.
+
+For example it can be used to set the HTTP proxy:
+
+```
+http.proxy.host=your.host.com
+http.proxy.port=124567
+```
+
+##Synopsis
+
+```bash
+$ java -jar dist/vcfpredictions.jar  [options] (stdin|file.vcf|file.vcf.gz) 
+```
+
+## Options
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -R|--REF  (FASTA) indexed Fasta sequence
+  * -k|--knownGene  (KGURI) KnownGene data URI/File. Beware chromosome names are formatted the same as your REFERENCE.  Default value : "http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/knownGene.txt.gz".
+  * -soacn|--printsoacn Print SO:term accession rather than label Default value : "false".
+  * -vep|--vep Variant Effect Predictor output Syntax Default value : "false".
+  * -h|--help print help
+  * -version|--version show version and exit
+
+
+
+##Source Code
+
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/vcfannot/VCFPredictions.java
+
+
+First described in [http://plindenbaum.blogspot.fr/2011/01/my-tool-to-annotate-vcf-files.html](http://plindenbaum.blogspot.fr/2011/01/my-tool-to-annotate-vcf-files.html).
+
+
+### Examples
+
+Example 1
+
+
+```bash
+$java -jar  dist/vcfpredictions.jar  \
 	-R human_g1k_v37.fasta \
 	-k <(curl  "http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/knownGene.txt.gz" | gunzip -c | awk -F '   ' '{if($2 ~ ".*_.*") next; OFS="        "; gsub(/chr/,"",$2);print;}'  ) \
 	I=~/WORK/variations.gatk.annotations.vcf.gz | bgzip > result.vcf.gz
+
 ```
 
-###Annotate 1000 genomes
+
+Annotate 1000 genomes
+
 
 ```bash
-
 $  curl "ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20110521/ALL.chr1.phase1_release_v3.20101123.snps_indels_svs.genotypes.vcf.gz" |\
 gunzip -c |\
 java -jar dist/vcfpredictions.jar \
@@ -65,17 +108,43 @@ cut -d '    ' -f 1-8 | grep -A 10 CHROM
 1	46402	rs199681827	C	CTGT	31	PASS	AA=.;AC=8;AF=0.0037;AFR_AF=0.01;AN=2184;ASN_AF=0.0017;AVGPOST=0.8325;ERATE=0.0072;LDAF=0.0903;PRED=|||||intergenic_variant;RSQ=0.0960;THETA=0.0121;VT=INDEL
 1	47190	rs200430748	G	GA	192	PASS	AA=G;AC=29;AF=0.01;AFR_AF=0.06;AMR_AF=0.0028;AN=2184;AVGPOST=0.9041;ERATE=0.0041;LDAF=0.0628;PRED=|||||intergenic_variant;RSQ=0.2883;THETA=0.0153;VT=INDEL
 1	51476	rs187298206	T	C	100	PASS	AA=C;AC=18;AF=0.01;AFR_AF=0.01;AMR_AF=0.01;AN=2184;ASN_AF=0.01;AVGPOST=0.9819;ERATE=0.0021;EUR_AF=0.01;LDAF=0.0157;PRED=|||||intergenic_variant;RSQ=0.5258;SNPSOURCE=LOWCOV;THETA=0.0103;VT=SNP
-
 ```
 
 
-## See also
 
-* http://plindenbaum.blogspot.fr/2013/10/yes-choice-of-transcripts-and-software.html
-* [[VcfFilterSequenceOntology]]
-* [[GroupByGene]]
+### See also
+
+
+  * http://plindenbaum.blogspot.fr/2013/10/yes-choice-of-transcripts-and-software.html
+  * VcfFilterSequenceOntology
+  * GroupByGene
+
+
 
 ## History
 
-* 2013-Dec : moved to a standard arg/argv command line.
+  * 2013-Dec : moved to a standard arg/argv command line
+
+
+
+
+
+
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues
+- Source Code: http://github.com/lindenb/jvarkit
+
+## License
+
+The project is licensed under the MIT license.
+
+## Citing
+
+http://dx.doi.org/10.6084/m9.figshare.1425030
+
+> Lindenbaum, Pierre (2015): JVarkit: java-based utilities for Bioinformatics. figshare.
+> http://dx.doi.org/10.6084/m9.figshare.1425030
+
 

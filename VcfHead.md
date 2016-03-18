@@ -54,9 +54,9 @@ $ java -jar dist/vcfhead.jar  [options] (stdin|file.vcf|file.vcf.gz)
 
 ## Options
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
-  * -n|--count  (VALUE) number of variants to be printed
-  * -h,--help print help
-  * -version,--version show version and exit
+  * -n|--count  (VALUE) number of variants to be printed Default value : "10".
+  * -h|--help print help
+  * -version|--version show version and exit
 
 
 
