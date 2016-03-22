@@ -1,50 +1,102 @@
-## Motivation
+
+
+##Motivation
 
 Number of repeated REF bases around POS.
- 
-## Compilation
-see also [[Compilation]].
+
+##Compilation
+
+### Requirements / Dependencies
+
+* java 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
+* GNU Make > 3.81
+* curl/wget
+* git
+* apache ant is only required to compile htsjdk
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
+
+
+### Download and Compile
+
 ```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
 $ make vcfpolyx
 ```
 
+by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
+
+
+```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
+$ make vcfpolyx standalone=yes
+```
+
+The required libraries will be downloaded and installed in the `dist` directory.
+
+### edit 'local.mk' (optional)
+
+The a file **local.mk** can be created edited to override/add some paths.
+
+For example it can be used to set the HTTP proxy:
+
+```
+http.proxy.host=your.host.com
+http.proxy.port=124567
+```
+
+##Synopsis
+
+```bash
+$ java -jar dist/vcfpolyx.jar  [options] (stdin|file.vcf|file.vcf.gz) 
+```
+
 ## Options
-<table>
-<tr><th>Option</th><th>Description</th></tr>
-<tr><td>-R ref.fa</td><td>Indexed Fasta Reference   Required. </td></tr>
-<tr><td>-o (file)</td><td>output file. Default stdout. </td></tr>
-<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
-<tr><th>-v</th><td>print version and exit.</td></tr>
-<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
-</table>
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -R|--REF  (FASTA) indexed Fasta sequence
+  * -n|--filter  (NUMBASES) if number of repeated bases is greater or equal to 'n' set a FILTER = (tag) Default value : "-1".
+  * -t|--tag  (TAG) Tag used in INFO and FILTER columns. Default value : "POLYX".
+  * -h|--help print help
+  * -version|--version show version and exit
+
+
 
 ##Source Code
 
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/VCFPolyX.java
 
-## Example
-```bash
+
+
+### Example
+
+```
 $ java  -jar dist/vcfpolyx.jar -R reference.fa input.vcf
 (...)
-2	1133956	.	A	G	2468.84	.	POLYX=23
-2	1133956	.	A	AG	3604.25	.	POLYX=23
-2	2981671	.	T	G	47.18	.	POLYX=24
+2   1133956 .   A   G   2468.84 .   POLYX=23
+2   1133956 .   A   AG  3604.25 .   POLYX=23
+2   2981671 .   T   G   47.18   .   POLYX=24
 (...)
 ```
 
+
+
+
+
 ## Contribute
 
-- Issue Tracker: http://github.com/lindenb/jvarkit/issues`
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues
 - Source Code: http://github.com/lindenb/jvarkit
-
-##See also
-
-* 
-
-##History
-
-* 2015 : moved to standard argc/argv
 
 ## License
 
 The project is licensed under the MIT license.
+
+## Citing
+
+http://dx.doi.org/10.6084/m9.figshare.1425030
+
+> Lindenbaum, Pierre (2015): JVarkit: java-based utilities for Bioinformatics. figshare.
+> http://dx.doi.org/10.6084/m9.figshare.1425030
+
+
