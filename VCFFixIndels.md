@@ -58,7 +58,6 @@ $ java -jar dist/vcffixindels.jar  [options] (stdin|file.vcf|file.vcf.gz)
   * -version|--version show version and exit
 
 
-
 ##Source Code
 
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/vcffixindels/VCFFixIndels.java
@@ -113,6 +112,10 @@ $ curl -s "ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/supporting/
 The project is licensed under the MIT license.
 
 ## Citing
+
+Should you cite **vcffixindels** ? https://github.com/mr-c/shouldacite/blob/master/decision-tree.md
+
+The current reference is:
 
 http://dx.doi.org/10.6084/m9.figshare.1425030
 

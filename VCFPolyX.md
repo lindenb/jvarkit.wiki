@@ -61,7 +61,6 @@ $ java -jar dist/vcfpolyx.jar  [options] (stdin|file.vcf|file.vcf.gz)
   * -version|--version show version and exit
 
 
-
 ##Source Code
 
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/VCFPolyX.java
@@ -93,6 +92,10 @@ $ java  -jar dist/vcfpolyx.jar -R reference.fa input.vcf
 The project is licensed under the MIT license.
 
 ## Citing
+
+Should you cite **vcfpolyx** ? https://github.com/mr-c/shouldacite/blob/master/decision-tree.md
+
+The current reference is:
 
 http://dx.doi.org/10.6084/m9.figshare.1425030
 

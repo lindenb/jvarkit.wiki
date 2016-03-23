@@ -62,7 +62,6 @@ $ java -jar dist/vcfpredictions.jar  [options] (stdin|file.vcf|file.vcf.gz)
   * -version|--version show version and exit
 
 
-
 ##Source Code
 
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/vcfannot/VCFPredictions.java
@@ -141,6 +140,10 @@ cut -d '    ' -f 1-8 | grep -A 10 CHROM
 The project is licensed under the MIT license.
 
 ## Citing
+
+Should you cite **vcfpredictions** ? https://github.com/mr-c/shouldacite/blob/master/decision-tree.md
+
+The current reference is:
 
 http://dx.doi.org/10.6084/m9.figshare.1425030
 

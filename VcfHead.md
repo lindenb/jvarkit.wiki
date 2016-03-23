@@ -46,6 +46,8 @@ http.proxy.host=your.host.com
 http.proxy.port=124567
 ```
 
+
+
 ##Synopsis
 
 ```bash
@@ -57,7 +59,6 @@ $ java -jar dist/vcfhead.jar  [options] (stdin|file.vcf|file.vcf.gz)
   * -n|--count  (VALUE) number of variants to be printed Default value : "10".
   * -h|--help print help
   * -version|--version show version and exit
-
 
 
 ##Source Code
@@ -97,6 +98,10 @@ chr1    69270   .   A   G   2694.18 .   AC=40;AF=1.000;AN=40;DP=83;Dels=0.00;EFF
 The project is licensed under the MIT license.
 
 ## Citing
+
+Should you cite **vcfhead** ? https://github.com/mr-c/shouldacite/blob/master/decision-tree.md
+
+The current reference is:
 
 http://dx.doi.org/10.6084/m9.figshare.1425030
 
