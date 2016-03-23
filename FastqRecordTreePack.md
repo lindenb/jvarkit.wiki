@@ -1,52 +1,125 @@
+
+
 ##Motivation
 
-Create a [TreeMap](http://www.cs.umd.edu/hcil/treemap-history/) from one or more Fastq file.
-Ouput is a SVG file.
+Create a TreeMap from one or more Fastq file. Ouput is a SVG file
 
 ##Compilation
 
-See also [[Compilation]].
+### Requirements / Dependencies
+
+* java 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
+* GNU Make > 3.81
+* curl/wget
+* git
+* apache ant is only required to compile htsjdk
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
+
+
+### Download and Compile
 
 ```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
 $ make fastqrecordtreepack
 ```
 
+by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
+
+
+```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
+$ make fastqrecordtreepack standalone=yes
+```
+
+The required libraries will be downloaded and installed in the `dist` directory.
+
+### edit 'local.mk' (optional)
+
+The a file **local.mk** can be created edited to override/add some paths.
+
+For example it can be used to set the HTTP proxy:
+
+```
+http.proxy.host=your.host.com
+http.proxy.port=124567
+```
+
+
+
 ##Synopsis
 
-```
-$ java -jar dist/fastqrecordtreepack.jar -e 'expression' (stdin|fq1.gz fq2.gz ...) > out.svg
+```bash
+$ java -jar dist/fastqrecordtreepack.jar  [options] (stdin|file) 
 ```
 
-##Options
+## Options
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -list|--list List available components and exit. Default value : "false".
+  * -e|--expression  (VALUE) path1 path2 path3 path4 ... A list of observed components. Default value : "".
+  * -x|--dimension  (VALUE) dimension of the output rectangle Default value : "1000x1000".
+  * -h|--help print help
+  * -version|--version show version and exit
 
-<table>
-<tr><th>Option</th><th>Description</th></tr>
-<tr><th>-e 'path1 path2 path3 path4 ...</th><td>A list of observed components. Use option -h to get a list of the available components</td></tr>
-<tr><th>-x {width}x{height}</th><td>dimension of the output rectangle. default:1000x1000</td></tr>
-<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
-<tr><th>-v</th><td>print version and exit.</td></tr>
-<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
-</table>
 
 ##Source Code
 
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/treepack/FastqRecordTreePack.java
 
-##Example
 
-```bash
-$ $ curl -s "ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data/NA21144/sequence_read/ERR047877.filt.fastq.gz" |\
-   gunzip -c | java -jar dist/fastqrecordtreepack.jar -e 'word5'  > output.svg
+
+### Synopsis
+
+
 ```
-![fastq](https://pbs.twimg.com/media/Bem-_tVCEAA9uT1.jpg:large)
+$ java -jar dist/fastqrecordtreepack.jar -e 'expression' (stdin|fq1.gz fq2.gz ...) gt; out.svg
+```
 
-##See also
 
-* [[BamTreePack]]
-* [[VcfTreePack]]
-* http://www.cs.umd.edu/hcil/treemap-history/
 
-##History
+### Example
 
-* 2014: Creation
+
+```
+$ curl -s "ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data/NA21144/sequence_read/ERR047877.filt.fastq.gz" |\
+   gunzip -c | java -jar dist/fastqrecordtreepack.jar -e 'word5'  > out.svg
+
+```
+
+
+
+
+
+### See also
+
+
+  * [VcfTreePack](VcfTreePack)
+  * [http://www.cs.umd.edu/hcil/treemap-history/](http://www.cs.umd.edu/hcil/treemap-history/)
+
+
+
+
+
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues
+- Source Code: http://github.com/lindenb/jvarkit
+
+## License
+
+The project is licensed under the MIT license.
+
+## Citing
+
+Should you cite **fastqrecordtreepack** ? https://github.com/mr-c/shouldacite/blob/master/decision-tree.md
+
+The current reference is:
+
+http://dx.doi.org/10.6084/m9.figshare.1425030
+
+> Lindenbaum, Pierre (2015): JVarkit: java-based utilities for Bioinformatics. figshare.
+> http://dx.doi.org/10.6084/m9.figshare.1425030
+
 
