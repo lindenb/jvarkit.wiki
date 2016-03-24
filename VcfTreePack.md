@@ -81,6 +81,7 @@ $ java -jar dist/vcftreepack.jar -c config.xml (stdin|vcf1 vcf2 vcf3) > out.svg
 
 XML root is <treepack>. children are '<node>' or '<sample>'.
 A '<node>' has an attribute 'name'. The text content of the <node> will be evaluated as a javascript expression with the embedded javascript engine.
+<<<<<<< HEAD
 The javascript engine injects :
 
   * **variant** a [https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/VariantContext.html](https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/VariantContext.html)
@@ -88,6 +89,10 @@ The javascript engine injects :
   * **style** a java.util.concurrent.atomic.AtomicReference<String> that, if it is not empty, will be used as the SVG/CSS style of the current node.
 
 
+=======
+The javascript engine injects **variant** a https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/VariantContext.html and
+**header** https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/vcf/VCFHeader.html.
+>>>>>>> 7e3d397a1ad5c2c01ec5659a183732bc247be9ad
 A special node '<sample>' can be called once. <sample> will generate a new node splitting by sample name and injects a new variable '**genotype**' a https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/Genotype.html .
 A special node '<alt>' can be called once. <sample> will generate a new node splitting by ALT allele name and injects a new variable '**alt**' a https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/Allele.html .
 
@@ -105,6 +110,7 @@ $ cat config.xml
   <node name="alt">variant.getAlternateAlleles()</node>
 </treepack>
 
+<<<<<<< HEAD
 ```
 
 
@@ -125,6 +131,10 @@ fun();
   </node>
 </treepack>
 
+=======
+
+
+>>>>>>> 7e3d397a1ad5c2c01ec5659a183732bc247be9ad
 $ echo 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 X Y MT |\
 tr " " "\n" |\
 awk '{printf("ftp://ftp.ncbi.nih.gov/snp/organisms/human_9606/VCF/ByPopulation/YRI-1412-%s.vcf.gz\n",$1);}' |\
