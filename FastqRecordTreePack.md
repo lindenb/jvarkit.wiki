@@ -56,8 +56,7 @@ $ java -jar dist/fastqrecordtreepack.jar  [options] (stdin|file)
 
 ## Options
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
-  * -list|--list List available components and exit. Default value : "false".
-  * -e|--expression  (VALUE) path1 path2 path3 path4 ... A list of observed components. Default value : "".
+  * -c|--config  (CONFIG.XML) XML config file
   * -x|--dimension  (VALUE) dimension of the output rectangle Default value : "1000x1000".
   * -h|--help print help
   * -version|--version show version and exit
@@ -73,17 +72,36 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 
 
 ```
-$ java -jar dist/fastqrecordtreepack.jar -e 'expression' (stdin|fq1.gz fq2.gz ...) gt; out.svg
+$ java -jar dist/fastqrecordtreepack.jar -c config.xml (stdin|fq1.gz fq2.gz ...) gt; out.svg
 ```
 
+
+
+### XML config
+
+XML root is <treepack>. children is '<node>' .
+A '<node>' has an attribute 'name'. The text content of the <node> will be evaluated as a javascript expression with the embedded javascript engine.
+The javascript engine injects **record** a [https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/samtools/fastq/FastqRecord.html](https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/samtools/fastq/FastqRecord.html) and
+**header** a [https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/samtools/SAMFileHeader.html](https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/samtools/SAMFileHeader.html).
 
 
 ### Example
 
+```
+$ cat config.xml
+
+<?xml version="1.0"?>
+<treepack>
+	<node name="length">record.length()</node>
+	<node name="firstBase">(record.length()&gt;0?record.getReadString().charAt(0):null)</node>
+</treepack>
+
+```
+s
 
 ```
 $ curl -s "ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data/NA21144/sequence_read/ERR047877.filt.fastq.gz" |\
-   gunzip -c | java -jar dist/fastqrecordtreepack.jar -e 'word5'  > out.svg
+   gunzip -c | java -jar dist/fastqrecordtreepack.jar -c) config.xml  > out.svg
 
 ```
 
@@ -113,7 +131,7 @@ The project is licensed under the MIT license.
 
 ## Citing
 
-Should you cite **fastqrecordtreepack** ? https://github.com/mr-c/shouldacite/blob/master/decision-tree.md
+Should you cite **fastqrecordtreepack** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
 
 The current reference is:
 

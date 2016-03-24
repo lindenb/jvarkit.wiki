@@ -56,8 +56,7 @@ $ java -jar dist/bamtreepack.jar  [options] (stdin|file)
 
 ## Options
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
-  * -list|--list List available components and exit. Default value : "false".
-  * -e|--expression  (VALUE) path1 path2 path3 path4 ... A list of observed components. Default value : "".
+  * -c|--config  (CONFIG.XML) XML config file
   * -x|--dimension  (VALUE) dimension of the output rectangle Default value : "1000x1000".
   * -h|--help print help
   * -version|--version show version and exit
@@ -73,8 +72,18 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 
 
 ```
-$ $ java -jar dist/bamtreemap.jar -e 'expression' (stdin|bam1 bam2 ....) > out.svg
+$ $ java -jar dist/bamtreemap.jar -c config.xml (stdin|bam1 bam2 ....) > out.svg
 ```
+
+
+
+### XML config
+
+XML root is <treepack>. children is '<node>' .
+A '<node>' has an attribute 'name'. The text content of the <node> will be evaluated as a javascript expression with the embedded javascript engine.
+The javascript engine injects **record** a [https://github.com/samtools/htsjdk/blob/master/src/java/htsjdk/samtools/SAMRecord.java](https://github.com/samtools/htsjdk/blob/master/src/java/htsjdk/samtools/SAMRecord.java) and
+**header** a [https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/samtools/SAMFileHeader.html](https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/samtools/SAMFileHeader.html).
+
 
 
 
@@ -82,7 +91,21 @@ $ $ java -jar dist/bamtreemap.jar -e 'expression' (stdin|bam1 bam2 ....) > out.s
 
 
 ```
-$ java  -jar dist/bamtreepack.jar -e 'sample samflag'  \
+$ cat config.xml
+
+<?xml version="1.0"?>
+<treepack>
+  <node name="chr">(record.getReadUnmappedFlag()?"UNMAPPED":record.getContig())</node>
+  <node name="mapq">(record.getReadUnmappedFlag()?null:record.getMappingQuality())</node>
+</treepack>
+
+
+```
+
+
+
+```
+$ java  -jar dist/bamtreepack.jar -c config.xml  \
   "ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/phase1/data/NA12340/alignment/NA12340.mapped.ILLUMINA.bwa.CEU.low_coverage.20101123.bam" \
   "ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/phase1/data/NA12273/alignment/NA12273.mapped.ILLUMINA.bwa.CEU.low_coverage.20101123.bam" > out.svg
 
@@ -114,7 +137,7 @@ The project is licensed under the MIT license.
 
 ## Citing
 
-Should you cite **bamtreepack** ? https://github.com/mr-c/shouldacite/blob/master/decision-tree.md
+Should you cite **bamtreepack** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
 
 The current reference is:
 

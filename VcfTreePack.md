@@ -56,8 +56,7 @@ $ java -jar dist/vcftreepack.jar  [options] (stdin|file)
 
 ## Options
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
-  * -list|--list List available components and exit. Default value : "false".
-  * -e|--expression  (VALUE) path1 path2 path3 path4 ... A list of observed components. Default value : "".
+  * -c|--config  (CONFIG.XML) XML config file
   * -x|--dimension  (VALUE) dimension of the output rectangle Default value : "1000x1000".
   * -h|--help print help
   * -version|--version show version and exit
@@ -73,19 +72,63 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 
 
 ```
-$ java -jar dist/vcftreepack.jar -e 'expression' (stdin|vcf1 vcf2 vcf3) > out.svg
+$ java -jar dist/vcftreepack.jar -c config.xml (stdin|vcf1 vcf2 vcf3) > out.svg
 ```
 
+
+
+### XML config
+
+XML root is <treepack>. children are '<node>' or '<sample>'.
+A '<node>' has an attribute 'name'. The text content of the <node> will be evaluated as a javascript expression with the embedded javascript engine.
+The javascript engine injects :
+
+  * **variant** a [https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/VariantContext.html](https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/VariantContext.html)
+  * **header** a [https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/vcf/VCFHeader.html](https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/vcf/VCFHeader.html).
+  * **style** a java.util.concurrent.atomic.AtomicReference<String> that, if it is not empty, will be used as the SVG/CSS style of the current node.
+
+
+A special node '<sample>' can be called once. <sample> will generate a new node splitting by sample name and injects a new variable '**genotype**' a https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/Genotype.html .
+A special node '<alt>' can be called once. <sample> will generate a new node splitting by ALT allele name and injects a new variable '**alt**' a https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/Allele.html .
 
 
 ### Example
 
 
 ```
+$ cat config.xml
+
+<?xml version="1.0"?>
+<treepack>
+  <samples/>
+  <node name="ref">variant.getReference()</node>
+  <node name="alt">variant.getAlternateAlleles()</node>
+</treepack>
+
+```
+
+
+
+
+```xml
+
+<?xml version="1.0"?>
+<treepack>
+  <samples/>
+  <node name="indels">
+  function fun() {
+	  if(variant.isSNP()) return null;
+	  if(genotype.isNoCall() || genotype.isHomRef()) return null;
+	  return "INDEL";
+	  }
+fun(); 
+  </node>
+</treepack>
+
 $ echo 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 X Y MT |\
 tr " " "\n" |\
 awk '{printf("ftp://ftp.ncbi.nih.gov/snp/organisms/human_9606/VCF/ByPopulation/YRI-1412-%s.vcf.gz\n",$1);}' |\
-xargs java -jar dist/vcftreepack.jar -e 'sample genotype' -x 5000x5000 > output.svg
+xargs java -jar dist/vcftreepack.jar -c config.xml -x 5000x5000 > output.svg
 
 ```
 
@@ -97,6 +140,7 @@ xargs java -jar dist/vcftreepack.jar -e 'sample genotype' -x 5000x5000 > output.
 
 
   * [BamTreePack](BamTreePack)
+  * [FastqRecordTreePack](FastqRecordTreePack)
   * [http://www.cs.umd.edu/hcil/treemap-history/](http://www.cs.umd.edu/hcil/treemap-history/)
 
 
@@ -115,7 +159,7 @@ The project is licensed under the MIT license.
 
 ## Citing
 
-Should you cite **vcftreepack** ? https://github.com/mr-c/shouldacite/blob/master/decision-tree.md
+Should you cite **vcftreepack** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
 
 The current reference is:
 
