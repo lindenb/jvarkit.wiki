@@ -1,37 +1,87 @@
+
+
 ##Motivation
 
-grep read-names in a bam file.
+grep read-names in a bam file
+
+##Compilation
+
+### Requirements / Dependencies
+
+* java 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
+* GNU Make > 3.81
+* curl/wget
+* git
+* apache ant is only required to compile htsjdk
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
 
 
-See also: picard **FilterSamReads** https://broadinstitute.github.io/picard/command-line-overview.html 
-
-## Compilation
-
-see also [[Compilation]]
+### Download and Compile
 
 ```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
 $ make samgrep
 ```
-# Options
 
-<table>
-<tr><th>Option</th><th>Description</th></tr>
-<tr><th>-f (file)</th><td>file containing a list of read names.</td></tr>
-<tr><th>-R (name)</th><td>add the read.</td></tr>
-<tr><th>-n (int)</th><td>when found, remove the read from the list of names when found more that 'n' time (increase speed).</td></tr>
-<tr><th>-V </th><td>invert.</td></tr>
-<tr><th>-o (filename)</th><td>output file. default: stdout.</td></tr>
-<tr><th>-b</th><td>force binary.</td></tr>
-<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
-<tr><th>-v</th><td>print version and exit.</td></tr>
-<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
-</table>
+by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
 
 
-## Example
-###Example1
 ```bash
-java -jar  dist/samgrep.jar -R r001  samtools-0.1.18/examples/toy.sam 
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
+$ make samgrep standalone=yes
+```
+
+The required libraries will be downloaded and installed in the `dist` directory.
+
+### edit 'local.mk' (optional)
+
+The a file **local.mk** can be created edited to override/add some paths.
+
+For example it can be used to set the HTTP proxy:
+
+```
+http.proxy.host=your.host.com
+http.proxy.port=124567
+```
+
+
+
+##Synopsis
+
+```bash
+$ java -jar dist/samgrep.jar  [options] (stdin|file.bam|file.sam) 
+```
+
+## Options
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -formatout|--formatout  (FORMAT) output format : sam or bam.  if stdout is used Default value : "sam".
+  * -bam_compression_level|--bam_compression_level  (LEVEL) BAM Compression level (0-9) Default value : "9".
+  * -R|--readname  (VALUE)  add the read nameMultiple calls to this option should end with double hyphen : --
+  * -f|--readname  (VALUE) file containing a list of read names
+  * -x|--tee if output fileame specified, continue to output original input to stdout. Default value : "false".
+  * -n|--stopafter  (VALUE)  when found, remove the read from the list of names when found more that 'n' time (increase speed) Default value : "-1".
+  * -V|--invert invert Default value : "false".
+  * -h|--help print help
+  * -version|--version show version and exit
+
+
+##Source Code
+
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/samgrep/SamGrep.java
+
+
+
+
+
+### Examples
+Example 1
+
+
+```
+
+java -jar  dist/samgrep.jar -R r001  -- samtools-0.1.18/examples/toy.sam 
 
 @HD	VN:1.4	SO:unsorted
 @SQ	SN:ref	LN:45
@@ -39,25 +89,46 @@ java -jar  dist/samgrep.jar -R r001  samtools-0.1.18/examples/toy.sam
 @PG	ID:0	PN:com.github.lindenb.jvarkit.tools.samgrep.SamGrep	VN:dac03b80e9fd88a15648b22550e57d10c9bed725	CL:-R r001 samtools-0.1.18/examples/toy.sam
 r001	163	ref	7	30	8M4I4M1D3M	=	37	39	TTAGATAAAGAGGATACTG	*	XX:B:S,12561,2,20,112
 r001	83	ref	37	30	9M	=	7	-39	CAGCGCCAT	*
+
 ```
-###Example2
-```bash
-java -jar  dist/samgrep.jar -R r001 -n 1 samtools-0.1.18/examples/toy.sam 
+
+
+Example 4
+
+```
+
+java -jar  dist/samgrep.jar -R r001 -- -n 1 samtools-0.1.18/examples/toy.sam 
 
 @HD	VN:1.4	SO:unsorted
 @SQ	SN:ref	LN:45
 @SQ	SN:ref2	LN:40
 @PG	ID:0	PN:com.github.lindenb.jvarkit.tools.samgrep.SamGrep	VN:dac03b80e9fd88a15648b22550e57d10c9bed725	CL:-R r001 -n 1 samtools-0.1.18/examples/toy.sam
 r001	163	ref	7	30	8M4I4M1D3M	=	37	39	TTAGATAAAGAGGATACTG	*	XX:B:S,12561,2,20,112
+
 ```
 
 
-##See also
 
-* [[SamJs]]
-* **FilterSamReads** https://broadinstitute.github.io/picard/command-line-overview.html 
 
-##History
 
-* 2013: Creation
-* 2014-Jan: updated program to a std argc/argv program
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues
+- Source Code: http://github.com/lindenb/jvarkit
+
+## License
+
+The project is licensed under the MIT license.
+
+## Citing
+
+Should you cite **samgrep** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
+
+The current reference is:
+
+http://dx.doi.org/10.6084/m9.figshare.1425030
+
+> Lindenbaum, Pierre (2015): JVarkit: java-based utilities for Bioinformatics. figshare.
+> http://dx.doi.org/10.6084/m9.figshare.1425030
+
+

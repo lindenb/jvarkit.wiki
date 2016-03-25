@@ -1,29 +1,86 @@
+
+
 ##Motivation
 
-convert a VCF file to RDF.
+convert VCF to RDF (N3 notation)
 
 ##Compilation
 
-See also [[Compilation]].
+### Requirements / Dependencies
+
+* java 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
+* GNU Make > 3.81
+* curl/wget
+* git
+* apache ant is only required to compile htsjdk
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
+
+
+### Download and Compile
+
 ```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
 $ make vcf2rdf
 ```
 
+by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
 
-##Options
-<table>
-<tr><th>Option</th><th>Description</th></tr>
-<tr><th>-h</th><td>get help (this screen)</td></tr>
-<tr><th>-v</th><td>print version and exit.</td></tr>
-<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level .</td></tr>
-</table>
-
-##Example
 
 ```bash
-$  java -jar dist/vcf2rdf.jar < in.vcf | xmllint --format -
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
+$ make vcf2rdf standalone=yes
 ```
-```xml
+
+The required libraries will be downloaded and installed in the `dist` directory.
+
+### edit 'local.mk' (optional)
+
+The a file **local.mk** can be created edited to override/add some paths.
+
+For example it can be used to set the HTTP proxy:
+
+```
+http.proxy.host=your.host.com
+http.proxy.port=124567
+```
+
+
+
+##Synopsis
+
+```bash
+$ java -jar dist/vcf2rdf.jar  [options] (stdin|file) 
+```
+
+## Options
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -h|--help print help
+  * -version|--version show version and exit
+
+
+##Source Code
+
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/vcf2rdf/VcfToRdf.java
+
+
+
+
+### Example
+
+
+```
+
+$  java -jar dist/vcf2rdf.jar < in.vcf | xmllint --format -
+
+```
+
+
+
+
+```
+
 <?xml version="1.0" encoding="UTF-8"?>
 <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:vcf="http://github.com/lindenb/jvarkit/" xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
   <vcf:Chromosome rdf:about="urn:chromosome/1">
@@ -145,7 +202,7 @@ $  java -jar dist/vcf2rdf.jar < in.vcf | xmllint --format -
     <vcf:allele>T</vcf:allele>
     <vcf:dp rdf:datatype="xsd:int">243</vcf:dp>
     <vcf:gq rdf:datatype="xsd:int">99</vcf:gq>
-    <vcf:pl>5687,0,7242</vcf:pl>
+   <h:pre><![CDATA[ <vcf:pl>5687,0,7242</vcf:pl>
   </vcf:Genotype>
   <vcf:Variant rdf:about="urn:variant/7">
     <vcf:chromosome rdf:resource="urn:chromosome/8"/>
@@ -218,9 +275,13 @@ $  java -jar dist/vcf2rdf.jar < in.vcf | xmllint --format -
 </rdf:RDF>
 
 ```
-## Example
+
+
+### Example
 load with jena TDB
+
 ```
+
 (cd /home/lindenb/src/jvarkit-git/ && make vcf2rdf)
 export JENAROOT=/home/lindenb/package/apache-jena-2.11.0
  
@@ -234,5 +295,32 @@ du -hs TMPTDB
 done
 rm tmp.rdf
 ${JENAROOT}/bin/tdbdump --loc=TMPTDB | head -n 100
-```
+
 loaded 78,258 variants / 20 Mbytes in Jena/TDB 11,193,250 triples / 892Mbytes 
+
+```
+
+
+
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues
+- Source Code: http://github.com/lindenb/jvarkit
+
+## License
+
+The project is licensed under the MIT license.
+
+## Citing
+
+Should you cite **vcf2rdf** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
+
+The current reference is:
+
+http://dx.doi.org/10.6084/m9.figshare.1425030
+
+> Lindenbaum, Pierre (2015): JVarkit: java-based utilities for Bioinformatics. figshare.
+> http://dx.doi.org/10.6084/m9.figshare.1425030
+
+
