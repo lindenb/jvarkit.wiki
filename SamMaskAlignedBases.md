@@ -68,7 +68,7 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 
 
 Supplementary and secondary reads are ignored.
-Output Bam is unsorted.
+Output Bam is unsorted and reads are all unmapped.
 
 
 

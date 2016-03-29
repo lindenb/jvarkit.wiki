@@ -92,7 +92,7 @@ The project is licensed under the MIT license.
 
 ## Citing
 
-Should you cite **vcfburdenfiltergenes** ? https://github.com/mr-c/shouldacite/blob/master/decision-tree.md
+Should you cite **vcfburdenfiltergenes** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
 
 The current reference is:
 
