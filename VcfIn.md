@@ -93,7 +93,8 @@ done
 ```
 
 
-Example 2
+
+#### Example 2
 My list of bad variants is in the file 'bad.vcf'.
 
 
