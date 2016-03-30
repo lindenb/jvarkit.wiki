@@ -74,6 +74,8 @@ $ java -jar dist/vcfburdensplitter.jar  [options] (stdin|file.vcf|file.vcf.gz)
   * -vepRefSeq|--vepRefSeq Ignore VEP 'SYMBOL'= XM_ or NM_ Default value : "false".
   * -all_nm|--all_nm Ignore grouping by ALL_NM : gene not empty and transcript starting with NM_  Default value : "false".
   * -all_refseq|--all_refseq Ignore grouping by ALL_REFSEQ: gene not empty and transcript NOT starting with ENST Default value : "false".
+  * -all_enst|--all_enst Ignore grouping by ALL_ENST: gene starting with ENST Default value : "false".
+  * -all_transcripts|--all_transcripts Ignore grouping by all transcript for a gene Default value : "false".
   * -h|--help print help
   * -version|--version show version and exit
 
@@ -102,7 +104,8 @@ Archive:  jeter.zip
 ```
 
 
-Fisher.bed file
+
+#### Fisher.bed file
 
 
 ```
