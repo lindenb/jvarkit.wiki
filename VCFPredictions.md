@@ -74,7 +74,8 @@ First described in [http://plindenbaum.blogspot.fr/2011/01/my-tool-to-annotate-v
 
 ### Examples
 
-Example 1
+
+#### Example 1
 
 
 ```bash
@@ -86,7 +87,8 @@ $java -jar  dist/vcfpredictions.jar  \
 ```
 
 
-Annotate 1000 genomes
+
+#### Annotate 1000 genomes
 
 
 ```bash
@@ -143,7 +145,7 @@ The project is licensed under the MIT license.
 
 ## Citing
 
-Should you cite **vcfpredictions** ? https://github.com/mr-c/shouldacite/blob/master/decision-tree.md
+Should you cite **vcfpredictions** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
 
 The current reference is:
 

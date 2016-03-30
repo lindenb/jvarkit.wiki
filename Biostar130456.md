@@ -1,41 +1,79 @@
+
+
 ##Motivation
 
-Generate one VCF file for each sample from a multi-samples VCF
+Individual VCF files from main VCF file. See   https://www.biostars.org/p/13045
 
 ##Compilation
 
-See also [[Compilation]].
+### Requirements / Dependencies
+
+* java 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
+* GNU Make > 3.81
+* curl/wget
+* git
+* apache ant is only required to compile htsjdk
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
+
+
+### Download and Compile
 
 ```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
 $ make biostar130456
 ```
 
+by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
+
+
+```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
+$ make biostar130456 standalone=yes
+```
+
+The required libraries will be downloaded and installed in the `dist` directory.
+
+### edit 'local.mk' (optional)
+
+The a file **local.mk** can be created edited to override/add some paths.
+
+For example it can be used to set the HTTP proxy:
+
+```
+http.proxy.host=your.host.com
+http.proxy.port=124567
+```
+
+
+
 ##Synopsis
 
-```
-$ java -jar dist/biostar130456.jar -p pattern__SAMPLE__.vcf (stdin|file.vcf) 
+```bash
+$ java -jar dist/biostar130456.jar  [options] (stdin|file.vcf|file.vcf.gz) 
 ```
 
-##Options
+## Options
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -p|--pattern  (FILEPATTERN) output file pattern. Must contain the word __SAMPLE__
+  * -x|--uncalled remove uncalled genotypes Default value : "false".
+  * -z|--homref remove homzygote REF/REF Default value : "false".
+  * -h|--help print help
+  * -version|--version show version and exit
 
-<table>
-<tr><th>Option</th><th>Description</th></tr>
-<tr><th>-p (pattern)</th><td>output file pattern. Must contain the word __SAMPLE__</td></tr>
-<tr><th>-x</th><td>remove uncalled genotypes</td></tr>
-<tr><th>-z</th><td>remove homozygote REF/REF</td></tr>
-<tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
-<tr><th>-v</th><td>print version and exit.</td></tr>
-<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
-<tr><th>--doap</th><td>prints a DOAP+XML description of the program and exit</td></tr>
-</table>
 
 ##Source Code
 
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/biostar/Biostar130456.java
 
-##Example
 
-```bash
+
+### Example
+
+
+```
+bash
 $   curl -sL "https://raw.githubusercontent.com/arq5x/bedtools2/bc2f97d565c36a82c1a0b12f570fed4398001e5f/test/map/test.vcf" |\
     java -jar dist/biostar130456.jar -x -z -p "sample.__SAMPLE__.vcf.gz" 
 sample.NA00003.vcf.gz
@@ -53,20 +91,28 @@ chr2	130	microsat1	GTC	G,GTCT	50	PASS	AA=G;DP=9;NS=3	GT:DP:GQ	1/1:3:40
 
 ```
 
+
+
+
+
 ## Contribute
 
-- Issue Tracker: http://github.com/lindenb/jvarkit/issues`
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues
 - Source Code: http://github.com/lindenb/jvarkit
-
-##See also
-
-* [[VcfMultiToOne]]
-* https://www.biostars.org/p/130456/
-
-##History
-
-* 2015 : Creation
 
 ## License
 
 The project is licensed under the MIT license.
+
+## Citing
+
+Should you cite **biostar130456** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
+
+The current reference is:
+
+http://dx.doi.org/10.6084/m9.figshare.1425030
+
+> Lindenbaum, Pierre (2015): JVarkit: java-based utilities for Bioinformatics. figshare.
+> http://dx.doi.org/10.6084/m9.figshare.1425030
+
+
