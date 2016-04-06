@@ -81,7 +81,8 @@ The program injects the following variables:
 
 
 
-VCF
+
+#### VCF
 
 for VCF , the program injects the following variables:
 
@@ -90,7 +91,8 @@ for VCF , the program injects the following variables:
 
 
 
-Fasta
+
+#### Fasta
 
 * **iter** a java.util.Iterator<Fasta>   
 
@@ -109,7 +111,8 @@ Fasta
 ```
 
 
-BAM or SAM
+
+#### BAM or SAM
 
 
   * **header** a htsjdk.samtools.SAMFileHeader http://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/samtools/SAMFileHeader.html
@@ -118,7 +121,8 @@ BAM or SAM
 
 
 
-FASTQ
+
+#### FASTQ
 
   * **iter** a java.util.Iterator<htsjdk.samtools.fastq.FastqRecord>  https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/samtools/fastq/FastqRecord.html
 
@@ -128,7 +132,46 @@ FASTQ
 
 ### Example
 
-VCF
+#### BAM
+getting an histogram of the length of the reads
+
+```
+
+L={};
+while(iter.hasNext()) {
+	var rec=iter.next();
+	if( rec.getReadUnmappedFlag() || rec.isSecondaryOrSupplementary()) continue;
+	var n= rec.getReadLength();
+	if(n in L) {L[n]++;} else {L[n]=1;}
+	}
+for(var i in L) {
+	out.println(""+i+"\t"+L[i]);
+	}
+
+```
+
+
+
+#### Fasta
+"Creating a consensus based on 'x' number of fasta files" ( [https://www.biostars.org/p/185162/#185168](https://www.biostars.org/p/185162/#185168))
+
+
+```
+
+$ echo -e ">A_2795\nTCAGAAAGAACCTC\n>B_10\nTCAGAAAGCACCTC\n>C_3\nTCTGAAAGCACTTC" |\
+java -jar ~/src/jvarkit-git/dist/bioalcidae.jar -F fasta -e 'var consensus=[];while(iter.hasNext()) { var seq=iter.next();out.printlnseq.name+"\t"+seq.sequence);for(var i=0;i< seq.length();++i) {while(consensus.length <= i) consensus.push({}); var b = seq.charAt(i);if(b in consensus[i]) {consensus[i][b]++;} else {consensus[i][b]=1;} } } out.print("Cons.\t"); for(var i=0;i< consensus.length;i++) {var best=0,base="N"; for(var b in consensus[i]) {if(consensus[i][b]>best) { best= consensus[i][b];base=b;}} out.print(base);} out.println();' 
+
+
+A_2795      TCAGAAAGAACCTC
+B_10         TCAGAAAGCACCTC
+C_3           TCTGAAAGCACTTC
+Cons.        TCAGAAAGCACCTC
+
+```
+
+
+
+#### VCF
 Reformating a VCF
 we want to reformat a VCF with header
 
@@ -235,6 +278,7 @@ java -jar dist/bioalcidae.jar  -F VCF -e 'while(iter.hasNext()) {var ctx=iter.ne
   * [https://www.biostars.org/p/152820/](https://www.biostars.org/p/152820/)
   * [https://www.biostars.org/p/153060/](https://www.biostars.org/p/153060/)
   * [https://www.biostars.org/p/183197](https://www.biostars.org/p/183197)
+  * [https://www.biostars.org/p/185162/#185168](https://www.biostars.org/p/185162/#185168)
 
 
 
