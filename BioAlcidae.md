@@ -58,7 +58,7 @@ $ java -jar dist/bioalcidae.jar  [options] (stdin|file)
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
   * -f|--jsfile  (SCRIPT.JS) Javascript file. Use either javascript file or javascript expression.
   * -e|--jsexpr  (SCRIPT) Javascript expression. Use either javascript file or javascript expression.
-  * -F|--format  (FORMAT)  force format: one of VCF BAM SAM FASTQ FASTA
+  * -F|--format  (FORMAT)  force format: one of VCF BAM SAM FASTQ FASTA BLAST DBSNP. BLAST is BLAST XML version 1. DBSNP is XML output of NCBI dbsnp. INSDSEQ is XML output of NCBI EFetch rettype=gbc. 
   * -h|--help print help
   * -version|--version show version and exit
 
@@ -83,8 +83,7 @@ The program injects the following variables:
 
 
 #### VCF
-
-for VCF , the program injects the following variables:
+For VCF , the program injects the following variables:
 
   * **header** a htsjdk.variant.vcf.VCFHeader https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/vcf/VCFHeader.html
   * **iter** a java.util.Iterator<htsjdk.variant.variantcontext.VariantContext>  https://samtools.github.io/htsjdk/javadoc/htsjdk/htsjdk/variant/variantcontext/VariantContext.html
@@ -94,7 +93,9 @@ for VCF , the program injects the following variables:
 
 #### Fasta
 
-* **iter** a java.util.Iterator<Fasta>   
+  * **iter** a java.util.Iterator<Fasta>
+
+
 
 
 ```
@@ -109,6 +110,41 @@ for VCF , the program injects the following variables:
 		}
 
 ```
+
+
+
+
+#### BLAST
+
+  * **iter** a **java.util.Iterator<gov.nih.nlm.ncbi.blast.Hit>** . **gov.nih.nlm.ncbi.blast.Hit** is defined by the Blast Document type definition (DTD). This iterator has also a method **getIteration()** that returns the following interface:
+```
+interface BlastIteration {
+		public int getNum();
+		public String getQueryId();
+		public String getQueryDef();
+		public int getQueryLen();
+		}
+	}
+```
+
+	
+
+
+
+
+#### INSDSEQ
+
+  * **iter** a **java.util.Iterator<gov.nih.nlm.ncbi.insdseq.INSDSeq>** . **gov.nih.nlm.ncbi.insdseq.INSDSeq** is defined by the INSDSeq Document type definition (DTD).
+
+
+
+
+
+#### XML
+
+  * **iter** a **java.util.Iterator<gov.nih.nlm.ncbi.dbsnp.Rs>** . **gov.nih.nlm.ncbi.dbsnp.Rs** is defined by the XSD schema http://ftp.ncbi.nlm.nih.gov/snp/specs/docsum_current.xsd
+
+
 
 
 
@@ -263,6 +299,88 @@ java -jar dist/bioalcidae.jar  -F VCF -e 'while(iter.hasNext()) {var ctx=iter.ne
 1	10542	C	T	0
 1	10579	C	A	0
 1	10616	CCGCCGTTGCAAAGGCGCGCCG	C	0.994
+(...)
+
+```
+
+
+
+#### Blast
+
+
+```
+$ cat ~/input.blastn.xml | java -jar dist/bioalcidae.jar -F blast -e 'while(iter.hasNext())
+ 	{
+ 	var query  = iter.getIteration();
+ 	var hit = iter.next();
+ 	out.println(query.getQueryDef()+" Hit: "+hit.getHitDef()+"  num-hsp = "+hit.getHitHsps().getHsp().size());
+ 	}'
+
+```
+
+
+output:
+
+
+```
+$
+Enterobacteria phage phiX174 sensu lato, complete genome Hit: Escherichia coli genome assembly FHI90 ,scaffold scaffold-6_contig-25.0_1_5253_[organism:Escherichia  num-hsp = 2
+Enterobacteria phage phiX174 sensu lato, complete genome Hit: Acinetobacter baumannii AC12, complete genome  num-hsp = 2
+Enterobacteria phage phiX174 sensu lato, complete genome Hit: Escherichia coli genome assembly FHI7 ,scaffold scaffold-5_contig-23.0_1_5172_[organism:Escherichia  num-hsp = 2
+Enterobacteria phage phiX174 sensu lato, complete genome Hit: Escherichia coli genome assembly FHI92 ,scaffold scaffold-6_contig-18.0_1_5295_[organism:Escherichia  num-hsp = 2
+Enterobacteria phage phiX174 sensu lato, complete genome Hit: Amycolatopsis lurida NRRL 2430, complete genome  num-hsp = 2
+Enterobacteria phage phiX174 sensu lato, complete genome Hit: Escherichia coli genome assembly FHI87 ,scaffold scaffold-4_contig-19.0_1_5337_[organism:Escherichia  num-hsp = 2
+Enterobacteria phage phiX174 sensu lato, complete genome Hit: Desulfitobacterium hafniense genome assembly assembly_v1 ,scaffold scaffold9  num-hsp = 2
+Enterobacteria phage phiX174 sensu lato, complete genome Hit: Escherichia coli genome assembly FHI79 ,scaffold scaffold-4_contig-23.0_1_3071_[organism:Escherichia  num-hsp = 1
+Enterobacteria phage phiX174 sensu lato, complete genome Hit: Escherichia coli genome assembly FHI24 ,scaffold scaffold-8_contig-33.0_1_3324_[organism:Escherichia  num-hsp = 2
+Enterobacteria phage phiX174 sensu lato, complete genome Hit: Escherichia coli genome assembly FHI89 ,scaffold scaffold-8_contig-14.0_1_3588_[organism:Escherichia  num-hsp = 2
+Enterobacteria phage phiX174 sensu lato, complete genome Hit: Sphingobacterium sp. PM2-P1-29 genome assembly Sequencing method ,scaffold BN1088_Contig_19  num-hsp = 2
+Enterobacteria phage phiX174 sensu lato, complete genome Hit: Escherichia coli genome assembly FHI43 ,scaffold scaffold-3_contig-14.0_1_2537_[organism:Escherichia  num-hsp = 1
+(...)
+```
+
+
+
+#### NCBI Sequence INDSeq
+
+
+```
+$  curl "http://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nucleotide&id=25,26,27&rettype=gbc" |\
+java -jar dist/bioalcidae.jar  -F INSDSEQ -e 'while(iter.hasNext()) {var seq= iter.next(); out.println(seq.getINSDSeqDefinition()+" LENGTH="+seq.getINSDSeqLength());}'
+```
+
+
+output:
+
+
+```
+Blue Whale heavy satellite DNA LENGTH=422
+Blue Whale heavy satellite DNA LENGTH=416
+B.physalus gene for large subunit rRNA LENGTH=518
+```
+
+
+
+#### NCBI DBSNP
+
+ 
+```
+$  curl -s "ftp://ftp.ncbi.nih.gov/snp/organisms/human_9606/XML/ds_chMT.xml.gz" | gunzip -c |\
+ java -jar dist/bioalcidae.jar  -F dbsnp -e 'while(iter.hasNext())
+ 	{ var rs= iter.next();
+ 	out.println("rs"+rs.getRsId()+" "+rs.getSnpClass()+" "+rs.getMolType());
+ 	}'
+
+rs8936 snp genomic
+rs9743 snp genomic
+rs1015433 snp genomic
+rs1029272 snp genomic
+rs1029293 snp genomic
+rs1029294 snp genomic
+rs1041840 snp genomic
+rs1041870 snp genomic
+rs1064597 snp cDNA
+rs1116904 snp genomic
 (...)
 
 ```
