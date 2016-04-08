@@ -59,6 +59,7 @@ $ java -jar dist/bioalcidae.jar  [options] (stdin|file)
   * -f|--jsfile  (SCRIPT.JS) Javascript file. Use either javascript file or javascript expression.
   * -e|--jsexpr  (SCRIPT) Javascript expression. Use either javascript file or javascript expression.
   * -F|--format  (FORMAT)  force format: one of VCF BAM SAM FASTQ FASTA BLAST DBSNP. BLAST is BLAST XML version 1. DBSNP is XML output of NCBI dbsnp. INSDSEQ is XML output of NCBI EFetch rettype=gbc. 
+  * -J|--json  (JSON_FILE) Optional. Reads a JSON File using google gson  (https://google-gson.googlecode.com/svn/trunk/gson/docs/javadocs/index.html ) and injects it as 'userData' in the javascript context.
   * -h|--help print help
   * -version|--version show version and exit
 
