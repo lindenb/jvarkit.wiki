@@ -143,14 +143,34 @@ FOREIGN KEY(read_id) REFERENCES Read(id)
 Build a sqlite3 database for a set of BAM files in the region "rotavirus:1-10""
 
 
-```sql
-
+```bash
+$java -jar dist/bam2sql.jar -r 'rotavirus:1-10' -R  ref.fa -c S*.bam | sqlite3 database.sqlite
 ```
 
 
 Select data from sqlite database where the genomic position is "rotavirus:5" 
 
 ```sql
+
+select  SamFile.filename,
+		ReadGroup.sample,
+		Read.flag,
+		Read.rname,
+		Cigar.operator,
+		Cigar.read_pos,
+		Cigar.read_base,
+		Cigar.read_qual,
+		Cigar.ref_pos,
+		Cigar.ref_base
+from
+		SamFile,Read,Cigar,ReadGroup
+where
+		SamFile.id = Read.samfile_id AND
+		ReadGroup.id = Read.group_id AND 
+		Cigar.read_id = Read.id and
+		Read.rname = "rotavirus" and 
+		Cigar.ref_pos= 5
+		;
 
 ```
 
@@ -159,7 +179,7 @@ query:
 
 
 ```bash
-
+$ sqlite3 -header -separator '   ' database.sqlite < query.sql  | column -t 
 ```
 
 
@@ -167,6 +187,96 @@ output:
 
 
 ```
+filename  sample  flag  rname      operator  read_pos  read_base  read_qual  ref_pos  ref_base
+S1.bam    S1      99    rotavirus  M         4         T          10         5        T
+S1.bam    S1      163   rotavirus  M         4         T          10         5        T
+S1.bam    S1      163   rotavirus  M         4         T          10         5        T
+S1.bam    S1      99    rotavirus  M         4         T          10         5        T
+S1.bam    S1      163   rotavirus  M         4         T          10         5        T
+S1.bam    S1      99    rotavirus  M         3         T          10         5        T
+S1.bam    S1      99    rotavirus  M         3         T          10         5        T
+S1.bam    S1      99    rotavirus  M         3         T          10         5        T
+S1.bam    S1      99    rotavirus  M         3         T          10         5        T
+S1.bam    S1      163   rotavirus  M         3         T          10         5        T
+S1.bam    S1      163   rotavirus  M         3         T          10         5        T
+S1.bam    S1      163   rotavirus  M         3         T          10         5        T
+S1.bam    S1      99    rotavirus  M         3         T          10         5        T
+S1.bam    S1      163   rotavirus  M         3         T          10         5        T
+S1.bam    S1      99    rotavirus  M         2         T          10         5        T
+S1.bam    S1      99    rotavirus  M         2         T          10         5        T
+S1.bam    S1      163   rotavirus  M         2         T          10         5        T
+S1.bam    S1      163   rotavirus  M         2         T          10         5        T
+S1.bam    S1      99    rotavirus  M         1         T          10         5        T
+S1.bam    S1      99    rotavirus  M         1         T          10         5        T
+S1.bam    S1      163   rotavirus  M         1         T          10         5        T
+S1.bam    S1      163   rotavirus  M         1         T          10         5        T
+S1.bam    S1      163   rotavirus  M         4         T          10         5        T
+S1.bam    S1      163   rotavirus  M         0         T          10         5        T
+S1.bam    S1      163   rotavirus  M         0         T          10         5        T
+S1.bam    S1      163   rotavirus  M         0         T          10         5        T
+S1.bam    S1      163   rotavirus  M         0         T          10         5        T
+S1.bam    S1      99    rotavirus  S         3         T          10         5        T
+S1.bam    S1      163   rotavirus  S         0         T          10         5        T
+S1.bam    S1      99    rotavirus  S         3         T          10         5        T
+S2.bam    S2      99    rotavirus  M         4         T          10         5        T
+S2.bam    S2      163   rotavirus  M         4         T          10         5        T
+S2.bam    S2      99    rotavirus  M         4         T          10         5        T
+S2.bam    S2      99    rotavirus  M         4         T          10         5        T
+S2.bam    S2      163   rotavirus  M         4         T          10         5        T
+S2.bam    S2      163   rotavirus  M         3         T          10         5        T
+S2.bam    S2      99    rotavirus  M         3         T          10         5        T
+S2.bam    S2      99    rotavirus  M         3         T          10         5        T
+S2.bam    S2      99    rotavirus  M         3         T          10         5        T
+S2.bam    S2      99    rotavirus  M         2         A          10         5        T
+S2.bam    S2      163   rotavirus  M         2         T          10         5        T
+S2.bam    S2      99    rotavirus  M         1         T          10         5        T
+S2.bam    S2      99    rotavirus  M         1         T          10         5        T
+S2.bam    S2      163   rotavirus  M         3         T          10         5        T
+S2.bam    S2      99    rotavirus  M         1         T          10         5        T
+S2.bam    S2      99    rotavirus  M         1         T          10         5        T
+S2.bam    S2      99    rotavirus  M         0         T          10         5        T
+S2.bam    S2      99    rotavirus  M         0         T          10         5        T
+S2.bam    S2      163   rotavirus  S         4         T          10         5        T
+S2.bam    S2      99    rotavirus  S         2         A          10         5        T
+S3.bam    S3      99    rotavirus  M         4         A          10         5        T
+S3.bam    S3      163   rotavirus  M         4         T          10         5        T
+S3.bam    S3      99    rotavirus  M         4         T          10         5        T
+S3.bam    S3      99    rotavirus  M         3         T          10         5        T
+S3.bam    S3      99    rotavirus  M         3         T          10         5        T
+S3.bam    S3      99    rotavirus  M         3         T          10         5        T
+S3.bam    S3      163   rotavirus  M         3         T          10         5        T
+S3.bam    S3      163   rotavirus  M         3         T          10         5        T
+S3.bam    S3      163   rotavirus  M         2         T          10         5        T
+S3.bam    S3      163   rotavirus  M         2         T          10         5        T
+S3.bam    S3      99    rotavirus  M         2         T          10         5        T
+S3.bam    S3      163   rotavirus  M         2         T          10         5        T
+S3.bam    S3      99    rotavirus  M         1         T          10         5        T
+S3.bam    S3      163   rotavirus  M         1         A          10         5        T
+S3.bam    S3      99    rotavirus  M         1         A          10         5        T
+S3.bam    S3      99    rotavirus  M         1         A          10         5        T
+S3.bam    S3      99    rotavirus  M         1         T          10         5        T
+S3.bam    S3      163   rotavirus  M         1         T          10         5        T
+S3.bam    S3      99    rotavirus  M         0         T          10         5        T
+S3.bam    S3      163   rotavirus  M         0         T          10         5        T
+S3.bam    S3      163   rotavirus  M         0         T          10         5        T
+S3.bam    S3      163   rotavirus  M         0         T          10         5        T
+S3.bam    S3      163   rotavirus  M         0         A          10         5        T
+S3.bam    S3      99    rotavirus  M         0         T          10         5        T
+S3.bam    S3      163   rotavirus  M         0         T          10         5        T
+S3.bam    S3      99    rotavirus  S         2         A          10         5        T
+S4.bam    S4      163   rotavirus  M         4         T          10         5        T
+S4.bam    S4      163   rotavirus  M         4         T          10         5        T
+S4.bam    S4      99    rotavirus  M         4         T          10         5        T
+S4.bam    S4      163   rotavirus  M         4         T          10         5        T
+S4.bam    S4      163   rotavirus  M         3         T          10         5        T
+S4.bam    S4      163   rotavirus  M         3         T          10         5        T
+S4.bam    S4      99    rotavirus  M         3         T          10         5        T
+S4.bam    S4      163   rotavirus  M         2         T          10         5        T
+S4.bam    S4      99    rotavirus  M         1         T          10         5        T
+S4.bam    S4      99    rotavirus  M         0         T          10         5        T
+S4.bam    S4      99    rotavirus  M         4         T          10         5        T
+S4.bam    S4      163   rotavirus  M         0         T          10         5        T
+S4.bam    S4      163   rotavirus  M         0         T          10         5        T
 
 ```
 
