@@ -86,6 +86,7 @@ CREATE TABLE IF NOT EXISTS SamFile
 id INTEGER PRIMARY KEY,
 filename TEXT
 );
+
 CREATE TABLE IF NOT EXISTS Dictionary
 (
 id INTEGER PRIMARY KEY,
@@ -95,6 +96,7 @@ tid INT NOT NULL,
 samfile_id INT NOT NULL,
 FOREIGN KEY(samfile_id) REFERENCES SamFile(id)
 );
+
 CREATE TABLE IF NOT EXISTS ReadGroup
 (
 id INTEGER PRIMARY KEY,
@@ -103,6 +105,7 @@ sample TEXT NOT NULL,
 samfile_id INT NOT NULL,
 FOREIGN KEY(samfile_id) REFERENCES SamFile(id)
 );
+
 CREATE TABLE IF NOT EXISTS Read
 (
 id INTEGER PRIMARY KEY,
@@ -118,10 +121,11 @@ tlen INTEGER,
 sequence TEXT NOT NULL,
 qualities TEXT NOT NULL,
 samfile_id INT NOT NULL,
-group_id INT NOT NULL,
+group_id INT,
 FOREIGN KEY(samfile_id) REFERENCES SamFile(id),
 FOREIGN KEY(group_id) REFERENCES ReadGroup(id)
 );
+
 CREATE TABLE IF NOT EXISTS Cigar
 (
 id INTEGER PRIMARY KEY,
@@ -144,7 +148,8 @@ Build a sqlite3 database for a set of BAM files in the region "rotavirus:1-10""
 
 
 ```bash
-$java -jar dist/bam2sql.jar -r 'rotavirus:1-10' -R  ref.fa -c S*.bam | sqlite3 database.sqlite
+$java -jar dist/bam2sql.jar -r 'rotavirus:1-10' -R  ref.fa -c S*.bam |\
+sqlite3 database.sqlite
 ```
 
 
