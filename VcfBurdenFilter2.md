@@ -2,7 +2,7 @@
 
 ##Motivation
 
-Burden filter 2
+Burden filter 2 - Fisher Case / Controls 
 
 ##Compilation
 
@@ -67,6 +67,37 @@ $ java -jar dist/vcfburdenf2.jar  [options] (stdin|file.vcf|file.vcf.gz)
 ##Source Code
 
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/burden/VcfBurdenFilter2.java
+
+
+Variant in that VCF should have one and **only one** ALT allele. Use [https://github.com/lindenb/jvarkit/wiki/VcfMultiToOneAllele](https://github.com/lindenb/jvarkit/wiki/VcfMultiToOneAllele) if needed.
+
+### Output
+
+
+#### INFO column
+
+  * **BurdenF2MAFCas** : MAF cases
+  * **BurdenF2MAFControls** : MAF controls
+  * **BurdenF1Fisher** : Fisher test
+
+
+
+
+#### FILTER column
+
+  * **BurdenF2MAFCas** : MAF for cases  doesn't meet  user's requirements
+  * **BurdenF2MAFControls** : MAF for controls  doesn't meet  user's requirements
+  * **BurdenF2MAFCaseOrControls** : MAF for controls or cases  doesn't meet  user's requirements
+  * **BurdenF1Fisher** :Fisher test doesn't meet  user's requirements
+
+
+
+
+### see also
+
+  * [VcfBurdenFilter3](VcfBurdenFilter3)
+
+
 
 
 

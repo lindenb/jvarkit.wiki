@@ -2,7 +2,7 @@
 
 ##Motivation
 
-Burden filter 3
+Burden filter 3 - Exac
 
 ##Compilation
 
@@ -56,7 +56,7 @@ $ java -jar dist/vcfburdenf3.jar  [options] (stdin|file.vcf|file.vcf.gz)
 
 ## Options
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
-  * -exac|--exac  (VALUE) Path to Exac VCF file
+  * -exac|--exac  (VALUE) Path to Exac VCF file. At the time of writing, you'd better use a normalized version of Exac (see https://github.com/lindenb/jvarkit/wiki/VCFFixIndels )
   * -d|--discardNotInExac if variant was not found in Exac, discard the variant (set the FILTER). Default: don't set the FILTER.  Default value : "false".
   * -maxFreq|--maxFreq  (VALUE) set FILTER if max(exac frequency in any pop) is greater than this value)  Default value : "0.001".
   * -pop|--population  (VALUE) comma separated populations in exac Default value : "AFR,AMR,EAS,FIN,NFE,SAS".
@@ -67,6 +67,31 @@ $ java -jar dist/vcfburdenf3.jar  [options] (stdin|file.vcf|file.vcf.gz)
 ##Source Code
 
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/burden/VcfBurdenFilter3.java
+
+
+Variant in that VCF should have one and **only one** ALT allele. Use [https://github.com/lindenb/jvarkit/wiki/VcfMultiToOneAllele](https://github.com/lindenb/jvarkit/wiki/VcfMultiToOneAllele) if needed.
+
+
+### Output
+
+
+#### INFO column
+
+  * **FreqExac** : Exac frequency.
+  * **AC_*** and **AN_***: Transpose original population data from original Exac file
+
+
+
+
+#### FILTER column
+
+  * **BurdenF3** : if FreqExac doesn't fit the criteria **maxFreq**
+
+
+
+### see also
+
+  * [VcfBurdenFilter2](VcfBurdenFilter2)
 
 
 
