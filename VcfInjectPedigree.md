@@ -70,11 +70,20 @@ $ java -jar dist/vcfinjectpedigree.jar  [options] (stdin|file.vcf|file.vcf.gz)
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/burden/VcfInjectPedigree.java
 
 
-This tools reads a VCF  
+This tools reads a pedigree file and inject it in the VCF header  
 
 
 ```
-$ 
+$ java -jar dist/vcfinjectpedigree.jar \
+	-imih -imip -p input.ped \
+	input.vcf.gz > out.vcf
+
+$ grep Sample out.vcf
+(...)
+##Sample=<Family=F1,ID=INDI1,Father=0,Mother=0,Sex=1,Status=1>
+##Sample=<Family=F2,ID=INDI2,Father=0,Mother=0,Sex=2,Status=1>
+##Sample=<Family=F3,ID=INDI3,Father=INDI1,Mother=INDI2,Sex=1,Status=1>
+(...)
 
 ```
 

@@ -1,36 +1,83 @@
-## Motivation
-
-Removes one or more field from the INFO column of a VCF.
 
 
-## Synopsis
+##Motivation
+
+Removes one or more field from the INFO/FORMAT column of a VCF.
+
+##Compilation
+
+### Requirements / Dependencies
+
+* java 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
+* GNU Make > 3.81
+* curl/wget
+* git
+* apache ant is only required to compile htsjdk
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
+
+
+### Download and Compile
 
 ```bash
-$ java -jar dist/vcfstripannot.jar[options] (stdin|in.vcf) > out.vcf
-```
-
-
-## Compilation
-
-See also [[Compilation]]
-
-```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
 $ make vcfstripannot
 ```
-## Options
-<table>
-<tr><th>Option</th><th>Description</th></tr>
-<tr><td>-k (key)  </td><td>remove this INFO attribute. '*'= all keys</td></tr>
-<tr><td>-f (format)  </td><td>remove this FORMAT attribute. '*'= all keys BUT GT/DP/AD/GQ/PL</td></tr>
-<tr><td>-F (filter) </td><td> remove this FILTER. '*'= all keys.</td></tr>
-<tr><td>-F </td><td>Reset the FILTER column  Default value: false. </td></tr>
-</table>
 
-## Example
+by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
+
 
 ```bash
-curl -s "https://raw.github.com/arq5x/gemini/master/test/test5.vep.snpeff.vcf" |\
-java -jar dist/vcfstripannot.jar -k CSQ -k EFF -k AC -k AN -k BaseQRankSum |\
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
+$ make vcfstripannot standalone=yes
+```
+
+The required libraries will be downloaded and installed in the `dist` directory.
+
+### edit 'local.mk' (optional)
+
+The a file **local.mk** can be created edited to override/add some paths.
+
+For example it can be used to set the HTTP proxy:
+
+```
+http.proxy.host=your.host.com
+http.proxy.port=124567
+```
+
+
+
+##Synopsis
+
+```bash
+$ java -jar dist/vcfstripannot.jar  [options] (stdin|file.vcf|file.vcf.gz) 
+```
+
+## Options
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -i|--inverse inverse selection Default value : "false".
+  * -k|--info  (VALUE) remove this INFO attribute. '*'= all keysMultiple calls to this option should end with double hyphen : --
+  * -f|--format  (VALUE) remove this FORMAT attribute. '*'= all keys BUT GT/DP/AD/GQ/PLMultiple calls to this option should end with double hyphen : --
+  * -F|--filter  (VALUE) remove this FILTER attribute. '*'= all keysMultiple calls to this option should end with double hyphen : --
+  * -h|--help print help
+  * -version|--version show version and exit
+
+
+##Source Code
+
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/vcfstripannot/VCFStripAnnotations.java
+
+
+
+
+
+### Example
+
+
+```
+$ curl -s "https://raw.github.com/arq5x/gemini/master/test/test5.vep.snpeff.vcf" |\
+java -jar dist/vcfstripannot.jar -k CSQ -k EFF -k AC -k AN -k BaseQRankSum  |\
 grep -v "##"
 
 #CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	M10475	M10478	M10500	M128215
@@ -43,13 +90,30 @@ chr10	135210791	.	T	C	65.41	.	AF=0.50;DP=11;Dels=0.00;FS=0.000;HRun=0;HaplotypeS
 chr13	48873835	.	G	A	58.95	.	AF=1.00;DP=3;Dels=0.00;FS=0.000;HRun=1;HaplotypeScore=0.0000;MQ=37.00;MQ0=0;QD=19.65	GT:AD:DP:GQ:PL	./.	./.	1/1:0,2:2:6.01:62,6,0	1/1:0,1:1:3.01:31,3,0
 chr20	36779424	.	G	A	128.76	.	AF=0.13;DP=196;Dels=0.00;FS=1.447;HRun=0;HaplotypeScore=4.5749;MQ=36.22;MQ0=0;MQRankSum=-0.814;QD=3.90;ReadPosRankSum=-0.570	GT:AD:DP:GQ:PL	0/0:49,1:52:63.68:0,64,969	0/0:17,0:17:30.05:0,30,320	0/0:93,0:94:99:0,216,2384	0/1:24,9:33:99:165,0,505
 chrX	17819377	.	T	C	7515.25	.	AF=1.00;DP=319;Dels=0.00;FS=0.000;HRun=1;HaplotypeScore=7.7850;MQ=36.33;MQ0=0;QD=23.56	GT:AD:DP:GQ:PL	1/1:0,125:126:99:2343,237,0	1/1:0,26:26:78.14:837,78,0	1/1:0,90:92:99:2640,244,0	1/1:0,74:75:99:1695,171,0
+
 ```
-##Source Code
-
-Main code is:  https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/vcfstripannot/VCFStripAnnotations.java
 
 
-##History
 
-* 2014: Creation
-* 2014-Feb: added option '*'
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues
+- Source Code: http://github.com/lindenb/jvarkit
+
+## License
+
+The project is licensed under the MIT license.
+
+## Citing
+
+Should you cite **vcfstripannot** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
+
+The current reference is:
+
+http://dx.doi.org/10.6084/m9.figshare.1425030
+
+> Lindenbaum, Pierre (2015): JVarkit: java-based utilities for Bioinformatics. figshare.
+> http://dx.doi.org/10.6084/m9.figshare.1425030
+
+

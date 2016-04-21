@@ -2,7 +2,7 @@
 
 ##Motivation
 
-Burden filter 2 - Fisher Case / Controls 
+Burden : MAF for Cases / Controls 
 
 ##Compilation
 
@@ -21,7 +21,7 @@ Burden filter 2 - Fisher Case / Controls
 ```bash
 $ git clone "https://github.com/lindenb/jvarkit.git"
 $ cd jvarkit
-$ make vcfburdenf2
+$ make vcfburdenmaf
 ```
 
 by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
@@ -30,7 +30,7 @@ by default, the libraries are not included in the jar file, so you shouldn't mov
 ```bash
 $ git clone "https://github.com/lindenb/jvarkit.git"
 $ cd jvarkit
-$ make vcfburdenf2 standalone=yes
+$ make vcfburdenmaf standalone=yes
 ```
 
 The required libraries will be downloaded and installed in the `dist` directory.
@@ -51,22 +51,19 @@ http.proxy.port=124567
 ##Synopsis
 
 ```bash
-$ java -jar dist/vcfburdenf2.jar  [options] (stdin|file.vcf|file.vcf.gz) 
+$ java -jar dist/vcfburdenmaf.jar  [options] (stdin|file.vcf|file.vcf.gz) 
 ```
 
 ## Options
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
-  * -cas|--cases  (VALUE) Path to a pedigree )containing the names of the CASES. A pedigree file is a text file containing the following columns: FAMILY-ID INDIVIDUAL-ID FATHER-ID(or 0) MOTHER-ID(or 0) SEX(1 male, 2 female, 0 unknown) PHENOTYPE (1 affected, 0 unaffected, 9 not available)
-  * -ctrl|--controls  (VALUE) Path to a pedigree containing the names of the CONTROLS. A pedigree file is a text file containing the following columns: FAMILY-ID INDIVIDUAL-ID FATHER-ID(or 0) MOTHER-ID(or 0) SEX(1 male, 2 female, 0 unknown) PHENOTYPE (1 affected, 0 unaffected, 9 not available)
   * -maxMAF|--maxMAF  (VALUE) if MAF of cases OR MAF of control is greater than maxMAF, the the FILTER Column is Filled  Default value : "0.05".
-  * -fisher|--minFisherPValue  (VALUE) if p-value fisher(case/control vs have alt/have not alt) lower than 'fisher' the the FILTER Column is Filled  Default value : "0.05".
   * -h|--help print help
   * -version|--version show version and exit
 
 
 ##Source Code
 
-Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/burden/VcfBurdenFilter2.java
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/burden/VcfBurdenMAF.java
 
 
 Variant in that VCF should have one and **only one** ALT allele. Use [https://github.com/lindenb/jvarkit/wiki/VcfMultiToOneAllele](https://github.com/lindenb/jvarkit/wiki/VcfMultiToOneAllele) if needed.
@@ -76,26 +73,25 @@ Variant in that VCF should have one and **only one** ALT allele. Use [https://gi
 
 #### INFO column
 
-  * **BurdenF2MAFCas** : MAF cases
-  * **BurdenF2MAFControls** : MAF controls
-  * **BurdenF1Fisher** : Fisher test
+  * **BurdenMAFCas** : MAF cases
+  * **BurdenMAFControls** : MAF controls
 
 
 
 
 #### FILTER column
 
-  * **BurdenF2MAFCas** : MAF for cases  doesn't meet  user's requirements
-  * **BurdenF2MAFControls** : MAF for controls  doesn't meet  user's requirements
-  * **BurdenF2MAFCaseOrControls** : MAF for controls or cases  doesn't meet  user's requirements
-  * **BurdenF1Fisher** :Fisher test doesn't meet  user's requirements
+  * **BurdenMAFCas** : MAF for cases  doesn't meet  user's requirements
+  * **BurdenMAFControls** : MAF for controls  doesn't meet  user's requirements
+  * **BurdenMAFCaseOrControls** : MAF for controls or cases  doesn't meet  user's requirements
 
 
 
 
 ### see also
 
-  * [VcfBurdenFilter3](VcfBurdenFilter3)
+  * [VcfBurdenFilterExac](VcfBurdenFilterExac)
+  * [VcfBurdenFisherH](VcfBurdenFisherH)
 
 
 
@@ -113,7 +109,7 @@ The project is licensed under the MIT license.
 
 ## Citing
 
-Should you cite **vcfburdenf2** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
+Should you cite **vcfburdenmaf** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
 
 The current reference is:
 

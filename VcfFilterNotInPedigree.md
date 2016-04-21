@@ -2,7 +2,7 @@
 
 ##Motivation
 
-Burden filter 3 - Exac
+Adds a FILTER NotInPedigree if the only not(homref) genotypes are not in a pedigree
 
 ##Compilation
 
@@ -21,7 +21,7 @@ Burden filter 3 - Exac
 ```bash
 $ git clone "https://github.com/lindenb/jvarkit.git"
 $ cd jvarkit
-$ make vcfburdenf3
+$ make vcffilternotinpedigree
 ```
 
 by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
@@ -30,7 +30,7 @@ by default, the libraries are not included in the jar file, so you shouldn't mov
 ```bash
 $ git clone "https://github.com/lindenb/jvarkit.git"
 $ cd jvarkit
-$ make vcfburdenf3 standalone=yes
+$ make vcffilternotinpedigree standalone=yes
 ```
 
 The required libraries will be downloaded and installed in the `dist` directory.
@@ -51,47 +51,27 @@ http.proxy.port=124567
 ##Synopsis
 
 ```bash
-$ java -jar dist/vcfburdenf3.jar  [options] (stdin|file.vcf|file.vcf.gz) 
+$ java -jar dist/vcffilternotinpedigree.jar  [options] (stdin|file.vcf|file.vcf.gz) 
 ```
 
 ## Options
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
-  * -exac|--exac  (VALUE) Path to Exac VCF file. At the time of writing, you'd better use a normalized version of Exac (see https://github.com/lindenb/jvarkit/wiki/VCFFixIndels )
-  * -d|--discardNotInExac if variant was not found in Exac, discard the variant (set the FILTER). Default: don't set the FILTER.  Default value : "false".
-  * -maxFreq|--maxFreq  (VALUE) set FILTER if max(exac frequency in any pop) is greater than this value)  Default value : "0.001".
-  * -pop|--population  (VALUE) comma separated populations in exac Default value : "AFR,AMR,EAS,FIN,NFE,SAS".
+  * -f|--filter  (VALUE) FILTER name. Will be set for variant where the only genotypes non-homref are NOT in the pedigree Default value : "NoGenotypeInPedigree".
+  * -r|--remove remove the variant instead of setting the FILTER Default value : "false".
   * -h|--help print help
   * -version|--version show version and exit
 
 
 ##Source Code
 
-Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/burden/VcfBurdenFilter3.java
-
-
-Variant in that VCF should have one and **only one** ALT allele. Use [https://github.com/lindenb/jvarkit/wiki/VcfMultiToOneAllele](https://github.com/lindenb/jvarkit/wiki/VcfMultiToOneAllele) if needed.
-
-
-### Output
-
-
-#### INFO column
-
-  * **FreqExac** : Exac frequency.
-  * **AC_*** and **AN_***: Transpose original population data from original Exac file
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/burden/VcfFilterNotInPedigree.java
 
 
 
 
-#### FILTER column
-
-  * **BurdenF3** : if FreqExac doesn't fit the criteria **maxFreq**
-
-
-
-### see also
-
-  * [VcfBurdenFilter2](VcfBurdenFilter2)
+```
+$ 
+```
 
 
 
@@ -107,7 +87,7 @@ The project is licensed under the MIT license.
 
 ## Citing
 
-Should you cite **vcfburdenf3** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
+Should you cite **vcffilternotinpedigree** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
 
 The current reference is:
 

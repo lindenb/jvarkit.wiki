@@ -1,28 +1,79 @@
+
+
 ##Motivation
 
-Finds restriction sites overlapping variants in a VCF file
+Finds restriction sites overlaping variants
 
-## Compilation
+##Compilation
 
-see also [[Compilation]].
+### Requirements / Dependencies
+
+* java 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
+* GNU Make > 3.81
+* curl/wget
+* git
+* apache ant is only required to compile htsjdk
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
+
+
+### Download and Compile
+
 ```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
 $ make vcfrebase
 ```
 
-##Options
-<table>
-<tr><th>Option</th><th>Description</th></tr>
-<tr><th>-h</th><td>get help (this screen)</td></tr>
-<tr><th>-v</th><td>print version and exit.</td></tr>
-<tr><th>-L (level)</th><td>log level. One of java.util.logging.Level .</td></tr>
-<tr><th>-R (file)</th><td> fasta sequence file indexed with picard. Required</td></tr>
-<tr><th>-E (name)</th><td>restrict to that enzyme. Can be called multiple times. Optional</td></tr>
-<tr><th>-w (float)</th><td>  min enzyme weight (e.g: A=1, N=0.0, S=0.5) default=5.0 . Optional</td></tr>
-</table>
+by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
 
-##Example
 
 ```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
+$ make vcfrebase standalone=yes
+```
+
+The required libraries will be downloaded and installed in the `dist` directory.
+
+### edit 'local.mk' (optional)
+
+The a file **local.mk** can be created edited to override/add some paths.
+
+For example it can be used to set the HTTP proxy:
+
+```
+http.proxy.host=your.host.com
+http.proxy.port=124567
+```
+
+
+
+##Synopsis
+
+```bash
+$ java -jar dist/vcfrebase.jar  [options] (stdin|file.vcf|file.vcf.gz) 
+```
+
+## Options
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -R|--REF  (FASTA) indexed Fasta sequence
+  * -E|--enzyme  (VALUE) restrict to that enzyme. Can be called multiple timesMultiple calls to this option should end with double hyphen : --
+  * -w|--enzyme  (VALUE) min enzyme weight (e.g: A=1, N=0.0, S=0.5) Default value : "5f".
+  * -h|--help print help
+  * -version|--version show version and exit
+
+
+##Source Code
+
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/vcfrebase/VcfRebase.java
+
+
+
+### Example
+
+
+```
+
 $  curl -s  "ftp://ftp.ncbi.nih.gov/snp/organisms/human_9606/VCF/00-All.vcf.gz" |\
    gunzip -c  |\
    java -jar dist/vcfrebase.jar -R  human_g1k_v37.fasta -w 8   |\
@@ -48,4 +99,30 @@ $  curl -s  "ftp://ftp.ncbi.nih.gov/snp/organisms/human_9606/VCF/00-All.vcf.gz" 
 1	839912	rs369394889	GGCC	G	.	.	ENZ=(NotI|GC^GGCCGC|GCggccGC|839910|+);OTHERKG;RS=369394889;RSPOS=839913;SAO=0;SSR=0;VC=DIV;VP=0x050000000001000002000200;WGT=1;dbSNPBuildID=138
 1	839933	rs146045242	C	T	.	.	CAF=[0.8852,0.1148];COMMON=1;ENZ=(NotI|GC^GGCCGC|GcGGCCGC|839932|+);KGPROD;KGPhase1;OTHERKG;RS=146045242;RSPOS=839933;SAO=0;SSR=0;VC=SNV;VP=0x050000000001100016000100;WGT=1;dbSNPBuildID=134
 1	840009	rs140080750	C	T	.	.	CAF=[0.9692,0.03076];COMMON=1;ENZ=(NotI|GC^GGCCGC|GcGGCCGC|840008|+);KGPROD;KGPhase1;OTHERKG;RS=140080750;RSPOS=840009;SAO=0;SSR=0;VC=SNV;VP=0x050000000001100016000100;WGT=1;dbSNPBuildID=134
+
 ```
+
+
+
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues
+- Source Code: http://github.com/lindenb/jvarkit
+
+## License
+
+The project is licensed under the MIT license.
+
+## Citing
+
+Should you cite **vcfrebase** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
+
+The current reference is:
+
+http://dx.doi.org/10.6084/m9.figshare.1425030
+
+> Lindenbaum, Pierre (2015): JVarkit: java-based utilities for Bioinformatics. figshare.
+> http://dx.doi.org/10.6084/m9.figshare.1425030
+
+

@@ -58,26 +58,22 @@ $ java -jar dist/vcfburdensplitter.jar  [options] (stdin|file.vcf|file.vcf.gz)
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
   * -maxRecordsInRam|--maxRecordsInRam  (NUMBER) When writing files that need to be sorted, this will specify the number of records stored in RAM before spilling to disk. Increasing this number reduces the number of file handles needed to sort a SAM/VCF/... file, and increases the amount of RAM needed. Default value : "500000".
   * -tmpdir|--tmpdir  (TMPDIR) Set temporary directory
-  * -cas|--cases  (VALUE) Path to a pedigree containing the names of the CASES. A pedigree file is a text file containing the following columns: FAMILY-ID INDIVIDUAL-ID FATHER-ID(or 0) MOTHER-ID(or 0) SEX(1 male, 2 female, 0 unknown) PHENOTYPE (1 affected, 0 unaffected, 9 not available)
-  * -ctrl|--controls  (VALUE) Path to a pedigree containing the names of the CONTROLS. A pedigree file is a text file containing the following columns: FAMILY-ID INDIVIDUAL-ID FATHER-ID(or 0) MOTHER-ID(or 0) SEX(1 male, 2 female, 0 unknown) PHENOTYPE (1 affected, 0 unaffected, 9 not available)
   * -zipdir|--zipdir  (VALUE) Base zip entry Default value : "burden".
   * -ls|--listsplitters List available splitters and exit Default value : "false".
   * -sp|--splitterName  (VALUE) Splitter Name Default value : "vepso".
   * -if|--ignorefilter accept variants having a FILTER column. Default is ignore variants with a FILTER column Default value : "false".
   * -gh|--galaxyhtml  (VALUE) When used with galaxy, the files will be expanded in that path.  Default value : "".
-  * -vepFeature|--vepFeature Ignore VEP 'FEATURE' (transcript) Default value : "false".
-  * -vepHgnc|--vepHgnc Ignore VEP 'HGNC' Default value : "false".
-  * -vepEnsg|--vepEnsg Ignore VEP 'ENSG' Default value : "false".
-  * -vepEnst|--vepEnst Ignore VEP 'FEATURE' starting with 'ENST' Default value : "false".
-  * -vepEnsp|--vepEnsp Ignore VEP 'ENSP' Default value : "false".
-  * -vepSymbol|--vepSymbol Ignore VEP 'SYMBOL' Default value : "false".
-  * -vepRefSeq|--vepRefSeq Ignore VEP 'SYMBOL'= XM_ or NM_ Default value : "false".
-  * -all_nm|--all_nm Ignore grouping by ALL_NM : gene not empty and transcript starting with NM_  Default value : "false".
-  * -all_refseq|--all_refseq Ignore grouping by ALL_REFSEQ: gene not empty and transcript NOT starting with ENST Default value : "false".
-  * -all_enst|--all_enst Ignore grouping by ALL_ENST: gene starting with ENST Default value : "false".
-  * -all_transcripts|--all_transcripts Ignore grouping by all transcript for a gene Default value : "false".
-  * -rpath|--rpath  (VALUE) Path to #Rstat (required for SKAT...) Default value : "/usr/bin/R".
-  * -noSkat|--noSkat Ignore SKAT test Default value : "false".
+  * -vepFeature|--vepFeature enable VEP 'FEATURE' (transcript) Default value : "false".
+  * -vepHgnc|--vepHgnc enable VEP 'HGNC' Default value : "false".
+  * -vepEnsg|--vepEnsg enable VEP 'ENSG' Default value : "false".
+  * -vepEnst|--vepEnst enable VEP 'FEATURE' starting with 'ENST' Default value : "false".
+  * -vepEnsp|--vepEnsp enable VEP 'ENSP' Default value : "false".
+  * -vepSymbol|--vepSymbol enable VEP 'SYMBOL' Default value : "false".
+  * -vepRefSeq|--vepRefSeq enable VEP 'SYMBOL'= XM_ or NM_ Default value : "false".
+  * -all_nm|--all_nm enable grouping by ALL_NM : gene not empty and transcript starting with NM_  Default value : "false".
+  * -all_refseq|--all_refseq enable grouping by ALL_REFSEQ: gene not empty and transcript NOT starting with ENST Default value : "false".
+  * -all_enst|--all_enst enable grouping by ALL_ENST: gene starting with ENST Default value : "false".
+  * -all_transcripts|--all_transcripts enable grouping by all transcript for a gene Default value : "false".
   * -h|--help print help
   * -version|--version show version and exit
 
