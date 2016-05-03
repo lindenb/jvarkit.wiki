@@ -54,9 +54,30 @@ http.proxy.port=124567
 $ java -jar dist/vcftail.jar  [options] (stdin|file.vcf|file.vcf.gz) 
 ```
 
+## VCF Concatenation
+
+This tool supports concatenated VCF on input.
+For each VCf on input, a VCF will be printed in the output.
+If there is more than one VCF on input, the output will be **NOT** a valid VCF but a file containing concatenated VCFs.
+
+
+```bash
+$ gunzip -c f1.vcf.gz f2.vcf.gz f3.vcf.gz |\
+	java -jar dist/vcftail.jar > out_3_vcfs.txt
+```
+
+If the filename is defined and ends with '.zip': each output VCF will be stored into one zip entry.
+
+```bash
+$ gunzip -c f1.vcf.gz f2.vcf.gz f3.vcf.gz |\
+	java -jar dist/vcftail.jar -o result.zip
+```
+
+
 ## Options
-  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. This tool supports concatenated VCF on input. For each VCf on input, a VCF will be printed in the output. If the filename is defined and ends with 'zip'. Each output VCF will be stored into one zip entry.
   * -n|--count  (VALUE) number of variants to be printed Default value : "10".
+  * -c|--cat supports a stream of concatenated VCF (cat *.vcf | vcftail ) Default value : "false".
   * -h|--help print help
   * -version|--version show version and exit
 
@@ -101,7 +122,7 @@ The project is licensed under the MIT license.
 
 ## Citing
 
-Should you cite **vcftail** ? https://github.com/mr-c/shouldacite/blob/master/decision-tree.md
+Should you cite **vcftail** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
 
 The current reference is:
 

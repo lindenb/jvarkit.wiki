@@ -53,12 +53,10 @@ http.proxy.port=124567
 ```bash
 $ java -jar dist/vcfburdensplitter.jar  [options] (stdin|file.vcf|file.vcf.gz) 
 ```
-
 ## Options
-  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -maxRecordsInRam|--maxRecordsInRam  (NUMBER) When writing files that need to be sorted, this will specify the number of records stored in RAM before spilling to disk. Increasing this number reduces the number of file handles needed to sort a SAM/VCF/... file, and increases the amount of RAM needed. Default value : "500000".
   * -tmpdir|--tmpdir  (TMPDIR) Set temporary directory
-  * -zipdir|--zipdir  (VALUE) Base zip entry Default value : "burden".
   * -ls|--listsplitters List available splitters and exit Default value : "false".
   * -sp|--splitterName  (VALUE) Splitter Name Default value : "vepso".
   * -if|--ignorefilter accept variants having a FILTER column. Default is ignore variants with a FILTER column Default value : "false".
@@ -83,60 +81,11 @@ $ java -jar dist/vcfburdensplitter.jar  [options] (stdin|file.vcf|file.vcf.gz)
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/burden/VcfBurdenSplitter.java
 
 
-This tools reads a VCF  (it should be annotated with VEP) and split data into genomic area of interest (géne, transcripts...).
+
+### Description
+This tools reads a VCF  (it should be sorted on chrom/POS and annotated with Ensembl Variation Predictor) and split data into genomic area of interest (géne, transcripts...).
 For each area, a small VCF is produced and a Fished test is computed.
-The final output is a zip file containing the VCFs as well as a summary file 'fisher.bed' 
-
-
-```
-$ unzip -t out.zip
-Archive:  jeter.zip
-    testing: burden/ENSG_1_ENSG00000007400.vcf   OK
-    testing: burden/ENSG_1_ENSG00000038912.vcf   OK
-    testing: burden/ENSG_1_ENSG00000050460.vcf   OK
-    testing: burden/ENSG_1_ENSG00000097360.vcf   OK
-
-    (...)
-    testing: burden/fisher.bed        OK
-
-```
-
-
-
-#### Fisher.bed file
-
-
-```
-$ unzip jeter.zip burden/fisher.bed
-Archive:  out.zip
-  inflating: burden/fisher.bed       
-
-$ more burden/fisher.bed 
-#chrom  start   end key Fisher  Count_Variants  Count_non_filtered_Variants
-12  7156291    71690259    ENSG_10_105    0.7855502803319143  15  14
-12  1280   1292668   ENSG_10_173    0.47257890414433446 33  31
-12  9506    9524944    ENSG_10_26   0.5642965529949753  64  61
-12  7583    75845    ENSG_10_74   0.6112264683630495  25  25
-12  75830    7587    ENSG_10_ENSG03 0.6112264683630495  25  25
-12  9506    952194    ENSG_10_ENSG19 0.6144896143655698  67  62
-12  1287   12968   ENSG_10_ENSG760 0.47257890414433446 33  31
-12  715    71031    ENSG_10_ENSG67 1.0 17  16
-13  74    7469    ENSG_11_108   0.42098345305788265 3   3
-13  101   1035   ENSG_11_25  0.3999191285392515  10  9
-(...)
-
-```
-
-
-In the VCF file, I added the Fisher value into the field: 'VCFBurdenSplitFisher':
-
-```
-
-(...)
-##VCFBurdenSplitFisher=0.013575884259900603
-(...)
-
-```
+The final output is a set of concatenated VCF files. You could insert in a database using VcfDerby01
 
 
 

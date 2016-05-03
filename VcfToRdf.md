@@ -56,6 +56,10 @@ $ java -jar dist/vcf2rdf.jar  [options] (stdin|file)
 
 ## Options
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -a|--alleles print ALT alleles Default value : "false".
+  * -f|--filters print FILTERs Default value : "false".
+  * -vep|--vep print VEP informations Default value : "false".
+  * -g|--genotypes print Genotypes informations Default value : "false".
   * -h|--help print help
   * -version|--version show version and exit
 

@@ -56,7 +56,8 @@ $ java -jar dist/vcfderby01.jar  [options] (stdin|file)
 ## Options
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -d|--derby  (VALUE) REQUIRED. path to Derby database storage directory. Default value : "".
-  * -a|--action  (VALUE) REQUIRED. action to perform. 'read': read a zip or a concatenated stream of vcf files and insert it into a derby database. 'list': list the available vcf. 'dump' dump one or more VCF. 'dumpall' dump all VCFs. Default value : "".
+  * -a|--action  (VALUE) REQUIRED. action to perform. 'read': read a zip or a concatenated stream of vcf files and insert it into a derby database. 'list': list the available vcf. 'dump' dump one or more VCF. 'dumpall' dump all VCFs. 'delete' : delete one or more VCF by ID Default value : "".
+  * -t|--title  (TITLE) Try to find ##(TITLE)=abcdefghijk in the VCF header and use it as the name of the inserted VCF file Default value : "".
   * -h|--help print help
   * -version|--version show version and exit
 
@@ -66,28 +67,32 @@ $ java -jar dist/vcfderby01.jar  [options] (stdin|file)
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/burden/VcfDerby01.java
 
 
-Input VCF
+
+### Input VCF
 The tool is optimized for storing very similar VCF files into an apache derby database , for example a big VCF file which would have been splitted into one VCF per transcript.
 
-Schema
+
+### Schema
 At the time of writing this document, the current schema is:
 
 ```
 
-CREATE TABLE ROWCONTENT(ID INTEGER NOT NULL GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1) PRIMARY KEY,MD5SUM CHAR(32) UNIQUE,CONTENT CLOB,CONTIG VARCHAR(20),START INT,STOP INT,ALLELE_REF VARCHAR(50));
+CREATE TABLE ROWCONTENT(ID INTEGER NOT NULL GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1) PRIMARY KEY,MD5SUM CHAR(32) UNIQUE,CONTENT CLOB,CONTIG VARCHAR(20),FILTERED SMALLINT NOT NULL,START INT,STOP INT,ALLELE_REF VARCHAR(50));
 CREATE TABLE VCF(ID INTEGER NOT NULL GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1) PRIMARY KEY,NAME VARCHAR(255));
 CREATE TABLE VCFROW(ID INTEGER NOT NULL GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1) PRIMARY KEY,VCF_ID INTEGER CONSTRAINT row2vcf REFERENCES VCF,ROW_ID INTEGER CONSTRAINT row2content REFERENCES ROWCONTENT);
 
 ```
 
 The database is created the first time the database is created. It can be a slow process.
+Whole VCF lines are stored in a CBLOB.
 The embedded database is local and can be removed by a simple 
 ```
 rm -rf database.db 
 ```
 
 
-Inserting VCFs into the database
+
+### Inserting VCFs into the database
 Inserting one VCF:
 
 ```
@@ -121,7 +126,8 @@ $ gunzip -c input2.vcf.gz input2.vcf.gz input2.vcf.gz input2.vcf.gz | java -jar 
 ```
 
 
-Listing the available VCFs
+
+### Listing the available VCFs
 
 ```
 $ java -jar dist/vcfderby01.jar -d database.db -a list
@@ -138,7 +144,8 @@ $ java -jar dist/vcfderby01.jar -d database.db -a list
 ```
 
 
-Export one or more VCFs by ID
+
+### Export one or more VCFs by ID
 if more that one ID is given, the output is a stream of concatenated VCF.
 
 ```
@@ -163,7 +170,8 @@ No errors detected in compressed data of out.zip.
 
 ```
 
-Dumping all VCFs
+
+### Dumping all VCFs
 In a zip:
 
 ```
@@ -200,7 +208,19 @@ $ java -jar dist/vcfderby01.jar -d database.db -a dumpall|\
 ```
 
 
-Accessing the database using ij
+
+### Delete some VCFs by ID
+
+```
+$ java -jar dist/vcfderby01.jar -d database.db -a delete 1 8 10 
+```
+
+
+
+### Dumping all VCFs
+
+
+### Accessing the database using ij
 **ij** is an interactive SQL scripting tool that comes with Derby.
 The libraries for **ij** is available in [http://mvnrepository.com/artifact/org.apache.derby/derbytools](http://mvnrepository.com/artifact/org.apache.derby/derbytools) or you can use something like:
 

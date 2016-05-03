@@ -53,9 +53,8 @@ http.proxy.port=124567
 ```bash
 $ java -jar dist/vcfburdenfisherh.jar  [options] (stdin|file.vcf|file.vcf.gz) 
 ```
-
 ## Options
-  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -fisher|--minFisherPValue  (VALUE) if p-value fisher(case/control vs have alt/have not alt) lower than 'fisher' the FILTER Column is Filled  Default value : "0.05".
   * -h|--help print help
   * -version|--version show version and exit

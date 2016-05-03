@@ -53,9 +53,8 @@ http.proxy.port=124567
 ```bash
 $ java -jar dist/vcfburdenmaf.jar  [options] (stdin|file.vcf|file.vcf.gz) 
 ```
-
 ## Options
-  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -maxMAF|--maxMAF  (VALUE) if MAF of cases OR MAF of control is greater than maxMAF, the the FILTER Column is Filled  Default value : "0.05".
   * -h|--help print help
   * -version|--version show version and exit

@@ -53,9 +53,8 @@ http.proxy.port=124567
 ```bash
 $ java -jar dist/vcfburdenrscriptv.jar  [options] (stdin|file.vcf|file.vcf.gz) 
 ```
-
 ## Options
-  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -if|--ignorefilter accept variants having a FILTER column. Default is ignore variants with a FILTER column Default value : "false".
   * -h|--help print help
   * -version|--version show version and exit

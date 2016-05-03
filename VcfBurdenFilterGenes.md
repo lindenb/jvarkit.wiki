@@ -53,9 +53,8 @@ http.proxy.port=124567
 ```bash
 $ java -jar dist/vcfburdenfiltergenes.jar  [options] (stdin|file.vcf|file.vcf.gz) 
 ```
-
 ## Options
-  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -g|--genes  (VALUE) Gene file: one name per line
   * -filter|--filter  (VALUE) If empty: remove the variants from the VCF. If not empty, add a token in the column filter. Default value : "".
   * -h|--help print help

@@ -54,10 +54,32 @@ http.proxy.port=124567
 $ java -jar dist/vcffilternotinpedigree.jar  [options] (stdin|file.vcf|file.vcf.gz) 
 ```
 
+## VCF Concatenation
+
+This tool supports concatenated VCF on input.
+For each VCf on input, a VCF will be printed in the output.
+If there is more than one VCF on input, the output will be **NOT** a valid VCF but a file containing concatenated VCFs.
+
+
+```bash
+$ gunzip -c f1.vcf.gz f2.vcf.gz f3.vcf.gz |\
+	java -jar dist/vcffilternotinpedigree.jar > out_3_vcfs.txt
+```
+
+If the filename is defined and ends with '.zip': each output VCF will be stored into one zip entry.
+
+```bash
+$ gunzip -c f1.vcf.gz f2.vcf.gz f3.vcf.gz |\
+	java -jar dist/vcffilternotinpedigree.jar -o result.zip
+```
+
+
 ## Options
-  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. This tool supports concatenated VCF on input. For each VCf on input, a VCF will be printed in the output. If the filename is defined and ends with 'zip'. Each output VCF will be stored into one zip entry.
   * -f|--filter  (VALUE) FILTER name. Will be set for variant where the only genotypes non-homref are NOT in the pedigree Default value : "NoGenotypeInPedigree".
   * -r|--remove remove the variant instead of setting the FILTER Default value : "false".
+  * -s|--singleton  (VALUE) Variant is flagged/FILTERed as SingletonAlt if the ALT if found in less or equal times 'singleton-times' in the genotypes Default value : "1".
+  * -sf|--sfilter  (VALUE) FILTER name for option singleton Default value : "SingletonAlt".
   * -h|--help print help
   * -version|--version show version and exit
 

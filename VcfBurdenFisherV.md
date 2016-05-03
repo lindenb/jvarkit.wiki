@@ -2,7 +2,7 @@
 
 ##Motivation
 
-Fisher Case / Controls per VCF
+Fisher Case / Controls per Variant (Vertical)
 
 ##Compilation
 
@@ -54,8 +54,28 @@ http.proxy.port=124567
 $ java -jar dist/vcfburdenfisherv.jar  [options] (stdin|file.vcf|file.vcf.gz) 
 ```
 
+## VCF Concatenation
+
+This tool supports concatenated VCF on input.
+For each VCf on input, a VCF will be printed in the output.
+If there is more than one VCF on input, the output will be **NOT** a valid VCF but a file containing concatenated VCFs.
+
+
+```bash
+$ gunzip -c f1.vcf.gz f2.vcf.gz f3.vcf.gz |\
+	java -jar dist/vcfburdenfisherv.jar > out_3_vcfs.txt
+```
+
+If the filename is defined and ends with '.zip': each output VCF will be stored into one zip entry.
+
+```bash
+$ gunzip -c f1.vcf.gz f2.vcf.gz f3.vcf.gz |\
+	java -jar dist/vcfburdenfisherv.jar -o result.zip
+```
+
+
 ## Options
-  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. This tool supports concatenated VCF on input. For each VCf on input, a VCF will be printed in the output. If the filename is defined and ends with 'zip'. Each output VCF will be stored into one zip entry.
   * -tmpdir|--tmpdir  (TMPDIR) Set temporary directory
   * -if|--ignorefilter accept variants having a FILTER column. Default is ignore variants with a FILTER column Default value : "false".
   * -h|--help print help

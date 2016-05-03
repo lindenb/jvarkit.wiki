@@ -53,9 +53,8 @@ http.proxy.port=124567
 ```bash
 $ java -jar dist/vcfburdenexac.jar  [options] (stdin|file.vcf|file.vcf.gz) 
 ```
-
 ## Options
-  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -exac|--exac  (VALUE) Path to Exac VCF file. At the time of writing, you'd better use a normalized version of Exac (see https://github.com/lindenb/jvarkit/wiki/VCFFixIndels )
   * -d|--discardNotInExac if variant was not found in Exac, discard the variant (set the FILTER). Default: don't set the FILTER.  Default value : "false".
   * -maxFreq|--maxFreq  (VALUE) set FILTER if max(exac frequency in any pop) is greater than this value)  Default value : "0.001".

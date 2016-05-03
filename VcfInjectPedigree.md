@@ -54,8 +54,28 @@ http.proxy.port=124567
 $ java -jar dist/vcfinjectpedigree.jar  [options] (stdin|file.vcf|file.vcf.gz) 
 ```
 
+## VCF Concatenation
+
+This tool supports concatenated VCF on input.
+For each VCf on input, a VCF will be printed in the output.
+If there is more than one VCF on input, the output will be **NOT** a valid VCF but a file containing concatenated VCFs.
+
+
+```bash
+$ gunzip -c f1.vcf.gz f2.vcf.gz f3.vcf.gz |\
+	java -jar dist/vcfinjectpedigree.jar > out_3_vcfs.txt
+```
+
+If the filename is defined and ends with '.zip': each output VCF will be stored into one zip entry.
+
+```bash
+$ gunzip -c f1.vcf.gz f2.vcf.gz f3.vcf.gz |\
+	java -jar dist/vcfinjectpedigree.jar -o result.zip
+```
+
+
 ## Options
-  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. This tool supports concatenated VCF on input. For each VCf on input, a VCF will be printed in the output. If the filename is defined and ends with 'zip'. Each output VCF will be stored into one zip entry.
   * -p|--pedigree  (PEDIGREE) Path to a pedigree file. A pedigree file is a text file containing the following columns: FAMILY-ID INDIVIDUAL-ID FATHER-ID(or 0) MOTHER-ID(or 0) SEX(1 male, 2 female, 0 unknown) PHENOTYPE (1 affected, 0 unaffected, 9 not available)
   * -clean|--clean Remove all previous data about pedigree in the VCF header before adding the new one. Default value : "false".
   * -imih|--ignoreMissingInHeader Ignore errors if a sample is declared in the pedigree but is missing in the VCF header Default value : "false".
