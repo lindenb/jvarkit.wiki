@@ -46,19 +46,19 @@ http.proxy.host=your.host.com
 http.proxy.port=124567
 ```
 
+
+
 ##Synopsis
 
 ```bash
 $ java -jar dist/pubmeddump.jar  [options] (stdin|file) 
 ```
-
 ## Options
-  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -http_proxy|--http_proxy  (HOST:PORT) set the http and the https proxy ( HOST:PORT ) 
   * -e|--email  (VALUE) optional user email
   * -h|--help print help
   * -version|--version show version and exit
-
 
 
 ##Source Code
@@ -113,6 +113,10 @@ $  java -jar dist/pubmeddump.jar "Lindenbaum P" | grep ArticleTitle
 The project is licensed under the MIT license.
 
 ## Citing
+
+Should you cite **pubmeddump** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
+
+The current reference is:
 
 http://dx.doi.org/10.6084/m9.figshare.1425030
 
