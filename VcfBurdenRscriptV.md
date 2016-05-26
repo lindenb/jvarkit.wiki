@@ -2,7 +2,7 @@
 
 ##Motivation
 
-Prepare R Script from VCF file.
+Prepare R Script from a stream of VCF files.
 
 ##Compilation
 
@@ -56,6 +56,8 @@ $ java -jar dist/vcfburdenrscriptv.jar  [options] (stdin|file.vcf|file.vcf.gz)
 ## Options
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -if|--ignorefilter accept variants having a FILTER column. Default is ignore variants with a FILTER column Default value : "false".
+  * -f|--function  (VALUE) User defined R function to be called after each VCF Default value : "".
+  * -t|--title  (TITLE) Try to find ##(TITLE)=abcdefghijk in the VCF header and use it as the name of the VCF chunk Default value : "".
   * -h|--help print help
   * -version|--version show version and exit
 

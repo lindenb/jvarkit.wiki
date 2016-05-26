@@ -78,7 +78,7 @@ $ gunzip -c f1.vcf.gz f2.vcf.gz f3.vcf.gz |\
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. This tool supports concatenated VCF on input. For each VCf on input, a VCF will be printed in the output. If the filename is defined and ends with 'zip'. Each output VCF will be stored into one zip entry.
   * -f|--filter  (VALUE) FILTER name. Will be set for variant where the only genotypes non-homref are NOT in the pedigree Default value : "NoGenotypeInPedigree".
   * -r|--remove remove the variant instead of setting the FILTER Default value : "false".
-  * -s|--singleton  (VALUE) Variant is flagged/FILTERed as SingletonAlt if the ALT if found in less or equal times 'singleton-times' in the genotypes Default value : "1".
+  * -s|--singleton  (VALUE) Variant is flagged/FILTERed as SingletonAlt if the ALT if found in less or equal times 'singleton-times' in the genotypes. -1:ignore Default value : "1".
   * -sf|--sfilter  (VALUE) FILTER name for option singleton Default value : "SingletonAlt".
   * -h|--help print help
   * -version|--version show version and exit
