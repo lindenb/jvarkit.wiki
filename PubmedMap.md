@@ -2,7 +2,7 @@
 
 ##Motivation
 
-Use Pubmed Author's Affiliation to map the authors  
+Use Pubmed Author's Affiliation to map the authors . 
 
 ##Compilation
 
@@ -66,7 +66,7 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 
 
 ### Motivation
-use the Affiliation field in XML pubmed and try to insert some attributes describing the location.
+use the Affiliation field in XML pubmed and try to insert some XML attributes describing the location.
 
 
 ### Example

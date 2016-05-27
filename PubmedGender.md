@@ -67,6 +67,8 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 
 
 ### Building the database
+
+```
 $ wget -O jeter.zip "https://www.ssa.gov/oact/babynames/names.zip"
 $ unzip -t jeter.zip | tail
     testing: yob2009.txt              OK
@@ -81,10 +83,70 @@ $ unzip -t jeter.zip | tail
 No errors detected in compressed data of jeter.zip.
 $ unzip -p jeter.zip yob2015.txt > database.csv
 
+```
+
 
 
 ### Example
 
+```
+$ java -jar dist/pubmeddump.jar "Lindenbaum[Author] Nantes" 2> /dev/null  | java -jar dist/pubmedgender.jar  -d jeter.csv 2> /dev/null | grep Lindenbaum -A 2 -B 1
+                <Author ValidYN="Y" male="169">
+                    <LastName>Lindenbaum</LastName>
+                    <ForeName>Pierre</ForeName>
+                    <Initials>P</Initials>
+--
+                <Author ValidYN="Y" male="169">
+                    <LastName>Lindenbaum</LastName>
+                    <ForeName>Pierre</ForeName>
+                    <Initials>P</Initials>
+--
+                <Author ValidYN="Y" male="169">
+                    <LastName>Lindenbaum</LastName>
+                    <ForeName>Pierre</ForeName>
+                    <Initials>P</Initials>
+--
+                <Author ValidYN="Y" male="169">
+                    <LastName>Lindenbaum</LastName>
+                    <ForeName>Pierre</ForeName>
+                    <Initials>P</Initials>
+--
+                <Author ValidYN="Y" male="169">
+                    <LastName>Lindenbaum</LastName>
+                    <ForeName>Pierre</ForeName>
+                    <Initials>P</Initials>
+--
+                <Author ValidYN="Y" male="169">
+                    <LastName>Lindenbaum</LastName>
+                    <ForeName>Pierre</ForeName>
+                    <Initials>P</Initials>
+--
+                <Author ValidYN="Y" male="169">
+                    <LastName>Lindenbaum</LastName>
+                    <ForeName>Pierre</ForeName>
+                    <Initials>P</Initials>
+--
+                <Author ValidYN="Y" male="169">
+                    <LastName>Lindenbaum</LastName>
+                    <ForeName>Pierre</ForeName>
+                    <Initials>P</Initials>
+--
+                <Author ValidYN="Y" male="169">
+                    <LastName>Lindenbaum</LastName>
+                    <ForeName>Pierre</ForeName>
+                    <Initials>P</Initials>
+--
+                <Author ValidYN="Y" male="169">
+                    <LastName>Lindenbaum</LastName>
+                    <ForeName>Pierre</ForeName>
+                    <Initials>P</Initials>
+--
+                <Author ValidYN="Y" male="169">
+                    <LastName>Lindenbaum</LastName>
+                    <ForeName>Pierre</ForeName>
+                    <Initials>P</Initials>
+
+```
 
 
 ### See also
