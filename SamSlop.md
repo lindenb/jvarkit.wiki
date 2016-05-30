@@ -1,36 +1,77 @@
+
+
 ##Motivation
 
 extends sam by 'x' bases
 
 ##Compilation
 
-See also [[Compilation]].
+### Requirements / Dependencies
+
+Since 2016-05-30 the compilation of the "Java API for high-throughput sequencing data (HTS) formats" (htsjdk) library requires gradle http://gradle.org
+
+* java compiler SDK 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
+* GNU Make > 3.81
+* curl/wget
+* git
+* gradle http://gradle.org is only required to compile the "Java API for high-throughput sequencing data (HTS) formats" (htsjdk)
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
+
+
+### Download and Compile
 
 ```bash
-$  make samslop
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
+$ make samslop
 ```
+
+by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
+
+
+```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
+$ make samslop standalone=yes
+```
+
+The required libraries will be downloaded and installed in the `dist` directory.
+
+### edit 'local.mk' (optional)
+
+The a file **local.mk** can be created edited to override/add some definitions.
+
+For example it can be used to set the HTTP proxy:
+
+```
+http.proxy.host=your.host.com
+http.proxy.port=124567
+```
+
+to set the gradle user home ( https://docs.gradle.org/current/userguide/build_environment.html#sec:gradle_properties_and_system_properties )
+
+```
+gradle.user.home=/dir1/dir2/gradle_user_home
+```
+
+
 
 ##Synopsis
 
+```bash
+$ java -jar dist/samslop.jar  [options] (stdin|file.bam|file.sam) 
 ```
-$ java -jar dist/samslop.jar  [options ] (stdin|file) 
-```
-
 ## Options
-
-    -c,--rmClip                         remove clipped bases. default: false
-    -formatout,--formatout <FORMAT>     output format : sam or bam.  if stdout
-                                        is used. default: sam
-    -h,--help                           show help (this screen)
-    -m,--extend5 <BASES>                num bases to extends on 5'. default: 0
-    -M,--extend3 <BASES>                num bases to extends on 3'. default: 0
-    -o,--output <OUTPUT-FILE>           Output file. Default:stdout
-    -q,--defaultQual <QUAL>             default base quality (one letter).
-                                        default: #
-    -r,--REF <faidx>                    indexed Fasta sequence
-    -version,--version                  show version and exit
-
-
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
+  * -formatout|--formatout  (FORMAT) output format : sam or bam.  if stdout is used Default value : "sam".
+  * -bam_compression_level|--bam_compression_level  (LEVEL) BAM Compression level (0-9) Default value : "9".
+  * -r|--REF  (FASTA) indexed Fasta sequence
+  * -m|--extend5  (BASES) num bases to extends on 5' Default value : "0".
+  * -M|--extend3  (BASES) num bases to extends on 3' Default value : "0".
+  * -q|--defaultQual  (QUAL) default base quality (one letter) Default value : "#".
+  * -c|--rmClip remove clipped bases Default value : "false".
+  * -h|--help print help
+  * -version|--version show version and exit
 
 
 ##Source Code
@@ -41,8 +82,10 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 
 ### Example
 
-```bash
-$  java -jar dist/samslop.jar -m 20 -M 10 -r ~/src/gatk-ui/testdata/ref.fa  ~/src/gatk-ui/testdata/S1.bam
+```
+
+$ java -jar dist/samslop.jar -m 20 -M 10 -r ~/src/gatk-ui/testdata/ref.fa  ~/src/gatk-ui/testdata/S1.bam
+ 
 @HD     VN:1.5  GO:none SO:unsorted
 @SQ     SN:rotavirus    LN:1074
 @RG     ID:S1   SM:S1
@@ -67,19 +110,27 @@ rotavirus_2_478_5:0:0_5:0:0_35c 163     rotavirus       1       60      4M      
 ```
 
 
+
+
+
 ## Contribute
 
 - Issue Tracker: http://github.com/lindenb/jvarkit/issues
 - Source Code: http://github.com/lindenb/jvarkit
 
-##History
-
-* 2016 : Creation
-
 ## License
 
 The project is licensed under the MIT license.
 
+## Citing
 
+Should you cite **samslop** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
+
+The current reference is:
+
+http://dx.doi.org/10.6084/m9.figshare.1425030
+
+> Lindenbaum, Pierre (2015): JVarkit: java-based utilities for Bioinformatics. figshare.
+> http://dx.doi.org/10.6084/m9.figshare.1425030
 
 

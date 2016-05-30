@@ -8,11 +8,13 @@ Mapping a mutation on a protein back to the genome.
 
 ### Requirements / Dependencies
 
-* java 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
+Since 2016-05-30 the compilation of the "Java API for high-throughput sequencing data (HTS) formats" (htsjdk) library requires gradle http://gradle.org
+
+* java compiler SDK 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
 * GNU Make > 3.81
 * curl/wget
 * git
-* apache ant is only required to compile htsjdk
+* gradle http://gradle.org is only required to compile the "Java API for high-throughput sequencing data (HTS) formats" (htsjdk)
 * xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
 
 
@@ -37,7 +39,7 @@ The required libraries will be downloaded and installed in the `dist` directory.
 
 ### edit 'local.mk' (optional)
 
-The a file **local.mk** can be created edited to override/add some paths.
+The a file **local.mk** can be created edited to override/add some definitions.
 
 For example it can be used to set the HTTP proxy:
 
@@ -46,14 +48,21 @@ http.proxy.host=your.host.com
 http.proxy.port=124567
 ```
 
+to set the gradle user home ( https://docs.gradle.org/current/userguide/build_environment.html#sec:gradle_properties_and_system_properties )
+
+```
+gradle.user.home=/dir1/dir2/gradle_user_home
+```
+
+
+
 ##Synopsis
 
 ```bash
 $ java -jar dist/backlocate.jar  [options] (stdin|file) 
 ```
-
 ## Options
-  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -http_proxy|--http_proxy  (HOST:PORT) set the http and the https proxy ( HOST:PORT ) 
   * -R|--REF  (FASTA) indexed Fasta sequence
   * -p|--printSeq print mRNA & protein sequences Default value : "false".
@@ -61,7 +70,6 @@ $ java -jar dist/backlocate.jar  [options] (stdin|file)
   * -x|--kgxref  (FILE-OR-URL) UCSC kgXRef URI Default value : "http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/kgXref.txt.gz".
   * -h|--help print help
   * -version|--version show version and exit
-
 
 
 ##Source Code
@@ -141,6 +149,10 @@ NOTCH2	P	1090	M	uc001eil.3	NEGATIVE	P	3269	CCA	A	chr1	120480546	Exon 20
 The project is licensed under the MIT license.
 
 ## Citing
+
+Should you cite **backlocate** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
+
+The current reference is:
 
 http://dx.doi.org/10.6084/m9.figshare.1425030
 
