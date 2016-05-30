@@ -1,39 +1,80 @@
+
+
 ##Motivation
 
-Coverage statistics for a BED file. It uses the Cigar string instead of the start/end to compute the coverage
- 
-## Compilation
+ Coverage statistics for a BED file.
 
-See also [[Compilation]].
+##Compilation
+
+### Requirements / Dependencies
+
+* java 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
+* GNU Make > 3.81
+* curl/wget
+* git
+* apache ant is only required to compile htsjdk
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
+
+
+### Download and Compile
 
 ```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
 $ make bamstats04
 ```
-##Options
 
-The standard options for picard :http://picard.sourceforge.net/command-line-overview.shtml like "VALIDATION_STRINGENCY".
+by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
 
-<table>
-<tr><th>Option</th><th>Description</th></tr>
-<tr><td>IN=File</td><td>BAM file to process.  Required. </td></tr>
-<tr><td>BEDILE=File</td><td>BED File.  Required. </td></tr>
-<tr><td>NO_DUP=Boolean</td><td>discard duplicates  Default value: true. This option can be set to 'null' to clear the default value. Possible values: {true, false} </td></tr>
-<tr><td>NO_ORPHAN=Boolean</td><td>discard not properly paired  Default value: true. This option can be set to 'null' to clear the default value. Possible values: {true, false} </td></tr>
-<tr><td>NO_VENDOR=Boolean</td><td>discard failing Vendor Quality  Default value: true. This option can be set to 'null' to clear the default value. Possible values: {true, false} </td></tr>
-<tr><td>MMQ=Integer</td><td>min mapping quality  Default value: 0. This option can be set to 'null' to clear the default value. </td></tr>
-<tr><td>MIN_COVERAGE=Integer</td><td>min coverage to say the position is not covered  Default value: 0. This option can be set to 'null' to clear the default value. </td></tr>
-</table>
-
-## Source code:
-
-https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/bamstats04/BamStats04.java
-
-##Example:
 
 ```bash
+$ git clone "https://github.com/lindenb/jvarkit.git"
+$ cd jvarkit
+$ make bamstats04 standalone=yes
+```
+
+The required libraries will be downloaded and installed in the `dist` directory.
+
+### edit 'local.mk' (optional)
+
+The a file **local.mk** can be created edited to override/add some paths.
+
+For example it can be used to set the HTTP proxy:
+
+```
+http.proxy.host=your.host.com
+http.proxy.port=124567
+```
+
+
+
+##Synopsis
+
+```bash
+$ java -jar dist/bamstats04.jar  [options] (stdin|file.bam|file.sam) 
+```
+## Options
+  * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
+  * -cov|--cov  (COV) min coverage to say the position is not covered Default value : "0".
+  * -mmq|--mmq  (MAPQ) min mapping quality Default value : "0".
+  * -keeporphan|--keeporphan if defined and true: Ignore no properly aligned pairs. Default value : "false".
+  * -B|--bed  (FILE.BED) Bed File. Required
+  * -h|--help print help
+  * -version|--version show version and exit
+
+
+##Source Code
+
+Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/bamstats04/BamStats04.java
+
+
+
+### Example
+
+```
 $ java -jar dist/bamstats04.jar \
-	BED=data.bed \
-	I=f.bam
+	-B data.bed \
+	f.bam
 #chrom	start	end	length	mincov	maxcov	mean	nocoveragepb	percentcovered
 1	429665	429785	120	42	105	72.36666666666666	0	100
 1	430108	430144	36	9	9	9.0	0	100
@@ -45,3 +86,28 @@ $ java -jar dist/bamstats04.jar \
 1	787283	787406	123	212	489	333.9756097560976	0	100
 1	789740	789877	137	245	688	528.6715328467153	0	1
 ```
+
+
+
+
+## Contribute
+
+- Issue Tracker: http://github.com/lindenb/jvarkit/issues
+- Source Code: http://github.com/lindenb/jvarkit
+
+## License
+
+The project is licensed under the MIT license.
+
+## Citing
+
+Should you cite **bamstats04** ? https://github.com/mr-c/shouldacite/blob/master/should-I-cite-this-software.md
+
+The current reference is:
+
+http://dx.doi.org/10.6084/m9.figshare.1425030
+
+> Lindenbaum, Pierre (2015): JVarkit: java-based utilities for Bioinformatics. figshare.
+> http://dx.doi.org/10.6084/m9.figshare.1425030
+
+
