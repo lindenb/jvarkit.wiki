@@ -14,7 +14,7 @@ $ make vcffilterso
 ##Usage
 
 ```
-$ java -jar dist/vcffilterso.jar -A acn1 -A acn2 -f file1.acns -f file2.acns (stdin|in.vcf) > out.vcf 
+$ java -jar dist/vcffilterso.jar -A acn1 acn2 -- -f file1.acns -f file2.acns (stdin|in.vcf) > out.vcf 
 ```
 
 ##Options
@@ -22,7 +22,7 @@ $ java -jar dist/vcffilterso.jar -A acn1 -A acn2 -f file1.acns -f file2.acns (st
 <table>
 <tr><th>Option</th><th>Description</th></tr>
 <tr><th>-h</th><td>get help (this screen) and exit.</td></tr>
-<tr><th>-A (SO:ACN).</th><td>add this SO:ACN</td></tr>
+<tr><th>-A (SO:ACN).</th><td>add this SO:ACN. Multiple SO:ACN must be followed by --</td></tr>
 <tr><th>-f (filename)</th><td>Text file of SO accession numbers</td></tr>
 <tr><th>-S</th><td>list the available SO accession and exit.</td></tr>
 <tr><th>-v</th><td>invert selection.</td></tr>
