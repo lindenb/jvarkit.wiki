@@ -64,7 +64,7 @@ $ java -jar dist/vcfderby01.jar  [options] (stdin|file)
 ## Options
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -d|--derby  (VALUE) REQUIRED. path to Derby database storage directory. Default value : "".
-  * -a|--action  (VALUE) REQUIRED. action to perform. 'read': read a zip or a concatenated stream of vcf files and insert it into a derby database. 'list': list the available vcf. 'dump' dump one or more VCF. 'dumpall' dump all VCFs. 'delete' : delete one or more VCF by ID Default value : "".
+  * -a|--action  (VALUE) REQUIRED. action to perform. 'read': read a zip or a concatenated stream of vcf files and insert it into a derby database. 'list': list the available vcf. 'dump' dump one or more VCF. 'dumpall' dump all VCFs. 'dumpuniq' dum all as a one and only uniq vcf. 'delete' : delete one or more VCF by ID Default value : "".
   * -t|--title  (TITLE) Try to find ##(TITLE)=abcdefghijk in the VCF header and use it as the name of the inserted VCF file Default value : "".
   * -h|--help print help
   * -version|--version show version and exit
