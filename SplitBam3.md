@@ -65,7 +65,6 @@ $ java -jar dist/splitbam3.jar  [options] (stdin|file.bam|file.sam)
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -formatout|--formatout  (FORMAT) output format : sam or bam.  if stdout is used Default value : "sam".
   * -bam_compression_level|--bam_compression_level  (LEVEL) BAM Compression level (0-9) Default value : "9".
-  * -p|--pattern  (PATTERN) output file pattern. MUST contain __GROUPID__ and must end with '.bam'
   * -g|--groupfile  (GROUP) Chromosome group file
   * -m|--mock add mock record if no samRecord saved in bam Default value : "false".
   * -u|--unmapped  (VALUE) unmapped chromosome name Default value : "Unmapped".
@@ -81,6 +80,8 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 
 Split a BAM by chromosome group. Create EMPTY bams if no reads was found for a given group.
 ![https://chart.googleapis.com/chart?chl=+digraph+G+%7B%0D%0ABWA+-%3E+SPLITBAM%5Blabel%3D%22stdout%22%5D%3B%0D%0A+++SPLITBAM-%3ECHR1_bam%3B%0D%0A+++SPLITBAM-%3ECHR2_bam%3B%0D%0A+++SPLITBAM-%3ECHR3_bam%3B+%0D%0A+++CHR1_bam+-%3E+CHR1_vcf%3B%0D%0A+++CHR2_bam+-%3E+CHR2_vcf%3B%0D%0A+++CHR3_bam+-%3E+CHR3_vcf%3B%0D%0A+++CHR1_vcf+-%3E+merged_vcf%3B%0D%0A+++CHR2_vcf+-%3E+merged_vcf%3B%0D%0A+++CHR3_vcf+-%3E+merged_vcf%3B%0D%0A+%7D%0D%0A++++++++&cht=gv](https://chart.googleapis.com/chart?chl=+digraph+G+%7B%0D%0ABWA+-%3E+SPLITBAM%5Blabel%3D%22stdout%22%5D%3B%0D%0A+++SPLITBAM-%3ECHR1_bam%3B%0D%0A+++SPLITBAM-%3ECHR2_bam%3B%0D%0A+++SPLITBAM-%3ECHR3_bam%3B+%0D%0A+++CHR1_bam+-%3E+CHR1_vcf%3B%0D%0A+++CHR2_bam+-%3E+CHR2_vcf%3B%0D%0A+++CHR3_bam+-%3E+CHR3_vcf%3B%0D%0A+++CHR1_vcf+-%3E+merged_vcf%3B%0D%0A+++CHR2_vcf+-%3E+merged_vcf%3B%0D%0A+++CHR3_vcf+-%3E+merged_vcf%3B%0D%0A+%7D%0D%0A++++++++&cht=gv)
+
+file output MUST contain the word '__GROUPID__'
 
 
 ### Example
@@ -104,7 +105,7 @@ split the output of bwa sampe on the fly:
 
 bwa mem (...) | samtools sort (...) | \
 java -jar dist/splitbam3.jar \
-	-p TESTSPLITBAM/ __GROUPID__.bam \
+	-o TESTSPLITBAM/__GROUPID__.bam \
 	-m \
 	-g split_g1k_v37_01.txt 
 
