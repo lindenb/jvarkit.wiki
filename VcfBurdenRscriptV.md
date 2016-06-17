@@ -66,6 +66,7 @@ $ java -jar dist/vcfburdenrscriptv.jar  [options] (stdin|file.vcf|file.vcf.gz)
   * -if|--ignorefilter accept variants having a FILTER column. Default is ignore variants with a FILTER column Default value : "false".
   * -f|--function  (VALUE) User defined R function to be called after each VCF Default value : "".
   * -t|--title  (TITLE) Try to find ##(TITLE)=abcdefghijk in the VCF header and use it as the name of the VCF chunk Default value : "".
+  * -minusnineiszero|--minusnineiszero No Call is '0' (default is -9) Default value : "false".
   * -h|--help print help
   * -version|--version show version and exit
 
