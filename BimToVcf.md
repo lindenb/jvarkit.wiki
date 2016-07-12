@@ -74,6 +74,36 @@ Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/g
 
 
 
+### Contig conversion
+chromosome 23 is converted to X or chrX, chromosome 24 is converted to Y or chrY, chromosome 25 is ignored, chromosome 26 is converted to chrM or MT.
+
+### Example
+
+```
+$ java -jar dist/bim2vcf.jar -R human_g1k_v37.fasta input.bim 
+
+##fileformat=VCFv4.2
+##INFO=<ID=MORGAN,Number=1,Type=Float,Description="Centimorgan">
+##INFO=<ID=SVTYPE,Number=1,Type=String,Description="Variation type">
+##contig=<ID=1,length=249250621,assembly=human_g1k_v37>
+(...)
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+1	12	rs73422	C	.	.	.	MORGAN=0.5224;SVTYPE=NOVARIATION
+1	13	rs30315	G	A	.	.	MORGAN=0.530874;SVTYPE=SNV
+1	14	rs14325	C	T	.	.	MORGAN=0.532596;SVTYPE=SNV
+1	15	rs31319	A	G	.	.	MORGAN=0.532682;SVTYPE=SNV
+1	16	rs954	C	T	.	.	MORGAN=0.537655;SVTYPE=SNV
+1	17	rs62034	G	A	.	.	MORGAN=0.548645;SVTYPE=SNV
+1	18	rs25996	A	G	.	.	MORGAN=0.575595;SVTYPE=SNV
+1	19	rs12117	G	A	.	.	MORGAN=0.582608;SVTYPE=SNV
+(...)
+
+```
+
+
+
+
+
 
 
 ## Contribute
