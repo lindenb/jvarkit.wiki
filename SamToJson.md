@@ -8,14 +8,14 @@ Convert a SAM input to JSON.
 
 ### Requirements / Dependencies
 
-Since 2016-05-30 the compilation of the "Java API for high-throughput sequencing data (HTS) formats" (htsjdk) library requires gradle http://gradle.org
+Since 2016-05-30 the compilation of the "Java API for high-throughput sequencing data (HTS) formats" (htsjdk) library requires gradle http://gradle.org.
 
 * java compiler SDK 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
-* GNU Make > 3.81
+* GNU Make >= 3.81
 * curl/wget
 * git
-* gradle http://gradle.org is only required to compile the "Java API for high-throughput sequencing data (HTS) formats" (htsjdk)
-* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
+* gradle http://gradle.org is only required to compile the "Java API for high-throughput sequencing data (HTS) formats" (htsjdk). And I think htsjdk installs it.
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html (tested with "libxml 20706, libxslt 10126 and libexslt 815")
 
 
 ### Download and Compile
@@ -26,7 +26,7 @@ $ cd jvarkit
 $ make sam2json
 ```
 
-by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
+by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by adding `standalone=yes` on the command line:
 
 
 ```bash
@@ -64,7 +64,10 @@ $ java -jar dist/sam2json.jar  [options] (stdin|file.bam|file.sam)
 ## Options
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -H|--header don't print SAM HEADER Default value : "false".
-  * -H|--header add a carriage return after each read Default value : "false".
+  * -name|--name do not print read name Default value : "false".
+  * -atts|--atts do not print attributes Default value : "false".
+  * -flag|--flag expand SAm Flags Default value : "false".
+  * -cigar|--cigar expand cigar Default value : "false".
   * -h|--help print help
   * -version|--version show version and exit
 
@@ -74,7 +77,6 @@ $ java -jar dist/sam2json.jar  [options] (stdin|file.bam|file.sam)
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/SamToJson.java
 
 
-This tool is deprecated, you should have a look at the GA4GH specification.
 
 
 
