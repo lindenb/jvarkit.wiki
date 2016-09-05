@@ -8,14 +8,11 @@ Split a BAM by chromosome group
 
 ### Requirements / Dependencies
 
-Since 2016-05-30 the compilation of the "Java API for high-throughput sequencing data (HTS) formats" (htsjdk) library requires gradle http://gradle.org
-
 * java compiler SDK 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
-* GNU Make > 3.81
+* GNU Make >= 3.81
 * curl/wget
 * git
-* gradle http://gradle.org is only required to compile the "Java API for high-throughput sequencing data (HTS) formats" (htsjdk)
-* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html (tested with "libxml 20706, libxslt 10126 and libexslt 815")
 
 
 ### Download and Compile
@@ -26,7 +23,7 @@ $ cd jvarkit
 $ make splitbam3
 ```
 
-by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
+by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by adding `standalone=yes` on the command line:
 
 
 ```bash
@@ -48,11 +45,6 @@ http.proxy.host=your.host.com
 http.proxy.port=124567
 ```
 
-to set the gradle user home ( https://docs.gradle.org/current/userguide/build_environment.html#sec:gradle_properties_and_system_properties )
-
-```
-gradle.user.home=/dir1/dir2/gradle_user_home
-```
 
 
 
@@ -65,7 +57,7 @@ $ java -jar dist/splitbam3.jar  [options] (stdin|file.bam|file.sam)
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -formatout|--formatout  (FORMAT) output format : sam or bam.  if stdout is used Default value : "sam".
   * -bam_compression_level|--bam_compression_level  (LEVEL) BAM Compression level (0-9) Default value : "9".
-  * -g|--groupfile  (GROUP) Chromosome group file
+  * -g|--groupfile  (GROUP) Chromosome group file. Interval are 1 based
   * -m|--mock add mock record if no samRecord saved in bam Default value : "false".
   * -u|--unmapped  (VALUE) unmapped chromosome name Default value : "Unmapped".
   * -maxRecordsInRam|--maxRecordsInRam  (VALUE) When writing files that need  to be sorted, this will specify the number of records stored in RAM before spilling to disk Default value : "500000".

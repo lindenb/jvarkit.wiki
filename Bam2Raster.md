@@ -8,13 +8,10 @@ BAM to raster graphics
 
 ### Requirements / Dependencies
 
-Since 2016-05-30 the compilation of the "Java API for high-throughput sequencing data (HTS) formats" (htsjdk) library requires gradle http://gradle.org.
-
 * java compiler SDK 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
 * GNU Make >= 3.81
 * curl/wget
 * git
-* gradle http://gradle.org is only required to compile the "Java API for high-throughput sequencing data (HTS) formats" (htsjdk). And I think htsjdk installs it.
 * xsltproc http://xmlsoft.org/XSLT/xsltproc2.html (tested with "libxml 20706, libxslt 10126 and libexslt 815")
 
 
@@ -48,11 +45,6 @@ http.proxy.host=your.host.com
 http.proxy.port=124567
 ```
 
-to set the gradle user home ( https://docs.gradle.org/current/userguide/build_environment.html#sec:gradle_properties_and_system_properties )
-
-```
-gradle.user.home=/dir1/dir2/gradle_user_home
-```
 
 
 
@@ -66,7 +58,7 @@ $ java -jar dist/bam2raster.jar  [options] (stdin|file)
   * -b|--bases print bases Default value : "false".
   * -r|--region  (CHR:START-END) restrict to that region. REQUIRED
   * -R|--reference  (file.fa)  indexed fasta reference
-  * -w|--width  (IMAGE-WIDTH)  indexed fasta reference
+  * -w|--width  (IMAGE-WIDTH) Image width Default value : "1000".
   * -N|--name print read name Default value : "false".
   * -printBases|--printBases do not print Bases Default value : "false".
   * -h|--help print help

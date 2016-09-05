@@ -8,14 +8,11 @@ Sort a VCF using the internal dictionary or an external reference order (Depreca
 
 ### Requirements / Dependencies
 
-Since 2016-05-30 the compilation of the "Java API for high-throughput sequencing data (HTS) formats" (htsjdk) library requires gradle http://gradle.org
-
 * java compiler SDK 1.8 http://www.oracle.com/technetwork/java/index.html (**NOT the old java 1.7 or 1.6**) . Please check that this java is in the `${PATH}`. Setting JAVA_HOME is not enough : (e.g: https://github.com/lindenb/jvarkit/issues/23 )
-* GNU Make > 3.81
+* GNU Make >= 3.81
 * curl/wget
 * git
-* gradle http://gradle.org is only required to compile the "Java API for high-throughput sequencing data (HTS) formats" (htsjdk)
-* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html
+* xsltproc http://xmlsoft.org/XSLT/xsltproc2.html (tested with "libxml 20706, libxslt 10126 and libexslt 815")
 
 
 ### Download and Compile
@@ -26,7 +23,7 @@ $ cd jvarkit
 $ make sortvcfonref2
 ```
 
-by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by addinging `standalone=yes` on the command line:
+by default, the libraries are not included in the jar file, so you shouldn't move them (https://github.com/lindenb/jvarkit/issues/15#issuecomment-140099011 ). You can create a bigger but standalone executable jar by adding `standalone=yes` on the command line:
 
 
 ```bash
@@ -48,11 +45,6 @@ http.proxy.host=your.host.com
 http.proxy.port=124567
 ```
 
-to set the gradle user home ( https://docs.gradle.org/current/userguide/build_environment.html#sec:gradle_properties_and_system_properties )
-
-```
-gradle.user.home=/dir1/dir2/gradle_user_home
-```
 
 
 
