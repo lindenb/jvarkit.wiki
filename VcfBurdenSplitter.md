@@ -71,7 +71,8 @@ $ java -jar dist/vcfburdensplitter.jar  [options] (stdin|file.vcf|file.vcf.gz)
   * -all_nm|--all_nm enable grouping by ALL_NM : gene not empty and transcript starting with NM_  Default value : "false".
   * -all_refseq|--all_refseq enable grouping by ALL_REFSEQ: gene not empty and transcript NOT starting with ENST Default value : "false".
   * -all_enst|--all_enst enable grouping by ALL_ENST: gene starting with ENST Default value : "false".
-  * -all_transcripts|--all_transcripts enable grouping by all transcript for a gene Default value : "false".
+  * -all_transcripts|--all_transcripts enable grouping by all transcript for a gene using gene name (e.g Nm_12345) Default value : "false".
+  * -all_genes|--all_genes enable grouping by all transcript for a gene using transcript name (e.g PRKCB1)  Default value : "false".
   * -h|--help print help
   * -version|--version show version and exit
 

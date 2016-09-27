@@ -57,7 +57,7 @@ $ java -jar dist/samextractclip.jar  [options] (stdin|file)
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -m|--minsize  (VALUE)  Min size of clipped read Default value : "5".
   * -c|--clipped Print the original Read where the clipped regions have been removed Default value : "false".
-  * -c|--clipped Print Original whole Read that contained a clipped region. Default value : "false".
+  * -p|--original Print Original whole Read that contained a clipped region. Default value : "false".
   * -h|--help print help
   * -version|--version show version and exit
 
