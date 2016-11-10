@@ -60,8 +60,11 @@ $ java -jar dist/vcffilterso.jar  [options] (stdin|file.vcf|file.vcf.gz)
   * -S|--showacn list the available SO accession and exit. Default value : "false".
   * -i|--invert invert selection Default value : "false".
   * -d|--noreasoning disable reasoning, don't use term's children. Default value : "false".
-  * -fi|--filterin  (VALUE) Do not discard variant but add this FILTER if the variant is found in the database Default value : "".
-  * -fo|--filterout  (VALUE) Do not discard variant but add this FILTER if the variant is NOT found in the database Default value : "".
+  * -fi|--filterin  (VALUE) Do not discard variant but add this FILTER its prediction is found in the database Default value : "".
+  * -fo|--filterout  (VALUE) Do not discard variant but add this FILTER  its prediction is NOT found in the database Default value : "".
+  * -owluri|--owluri  (VALUE) If not empty, don't use the internal SO ontology but load a OWL description of the ontology. Tested with https://github.com/The-Sequence-Ontology/SO-Ontologies/raw/master/releases/so-xp.owl/so-xp-simple.owl  Default value : "".
+  * -r|--rmatt Do not remove the variant itself, just remove the mismatching Attribute Default value : "false".
+  * -R|--rmnoatt remove the variant if option -r was used and the is no more attribute Default value : "false".
   * -h|--help print help
   * -version|--version show version and exit
 
