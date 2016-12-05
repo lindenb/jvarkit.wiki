@@ -56,6 +56,7 @@ $ java -jar dist/vcfmovefilterstoinfo.jar  [options] (stdin|file.vcf|file.vcf.gz
 ## Options
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -f|--filter  (VALUE) INFO name. This tag will be used to store the previous filters Default value : "PREVIOUSLY_FILTERED_AS".
+  * -t|--limitto  (VALUE) If not empty, limit to those FILTERS. Multiple separated by comma/space.
   * -h|--help print help
   * -version|--version show version and exit
 
@@ -65,7 +66,7 @@ $ java -jar dist/vcfmovefilterstoinfo.jar  [options] (stdin|file.vcf|file.vcf.gz
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/burden/VcfMoveFiltersToInfo.java
 
 
-
+For Matilde: move the information in FILTER to the INFO column to keep a trace of the FILTERs.
 
 ```
 $ 

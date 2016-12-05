@@ -56,6 +56,7 @@ $ java -jar dist/vcfburdenmaf.jar  [options] (stdin|file.vcf|file.vcf.gz)
 ## Options
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -maxMAF|--maxMAF  (VALUE) if MAF of cases OR MAF of control is greater than maxMAF, the the FILTER Column is Filled  Default value : "0.05".
+  * -c|--homref Treat No Call './.' genotypes as HomRef Default value : "false".
   * -h|--help print help
   * -version|--version show version and exit
 
