@@ -73,6 +73,7 @@ $ java -jar dist/vcfburdensplitter.jar  [options] (stdin|file.vcf|file.vcf.gz)
   * -all_enst|--all_enst enable grouping by ALL_ENST: gene starting with ENST Default value : "false".
   * -all_transcripts|--all_transcripts enable grouping by all transcript for a gene using gene name (e.g Nm_12345) Default value : "false".
   * -all_genes|--all_genes enable grouping by all transcript for a gene using transcript name (e.g PRKCB1)  Default value : "false".
+  * -all_filtered|--all_filtered  (VALUE) If defined, the group where ALL the variants are FILTERED will be saved here.
   * -h|--help print help
   * -version|--version show version and exit
 

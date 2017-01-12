@@ -57,7 +57,6 @@ $ java -jar dist/forkvcf.jar  [options] (stdin|file.vcf|file.vcf.gz)
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
   * -maxRecordsInRam|--maxRecordsInRam  (NUMBER) When writing files that need to be sorted, this will specify the number of records stored in RAM before spilling to disk. Increasing this number reduces the number of file handles needed to sort a SAM/VCF/... file, and increases the amount of RAM needed. Default value : "500000".
   * -tmpdir|--tmpdir  (TMPDIR) Set temporary directory
-  * -g|--groupfile  (GROUP) Chromosome group file. Intervals are 1-based. If undefined, splitvcf will use the sequence dictionary to output one vcf per contig.
   * -n|--count  (VALUE) number of vcf files to generate Default value : "2".
   * -c|--splitbychunk When this option is used, the variant are first saved in a temporary file, the number of variant is dividided by 'count' and the output files are lineray produced. The default is to dispatch the variants as they are coming in the stream. Default value : "false".
   * -m|--manifest  (VALUE) optional save produced vcf filenames in this file.
