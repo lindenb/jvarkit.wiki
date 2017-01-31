@@ -66,6 +66,26 @@ $ java -jar dist/biostar234230.jar  [options] (stdin|file.bam|file.sam)
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/biostar/Biostar234230.java
 
 
+Example:
+
+```
+$ curl -s "ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/working/20110915_CEUtrio_b37_decoy_alignment/CEUTrio.HiSeq.WGS.b37_decoy.NA12892.clean.dedup.recal.bam" |  java -jar dist/biostar234230.jar 
+#contig	start	end	pairs_in_window	pairs_over_window	pairs_partial_overlap
+1	10000	10100	0	2	240
+1	10050	10150	4	615	274
+1	10100	10200	0	800	276
+1	10150	10250	0	216	649
+1	10200	10300	0	2982	809
+1	10250	10350	0	2918	207
+1	10300	10400	0	1923	2851
+1	10350	10450	0	227	4498
+1	10400	10500	0	31	1971
+(...)
+
+```
+
+
+
 
 ## Contribute
 
