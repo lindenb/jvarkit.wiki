@@ -84,7 +84,7 @@ http.proxy.port=124567
 ```
 ## Source code 
 
-https://github.com/lindenb/jvarkit/tree/master/src/main/com/github/lindenb/jvarkit/tools/misc/VcfToSvg.java
+https://github.com/lindenb/jvarkit/tree/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/VcfToSvg.java
 
 ## Contribute
 

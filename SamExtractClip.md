@@ -138,6 +138,12 @@ TGCTTGA
 
 
 
+### Cited In
+
+  * Perlman syndrome nuclease DIS3L2 controls cytoplasmic non-coding RNAs and provides surveillance pathway for maturing snRNAs : [http://nar.oxfordjournals.org/content/44/21/10437.full](http://nar.oxfordjournals.org/content/44/21/10437.full)
+
+
+
 
 
 
