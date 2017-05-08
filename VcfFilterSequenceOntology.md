@@ -1,10 +1,10 @@
 
 
-##Motivation
+## Motivation
 
 Filter a VCF file annotated with SNPEff or VEP with terms from Sequence-Ontology. Reasoning : Children of user's SO-terms will be also used.
 
-##Compilation
+## Compilation
 
 ### Requirements / Dependencies
 
@@ -48,14 +48,14 @@ http.proxy.port=124567
 
 
 
-##Synopsis
+## Synopsis
 
 ```bash
 $ java -jar dist/vcffilterso.jar  [options] (stdin|file.vcf|file.vcf.gz) 
 ```
 ## Options
   * -o|--output  (OUTPUT-FILE) Output file. Default:stdout. 
-  * -A|--acn  (SO:ACN) add this SO:ACN. Multiple calls to this option should end with double hyphen : --
+  * -A|--acn  (SO:ACN) add this SO:ACN. This can occur multiple times for multiples SO:ACN.
   * -f|--acnfile  (ACN.FILE) file of SO accession numbers
   * -S|--showacn list the available SO accession and exit. Default value : "false".
   * -i|--invert invert selection Default value : "false".
@@ -69,7 +69,7 @@ $ java -jar dist/vcffilterso.jar  [options] (stdin|file.vcf|file.vcf.gz)
   * -version|--version show version and exit
 
 
-##Source Code
+## Source Code
 
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/misc/VcfFilterSequenceOntology.java
 
@@ -141,7 +141,14 @@ SO:0001599	3D_polypeptide_structure_variant
 
 ```
 
+#### Example 4
+list the variants having a "**protein_altering_variant**"  (SO:0001818) http://www.sequenceontology.org/browser/current_release/term/SO:0001818 or a "**splice_site_variant**"  (SO:0001629) http://www.sequenceontology.org/browser/current_release/term/SO:0001629
 
+```
+
+$ < input.vcf java -jar dist/vcffilterso.jar  -A "SO:0001818" -A "SO:0001629" > output.vcf
+
+```
 
 ### See also
 
