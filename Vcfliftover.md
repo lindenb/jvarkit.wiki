@@ -1,12 +1,12 @@
-#DEPRECATED
+# DEPRECATED
 
 Use GATK LiftoverVariants https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_variantutils_LiftoverVariants.php
 
 
-##Motivation
+## Motivation
 [LiftOver](http://genome.ucsc.edu/cgi-bin/hgLiftOver) a VCF file. The program uses the following picard LiftOver class: http://picard.sourceforge.net/javadoc/net/sf/picard/liftover/LiftOver.html
 
-##Compilation
+## Compilation
 
 See also [[Compilation]].
 
@@ -14,20 +14,20 @@ See also [[Compilation]].
 $ make vcfliftover
 ```
 
-##Synopsis
+## Synopsis
 
 ```
 $ java -jar dist/vcfliftover.jar -f file.chain [options] (stdin|file.vcf) > out.vcf
 ```
 
 
-##Warning
+## Warning
 
 The **##contig=** lines are not changed if option -D is not used.
 
 The program currently doesn't look at the strand.
 
-##Options
+## Options
 
 <table>
 <tr><th>Option</th><th>Description</th></tr>
@@ -40,11 +40,11 @@ The program currently doesn't look at the strand.
 <tr><th>-L (level)</th><td>log level. One of java.util.logging.Level . Optional.</td></tr>
 </table>
 
-##Source Code
+## Source Code
 
 Main code is: https://github.com/lindenb/jvarkit/blob/master/src/main/java/com/github/lindenb/jvarkit/tools/liftover/VcfLiftOver.java
 
-##Example
+## Example
 Lift over a hg19 file to hg18
 
 Before liftover:
@@ -84,12 +84,12 @@ chrX	17729298	.	T	C	7515.25	.	LIFTOVER=chrX|17819377	GT:AD:DP:GQ:PL1/1:0,125:126
 
 ```
 
-##See also
+## See also
 
 * https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_variantutils_LiftoverVariants.php
 * [[VcfRenameChromosomes]]
 
-##History
+## History
 
 * 2013: Creation
 
